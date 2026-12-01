@@ -1,0 +1,2238 @@
+{
+  "anchors": {
+    "small": {
+      "entries": 258,
+      "merges": 0,
+      "file_bytes": 2883,
+      "results": {
+        "1024": {
+          "loaded_residual": 23564688,
+          "loaded_range": [
+            23466384,
+            23744912
+          ],
+          "prefill_residual": 61981752,
+          "prefill_range": [
+            61916216,
+            62260304
+          ],
+          "lifetime_footprint": 685917504,
+          "active_prefill_peaks": [
+            "591.64 MiB",
+            "591.64 MiB",
+            "591.64 MiB"
+          ],
+          "grammar_vocab": [
+            49152
+          ],
+          "swap_pages": 0
+        },
+        "4096": {
+          "loaded_residual": 23892368,
+          "loaded_range": [
+            23876032,
+            23908776
+          ],
+          "prefill_residual": 62747944,
+          "prefill_range": [
+            62649592,
+            62895352
+          ],
+          "lifetime_footprint": 1091831344,
+          "active_prefill_peaks": [
+            "957.08 MiB",
+            "957.08 MiB",
+            "957.08 MiB"
+          ],
+          "grammar_vocab": [
+            49152
+          ],
+          "swap_pages": 0
+        }
+      },
+      "trials": [
+        {
+          "active_prefill_peak": "591.64 MiB",
+          "grammar_vocab": 49152,
+          "context": 1024,
+          "prompt_tokens": 896,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 23466384,
+          "loaded_samples": 13,
+          "sampling_p95_span_ns": 41000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 254,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 26,
+              "stable_samples": 26,
+              "footprint_peak": 293487648,
+              "footprint_p95": 293487648,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616811802539500,
+                "span_ns": 13000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 293487648,
+                "footprint_high": 293487648,
+                "active_high": 270021264,
+                "residual": 23466384,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 23466384
+            },
+            "prefill": {
+              "samples": 2,
+              "stable_samples": 2,
+              "footprint_peak": 685835584,
+              "footprint_p95": 685835584,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616812552110000,
+                "span_ns": 8000,
+                "active": 440877244,
+                "cache": 183042124,
+                "managed": 623919368,
+                "footprint": 685835584,
+                "footprint_high": 685835584,
+                "active_high": 620380416,
+                "residual": 61916216,
+                "stable": true
+              },
+              "managed_peak": 623919368,
+              "residual_p95": 61916216
+            },
+            "decode": {
+              "samples": 14,
+              "stable_samples": 7,
+              "footprint_peak": 359105856,
+              "footprint_p95": 359105856,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616812662638500,
+                "span_ns": 3000,
+                "active": 294095388,
+                "cache": 104836,
+                "managed": 294200224,
+                "footprint": 358679872,
+                "footprint_high": 685868352,
+                "active_high": 294101148,
+                "residual": 64479648,
+                "stable": true
+              },
+              "managed_peak": 294200224,
+              "residual_p95": 64479648
+            }
+          },
+          "lifetime_footprint_peak": 685868352
+        },
+        {
+          "active_prefill_peak": "591.64 MiB",
+          "grammar_vocab": 49152,
+          "context": 1024,
+          "prompt_tokens": 896,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 23744912,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 11000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 268,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 26,
+              "stable_samples": 26,
+              "footprint_peak": 293766176,
+              "footprint_p95": 293766176,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616822905185500,
+                "span_ns": 9000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 293766176,
+                "footprint_high": 293766176,
+                "active_high": 270021264,
+                "residual": 23744912,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 23744912
+            },
+            "prefill": {
+              "samples": 2,
+              "stable_samples": 2,
+              "footprint_peak": 686179672,
+              "footprint_p95": 686179672,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616823575665500,
+                "span_ns": 5000,
+                "active": 585728232,
+                "cache": 38191136,
+                "managed": 623919368,
+                "footprint": 686179672,
+                "footprint_high": 686179672,
+                "active_high": 620380416,
+                "residual": 62260304,
+                "stable": true
+              },
+              "managed_peak": 623919368,
+              "residual_p95": 62260304
+            },
+            "decode": {
+              "samples": 13,
+              "stable_samples": 5,
+              "footprint_peak": 358942040,
+              "footprint_p95": 358942040,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616823851222500,
+                "span_ns": 7000,
+                "active": 294063516,
+                "cache": 136708,
+                "managed": 294200224,
+                "footprint": 358892888,
+                "footprint_high": 686196056,
+                "active_high": 294099612,
+                "residual": 64692664,
+                "stable": true
+              },
+              "managed_peak": 294200224,
+              "residual_p95": 64692664
+            }
+          },
+          "lifetime_footprint_peak": 686196056
+        },
+        {
+          "active_prefill_peak": "591.64 MiB",
+          "grammar_vocab": 49152,
+          "context": 1024,
+          "prompt_tokens": 896,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 23564688,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 20000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 2797,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 26,
+              "stable_samples": 26,
+              "footprint_peak": 293585952,
+              "footprint_p95": 293585952,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616826525120000,
+                "span_ns": 12000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 293585952,
+                "footprint_high": 293585952,
+                "active_high": 270021264,
+                "residual": 23564688,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 23564688
+            },
+            "prefill": {
+              "samples": 3,
+              "stable_samples": 3,
+              "footprint_peak": 685901120,
+              "footprint_p95": 685901120,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616827301745000,
+                "span_ns": 8000,
+                "active": 350388386,
+                "cache": 273530982,
+                "managed": 623919368,
+                "footprint": 685901120,
+                "footprint_high": 685901120,
+                "active_high": 620380416,
+                "residual": 61981752,
+                "stable": true
+              },
+              "managed_peak": 623919368,
+              "residual_p95": 61981752
+            },
+            "decode": {
+              "samples": 13,
+              "stable_samples": 7,
+              "footprint_peak": 358810944,
+              "footprint_p95": 358810944,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616827636069000,
+                "span_ns": 2000,
+                "active": 294067740,
+                "cache": 132484,
+                "managed": 294200224,
+                "footprint": 358810944,
+                "footprint_high": 685917504,
+                "active_high": 294067740,
+                "residual": 64610720,
+                "stable": true
+              },
+              "managed_peak": 294200224,
+              "residual_p95": 64610720
+            }
+          },
+          "lifetime_footprint_peak": 685917504
+        },
+        {
+          "active_prefill_peak": "957.08 MiB",
+          "grammar_vocab": 49152,
+          "context": 4096,
+          "prompt_tokens": 3968,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 23876032,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 26000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 266,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 25,
+              "stable_samples": 25,
+              "footprint_peak": 293897296,
+              "footprint_p95": 293897296,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616813389885000,
+                "span_ns": 8000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 293897296,
+                "footprint_high": 293897296,
+                "active_high": 270021264,
+                "residual": 23876032,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 23876032
+            },
+            "prefill": {
+              "samples": 15,
+              "stable_samples": 15,
+              "footprint_peak": 1091831344,
+              "footprint_p95": 1091831344,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616814372005000,
+                "span_ns": 30000,
+                "active": 894161108,
+                "cache": 134922292,
+                "managed": 1029083400,
+                "footprint": 1091831344,
+                "footprint_high": 1091831344,
+                "active_high": 1003573472,
+                "residual": 62747944,
+                "stable": true
+              },
+              "managed_peak": 1029083400,
+              "residual_p95": 62747944
+            },
+            "decode": {
+              "samples": 17,
+              "stable_samples": 13,
+              "footprint_peak": 429966896,
+              "footprint_p95": 429966896,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616814871716000,
+                "span_ns": 2000,
+                "active": 364846620,
+                "cache": 132484,
+                "managed": 364979104,
+                "footprint": 429950512,
+                "footprint_high": 1091831344,
+                "active_high": 364846620,
+                "residual": 64971408,
+                "stable": true
+              },
+              "managed_peak": 364979104,
+              "residual_p95": 64971408
+            }
+          },
+          "lifetime_footprint_peak": 1091831344
+        },
+        {
+          "active_prefill_peak": "957.08 MiB",
+          "grammar_vocab": 49152,
+          "context": 4096,
+          "prompt_tokens": 3968,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 23892368,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 18000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 260,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 25,
+              "stable_samples": 25,
+              "footprint_peak": 293913632,
+              "footprint_p95": 293913632,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616824507258000,
+                "span_ns": 6000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 293913632,
+                "footprint_high": 293913632,
+                "active_high": 270021264,
+                "residual": 23892368,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 23892368
+            },
+            "prefill": {
+              "samples": 15,
+              "stable_samples": 15,
+              "footprint_peak": 1091732992,
+              "footprint_p95": 1091732992,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616825428599500,
+                "span_ns": 3000,
+                "active": 894161108,
+                "cache": 134922292,
+                "managed": 1029083400,
+                "footprint": 1091732992,
+                "footprint_high": 1091732992,
+                "active_high": 1003573472,
+                "residual": 62649592,
+                "stable": true
+              },
+              "managed_peak": 1029083400,
+              "residual_p95": 686281560
+            },
+            "decode": {
+              "samples": 17,
+              "stable_samples": 13,
+              "footprint_peak": 429606424,
+              "footprint_p95": 429606424,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616826011626500,
+                "span_ns": 7000,
+                "active": 364854300,
+                "cache": 124804,
+                "managed": 364979104,
+                "footprint": 429606424,
+                "footprint_high": 1091732992,
+                "active_high": 364872348,
+                "residual": 64627320,
+                "stable": true
+              },
+              "managed_peak": 364979104,
+              "residual_p95": 64627320
+            }
+          },
+          "lifetime_footprint_peak": 1091732992
+        },
+        {
+          "active_prefill_peak": "957.08 MiB",
+          "grammar_vocab": 49152,
+          "context": 4096,
+          "prompt_tokens": 3968,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 23908776,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 12000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 261,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 25,
+              "stable_samples": 25,
+              "footprint_peak": 293930040,
+              "footprint_p95": 293930040,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616828195499500,
+                "span_ns": 5000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 293930040,
+                "footprint_high": 293930040,
+                "active_high": 270021264,
+                "residual": 23908776,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 23908776
+            },
+            "prefill": {
+              "samples": 14,
+              "stable_samples": 13,
+              "footprint_peak": 1091978752,
+              "footprint_p95": 1091978752,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616829115204500,
+                "span_ns": 7000,
+                "active": 894161108,
+                "cache": 134922292,
+                "managed": 1029083400,
+                "footprint": 1091978752,
+                "footprint_high": 1091978752,
+                "active_high": 1003573472,
+                "residual": 62895352,
+                "stable": true
+              },
+              "managed_peak": 1029083400,
+              "residual_p95": 62895352
+            },
+            "decode": {
+              "samples": 17,
+              "stable_samples": 9,
+              "footprint_peak": 430179840,
+              "footprint_p95": 430179840,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616829671430000,
+                "span_ns": 4000,
+                "active": 364846620,
+                "cache": 132484,
+                "managed": 364979104,
+                "footprint": 430163456,
+                "footprint_high": 1091978752,
+                "active_high": 364846620,
+                "residual": 65184352,
+                "stable": true
+              },
+              "managed_peak": 364979104,
+              "residual_p95": 65184352
+            }
+          },
+          "lifetime_footprint_peak": 1091978752
+        }
+      ]
+    },
+    "full": {
+      "entries": 49152,
+      "merges": 48894,
+      "file_bytes": 1176892,
+      "results": {
+        "1024": {
+          "loaded_residual": 37097896,
+          "loaded_range": [
+            36639144,
+            37523928
+          ],
+          "prefill_residual": 75416632,
+          "prefill_range": [
+            75220048,
+            75908200
+          ],
+          "lifetime_footprint": 699336000,
+          "active_prefill_peaks": [
+            "591.64 MiB",
+            "591.64 MiB",
+            "591.64 MiB"
+          ],
+          "grammar_vocab": [
+            49152
+          ],
+          "swap_pages": 0
+        },
+        "4096": {
+          "loaded_residual": 36098424,
+          "loaded_range": [
+            35639768,
+            37851560
+          ],
+          "prefill_residual": 75347144,
+          "prefill_range": [
+            75298088,
+            76789008
+          ],
+          "lifetime_footprint": 1104430544,
+          "active_prefill_peaks": [
+            "957.08 MiB",
+            "957.08 MiB",
+            "957.08 MiB"
+          ],
+          "grammar_vocab": [
+            49152
+          ],
+          "swap_pages": 0
+        }
+      },
+      "trials": [
+        {
+          "active_prefill_peak": "591.64 MiB",
+          "grammar_vocab": 49152,
+          "context": 1024,
+          "prompt_tokens": 896,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 37523928,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 31000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 255,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 26,
+              "stable_samples": 26,
+              "footprint_peak": 307545192,
+              "footprint_p95": 307545192,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616815515454000,
+                "span_ns": 6000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 307545192,
+                "footprint_high": 307545192,
+                "active_high": 270021264,
+                "residual": 37523928,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 37523928
+            },
+            "prefill": {
+              "samples": 3,
+              "stable_samples": 3,
+              "footprint_peak": 699827568,
+              "footprint_p95": 699827568,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616816188643500,
+                "span_ns": 31000,
+                "active": 617038064,
+                "cache": 6881304,
+                "managed": 623919368,
+                "footprint": 699827568,
+                "footprint_high": 699827568,
+                "active_high": 620380416,
+                "residual": 75908200,
+                "stable": true
+              },
+              "managed_peak": 623919368,
+              "residual_p95": 75908200
+            },
+            "decode": {
+              "samples": 13,
+              "stable_samples": 9,
+              "footprint_peak": 371377520,
+              "footprint_p95": 371377520,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616816402023500,
+                "span_ns": 3000,
+                "active": 294067740,
+                "cache": 132484,
+                "managed": 294200224,
+                "footprint": 371377520,
+                "footprint_high": 699827568,
+                "active_high": 294067740,
+                "residual": 77177296,
+                "stable": true
+              },
+              "managed_peak": 294200224,
+              "residual_p95": 77177296
+            }
+          },
+          "lifetime_footprint_peak": 699827568
+        },
+        {
+          "active_prefill_peak": "591.64 MiB",
+          "grammar_vocab": 49152,
+          "context": 1024,
+          "prompt_tokens": 896,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 36639144,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 14000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 256,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 25,
+              "stable_samples": 24,
+              "footprint_peak": 306660408,
+              "footprint_p95": 306660408,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616819218420000,
+                "span_ns": 8000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 306660408,
+                "footprint_high": 306660408,
+                "active_high": 270021264,
+                "residual": 36639144,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 36639144
+            },
+            "prefill": {
+              "samples": 3,
+              "stable_samples": 2,
+              "footprint_peak": 699139416,
+              "footprint_p95": 699139416,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616819888577500,
+                "span_ns": 13000,
+                "active": 557170912,
+                "cache": 66748456,
+                "managed": 623919368,
+                "footprint": 699139416,
+                "footprint_high": 699139416,
+                "active_high": 620380416,
+                "residual": 75220048,
+                "stable": true
+              },
+              "managed_peak": 623919368,
+              "residual_p95": 75220048
+            },
+            "decode": {
+              "samples": 13,
+              "stable_samples": 9,
+              "footprint_peak": 370509144,
+              "footprint_p95": 370509144,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616820022049000,
+                "span_ns": 6000,
+                "active": 294031644,
+                "cache": 168580,
+                "managed": 294200224,
+                "footprint": 370459992,
+                "footprint_high": 699155800,
+                "active_high": 294067740,
+                "residual": 76259768,
+                "stable": true
+              },
+              "managed_peak": 294200224,
+              "residual_p95": 76259768
+            }
+          },
+          "lifetime_footprint_peak": 699155800
+        },
+        {
+          "active_prefill_peak": "591.64 MiB",
+          "grammar_vocab": 49152,
+          "context": 1024,
+          "prompt_tokens": 896,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 37097896,
+          "loaded_samples": 11,
+          "sampling_p95_span_ns": 14000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 254,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 25,
+              "stable_samples": 25,
+              "footprint_peak": 307119160,
+              "footprint_p95": 307119160,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616830265192000,
+                "span_ns": 6000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 307119160,
+                "footprint_high": 307119160,
+                "active_high": 270021264,
+                "residual": 37097896,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 37097896
+            },
+            "prefill": {
+              "samples": 2,
+              "stable_samples": 2,
+              "footprint_peak": 699336000,
+              "footprint_p95": 699336000,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616830952781500,
+                "span_ns": 5000,
+                "active": 469434564,
+                "cache": 154484804,
+                "managed": 623919368,
+                "footprint": 699336000,
+                "footprint_high": 699336000,
+                "active_high": 620380416,
+                "residual": 75416632,
+                "stable": true
+              },
+              "managed_peak": 623919368,
+              "residual_p95": 75416632
+            },
+            "decode": {
+              "samples": 14,
+              "stable_samples": 9,
+              "footprint_peak": 575833408,
+              "footprint_p95": 575833408,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616830982812500,
+                "span_ns": 5000,
+                "active": 293751320,
+                "cache": 28032,
+                "managed": 293779352,
+                "footprint": 575833408,
+                "footprint_high": 699336000,
+                "active_high": 620380416,
+                "residual": 282054056,
+                "stable": true
+              },
+              "managed_peak": 294200224,
+              "residual_p95": 282054056
+            }
+          },
+          "lifetime_footprint_peak": 699336000
+        },
+        {
+          "active_prefill_peak": "957.08 MiB",
+          "grammar_vocab": 49152,
+          "context": 4096,
+          "prompt_tokens": 3968,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 36098424,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 26000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 308,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 25,
+              "stable_samples": 25,
+              "footprint_peak": 306119688,
+              "footprint_p95": 306119688,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616817129240000,
+                "span_ns": 2000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 306119688,
+                "footprint_high": 306119688,
+                "active_high": 270021264,
+                "residual": 36098424,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 36098424
+            },
+            "prefill": {
+              "samples": 14,
+              "stable_samples": 14,
+              "footprint_peak": 1104381488,
+              "footprint_p95": 1104381488,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616818162211000,
+                "span_ns": 6000,
+                "active": 437244060,
+                "cache": 591839340,
+                "managed": 1029083400,
+                "footprint": 1104381488,
+                "footprint_high": 1104381488,
+                "active_high": 1003573472,
+                "residual": 75298088,
+                "stable": true
+              },
+              "managed_peak": 1029083400,
+              "residual_p95": 75298088
+            },
+            "decode": {
+              "samples": 17,
+              "stable_samples": 13,
+              "footprint_peak": 442369608,
+              "footprint_p95": 442369608,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616818391293000,
+                "span_ns": 6000,
+                "active": 364878876,
+                "cache": 100228,
+                "managed": 364979104,
+                "footprint": 442369608,
+                "footprint_high": 1104381488,
+                "active_high": 364878876,
+                "residual": 77390504,
+                "stable": true
+              },
+              "managed_peak": 364979104,
+              "residual_p95": 77390504
+            }
+          },
+          "lifetime_footprint_peak": 1104381488
+        },
+        {
+          "active_prefill_peak": "957.08 MiB",
+          "grammar_vocab": 49152,
+          "context": 4096,
+          "prompt_tokens": 3968,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 37851560,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 29000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 259,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 26,
+              "stable_samples": 26,
+              "footprint_peak": 307872824,
+              "footprint_p95": 307872824,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616820797323000,
+                "span_ns": 12000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 307872824,
+                "footprint_high": 307872824,
+                "active_high": 270021264,
+                "residual": 37851560,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 37851560
+            },
+            "prefill": {
+              "samples": 14,
+              "stable_samples": 14,
+              "footprint_peak": 1105872408,
+              "footprint_p95": 1105872408,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616821743243000,
+                "span_ns": 6000,
+                "active": 955551960,
+                "cache": 73531440,
+                "managed": 1029083400,
+                "footprint": 1105872408,
+                "footprint_high": 1105872408,
+                "active_high": 1003573472,
+                "residual": 76789008,
+                "stable": true
+              },
+              "managed_peak": 1029083400,
+              "residual_p95": 76789008
+            },
+            "decode": {
+              "samples": 17,
+              "stable_samples": 14,
+              "footprint_peak": 1001129496,
+              "footprint_p95": 1001129496,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616822055202500,
+                "span_ns": 19000,
+                "active": 364878492,
+                "cache": 100612,
+                "managed": 364979104,
+                "footprint": 442926616,
+                "footprint_high": 1105872408,
+                "active_high": 364878876,
+                "residual": 77947512,
+                "stable": true
+              },
+              "managed_peak": 364979104,
+              "residual_p95": 77947512
+            }
+          },
+          "lifetime_footprint_peak": 1105872408
+        },
+        {
+          "active_prefill_peak": "957.08 MiB",
+          "grammar_vocab": 49152,
+          "context": 4096,
+          "prompt_tokens": 3968,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 35639768,
+          "loaded_samples": 11,
+          "sampling_p95_span_ns": 17000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 261,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 25,
+              "stable_samples": 25,
+              "footprint_peak": 305661032,
+              "footprint_p95": 305661032,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616831842012000,
+                "span_ns": 16000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 305661032,
+                "footprint_high": 305661032,
+                "active_high": 270021264,
+                "residual": 35639768,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 35639768
+            },
+            "prefill": {
+              "samples": 15,
+              "stable_samples": 14,
+              "footprint_peak": 1104430544,
+              "footprint_p95": 1104430544,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616832909593500,
+                "span_ns": 7000,
+                "active": 437244060,
+                "cache": 591839340,
+                "managed": 1029083400,
+                "footprint": 1104430544,
+                "footprint_high": 1104430544,
+                "active_high": 1003573472,
+                "residual": 75347144,
+                "stable": true
+              },
+              "managed_peak": 1029083400,
+              "residual_p95": 75347144
+            },
+            "decode": {
+              "samples": 17,
+              "stable_samples": 16,
+              "footprint_peak": 442566096,
+              "footprint_p95": 442566096,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616833156454000,
+                "span_ns": 8000,
+                "active": 364846620,
+                "cache": 132484,
+                "managed": 364979104,
+                "footprint": 442566096,
+                "footprint_high": 1104430544,
+                "active_high": 364846620,
+                "residual": 77586992,
+                "stable": true
+              },
+              "managed_peak": 364979104,
+              "residual_p95": 77586992
+            }
+          },
+          "lifetime_footprint_peak": 1104430544
+        }
+      ]
+    }
+  },
+  "holdout": {
+    "mid": {
+      "entries": 8192,
+      "merges": 7934,
+      "file_bytes": 175336,
+      "results": {
+        "1024": {
+          "loaded_residual": 25530816,
+          "loaded_range": [
+            25317824,
+            26366352
+          ],
+          "prefill_residual": 63816808,
+          "prefill_range": [
+            63767656,
+            64537680
+          ],
+          "lifetime_footprint": 687736176,
+          "active_prefill_peaks": [
+            "591.64 MiB",
+            "591.64 MiB",
+            "591.64 MiB"
+          ],
+          "grammar_vocab": [
+            49152
+          ],
+          "swap_pages": 0
+        },
+        "4096": {
+          "loaded_residual": 25547200,
+          "loaded_range": [
+            25334208,
+            26268120
+          ],
+          "prefill_residual": 64517416,
+          "prefill_range": [
+            63943976,
+            64877984
+          ],
+          "lifetime_footprint": 1093600816,
+          "active_prefill_peaks": [
+            "957.08 MiB",
+            "957.08 MiB",
+            "957.08 MiB"
+          ],
+          "grammar_vocab": [
+            49152
+          ],
+          "swap_pages": 0
+        }
+      },
+      "trials": [
+        {
+          "active_prefill_peak": "591.64 MiB",
+          "grammar_vocab": 49152,
+          "context": 1024,
+          "prompt_tokens": 896,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 25530816,
+          "loaded_samples": 11,
+          "sampling_p95_span_ns": 28000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 254,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 25,
+              "stable_samples": 25,
+              "footprint_peak": 295552080,
+              "footprint_p95": 295552080,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616860692086000,
+                "span_ns": 6000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 295552080,
+                "footprint_high": 295552080,
+                "active_high": 270021264,
+                "residual": 25530816,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 25530816
+            },
+            "prefill": {
+              "samples": 3,
+              "stable_samples": 3,
+              "footprint_peak": 687687024,
+              "footprint_p95": 687687024,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616861394705500,
+                "span_ns": 7000,
+                "active": 379289772,
+                "cache": 244629596,
+                "managed": 623919368,
+                "footprint": 687687024,
+                "footprint_high": 687687024,
+                "active_high": 620380416,
+                "residual": 63767656,
+                "stable": true
+              },
+              "managed_peak": 623919368,
+              "residual_p95": 63767656
+            },
+            "decode": {
+              "samples": 14,
+              "stable_samples": 9,
+              "footprint_peak": 360269168,
+              "footprint_p95": 360269168,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616861749352000,
+                "span_ns": 6000,
+                "active": 294031644,
+                "cache": 168580,
+                "managed": 294200224,
+                "footprint": 360269168,
+                "footprint_high": 687687024,
+                "active_high": 294067740,
+                "residual": 66068944,
+                "stable": true
+              },
+              "managed_peak": 294200224,
+              "residual_p95": 66068944
+            }
+          },
+          "lifetime_footprint_peak": 687687024
+        },
+        {
+          "active_prefill_peak": "591.64 MiB",
+          "grammar_vocab": 49152,
+          "context": 1024,
+          "prompt_tokens": 896,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 26366352,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 15000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 256,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 26,
+              "stable_samples": 26,
+              "footprint_peak": 296387616,
+              "footprint_p95": 296387616,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616871728041500,
+                "span_ns": 7000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 296387616,
+                "footprint_high": 296387616,
+                "active_high": 270021264,
+                "residual": 26366352,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 26366352
+            },
+            "prefill": {
+              "samples": 2,
+              "stable_samples": 2,
+              "footprint_peak": 688457048,
+              "footprint_p95": 688457048,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616872393887000,
+                "span_ns": 4000,
+                "active": 617038064,
+                "cache": 6881304,
+                "managed": 623919368,
+                "footprint": 688457048,
+                "footprint_high": 688457048,
+                "active_high": 620380416,
+                "residual": 64537680,
+                "stable": true
+              },
+              "managed_peak": 623919368,
+              "residual_p95": 64537680
+            },
+            "decode": {
+              "samples": 14,
+              "stable_samples": 10,
+              "footprint_peak": 360416600,
+              "footprint_p95": 360416600,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616872754362500,
+                "span_ns": 5000,
+                "active": 294031644,
+                "cache": 168580,
+                "managed": 294200224,
+                "footprint": 360416600,
+                "footprint_high": 688473432,
+                "active_high": 294067740,
+                "residual": 66216376,
+                "stable": true
+              },
+              "managed_peak": 294200224,
+              "residual_p95": 66216376
+            }
+          },
+          "lifetime_footprint_peak": 688473432
+        },
+        {
+          "active_prefill_peak": "591.64 MiB",
+          "grammar_vocab": 49152,
+          "context": 1024,
+          "prompt_tokens": 896,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 25317824,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 29000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 254,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 25,
+              "stable_samples": 25,
+              "footprint_peak": 295339088,
+              "footprint_p95": 295339088,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616875401108500,
+                "span_ns": 5000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 295339088,
+                "footprint_high": 295339088,
+                "active_high": 270021264,
+                "residual": 25317824,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 25317824
+            },
+            "prefill": {
+              "samples": 4,
+              "stable_samples": 4,
+              "footprint_peak": 687736176,
+              "footprint_p95": 687736176,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616876132135500,
+                "span_ns": 3000,
+                "active": 379289772,
+                "cache": 244629596,
+                "managed": 623919368,
+                "footprint": 687736176,
+                "footprint_high": 687736176,
+                "active_high": 620380416,
+                "residual": 63816808,
+                "stable": true
+              },
+              "managed_peak": 623919368,
+              "residual_p95": 63816808
+            },
+            "decode": {
+              "samples": 14,
+              "stable_samples": 13,
+              "footprint_peak": 360334704,
+              "footprint_p95": 360334704,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616876522141500,
+                "span_ns": 3000,
+                "active": 294067740,
+                "cache": 132484,
+                "managed": 294200224,
+                "footprint": 360334704,
+                "footprint_high": 687736176,
+                "active_high": 294067740,
+                "residual": 66134480,
+                "stable": true
+              },
+              "managed_peak": 294200224,
+              "residual_p95": 66134480
+            }
+          },
+          "lifetime_footprint_peak": 687736176
+        },
+        {
+          "active_prefill_peak": "957.08 MiB",
+          "grammar_vocab": 49152,
+          "context": 4096,
+          "prompt_tokens": 3968,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 25547200,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 13000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 266,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 25,
+              "stable_samples": 25,
+              "footprint_peak": 295568464,
+              "footprint_p95": 295568464,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616862284588000,
+                "span_ns": 6000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 295568464,
+                "footprint_high": 295568464,
+                "active_high": 270021264,
+                "residual": 25547200,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 25547200
+            },
+            "prefill": {
+              "samples": 14,
+              "stable_samples": 13,
+              "footprint_peak": 1093961384,
+              "footprint_p95": 1093961384,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616863201018500,
+                "span_ns": 3000,
+                "active": 955551960,
+                "cache": 73531440,
+                "managed": 1029083400,
+                "footprint": 1093961384,
+                "footprint_high": 1093961384,
+                "active_high": 1003573472,
+                "residual": 64877984,
+                "stable": true
+              },
+              "managed_peak": 1029083400,
+              "residual_p95": 64877984
+            },
+            "decode": {
+              "samples": 17,
+              "stable_samples": 14,
+              "footprint_peak": 747996840,
+              "footprint_p95": 747996840,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616863348832000,
+                "span_ns": 4000,
+                "active": 364778652,
+                "cache": 142852,
+                "managed": 364921504,
+                "footprint": 747996840,
+                "footprint_high": 1093961384,
+                "active_high": 364810524,
+                "residual": 383075336,
+                "stable": true
+              },
+              "managed_peak": 364979104,
+              "residual_p95": 383075336
+            }
+          },
+          "lifetime_footprint_peak": 1093961384
+        },
+        {
+          "active_prefill_peak": "957.08 MiB",
+          "grammar_vocab": 49152,
+          "context": 4096,
+          "prompt_tokens": 3968,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 26268120,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 15000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 266,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 26,
+              "stable_samples": 26,
+              "footprint_peak": 296289384,
+              "footprint_p95": 296289384,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616873321082500,
+                "span_ns": 11000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 296289384,
+                "footprint_high": 296289384,
+                "active_high": 270021264,
+                "residual": 26268120,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 26268120
+            },
+            "prefill": {
+              "samples": 14,
+              "stable_samples": 14,
+              "footprint_peak": 1093600816,
+              "footprint_p95": 1093600816,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616874248832500,
+                "span_ns": 5000,
+                "active": 955551960,
+                "cache": 73531440,
+                "managed": 1029083400,
+                "footprint": 1093600816,
+                "footprint_high": 1093600816,
+                "active_high": 1003573472,
+                "residual": 64517416,
+                "stable": true
+              },
+              "managed_peak": 1029083400,
+              "residual_p95": 64517416
+            },
+            "decode": {
+              "samples": 17,
+              "stable_samples": 13,
+              "footprint_peak": 431572528,
+              "footprint_p95": 431572528,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616874793878500,
+                "span_ns": 5000,
+                "active": 364846620,
+                "cache": 132484,
+                "managed": 364979104,
+                "footprint": 431572528,
+                "footprint_high": 1093600816,
+                "active_high": 364846620,
+                "residual": 66593424,
+                "stable": true
+              },
+              "managed_peak": 364979104,
+              "residual_p95": 66593424
+            }
+          },
+          "lifetime_footprint_peak": 1093600816
+        },
+        {
+          "active_prefill_peak": "957.08 MiB",
+          "grammar_vocab": 49152,
+          "context": 4096,
+          "prompt_tokens": 3968,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 25334208,
+          "loaded_samples": 13,
+          "sampling_p95_span_ns": 32000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 261,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 25,
+              "stable_samples": 25,
+              "footprint_peak": 295355472,
+              "footprint_p95": 295355472,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616877075283500,
+                "span_ns": 7000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 295355472,
+                "footprint_high": 295355472,
+                "active_high": 270021264,
+                "residual": 25334208,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 25334208
+            },
+            "prefill": {
+              "samples": 15,
+              "stable_samples": 15,
+              "footprint_peak": 1093027376,
+              "footprint_p95": 1093027376,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616878001052000,
+                "span_ns": 6000,
+                "active": 955551960,
+                "cache": 73531440,
+                "managed": 1029083400,
+                "footprint": 1093027376,
+                "footprint_high": 1093027376,
+                "active_high": 1003573472,
+                "residual": 63943976,
+                "stable": true
+              },
+              "managed_peak": 1029083400,
+              "residual_p95": 63943976
+            },
+            "decode": {
+              "samples": 16,
+              "stable_samples": 14,
+              "footprint_peak": 431392304,
+              "footprint_p95": 431392304,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616878578969500,
+                "span_ns": 5000,
+                "active": 364878492,
+                "cache": 100612,
+                "managed": 364979104,
+                "footprint": 431392304,
+                "footprint_high": 1093027376,
+                "active_high": 364878876,
+                "residual": 66413200,
+                "stable": true
+              },
+              "managed_peak": 364979104,
+              "residual_p95": 66413200
+            }
+          },
+          "lifetime_footprint_peak": 1093027376
+        }
+      ]
+    },
+    "vocab-only": {
+      "entries": 49152,
+      "merges": 0,
+      "file_bytes": 609093,
+      "results": {
+        "1024": {
+          "loaded_residual": 28676520,
+          "loaded_range": [
+            28053928,
+            28987840
+          ],
+          "prefill_residual": 67290192,
+          "prefill_range": [
+            67273784,
+            67470440
+          ],
+          "lifetime_footprint": 691225944,
+          "active_prefill_peaks": [
+            "591.64 MiB",
+            "591.64 MiB",
+            "591.64 MiB"
+          ],
+          "grammar_vocab": [
+            49152
+          ],
+          "swap_pages": 0
+        },
+        "4096": {
+          "loaded_residual": 28643776,
+          "loaded_range": [
+            28463552,
+            29446568
+          ],
+          "prefill_residual": 67843416,
+          "prefill_range": [
+            67745064,
+            68728152
+          ],
+          "lifetime_footprint": 1096926816,
+          "active_prefill_peaks": [
+            "957.08 MiB",
+            "957.08 MiB",
+            "957.08 MiB"
+          ],
+          "grammar_vocab": [
+            49152
+          ],
+          "swap_pages": 0
+        }
+      },
+      "trials": [
+        {
+          "active_prefill_peak": "591.64 MiB",
+          "grammar_vocab": 49152,
+          "context": 1024,
+          "prompt_tokens": 896,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 28676520,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 28000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 259,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 25,
+              "stable_samples": 25,
+              "footprint_peak": 298697784,
+              "footprint_p95": 298697784,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616864366401000,
+                "span_ns": 4000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 298697784,
+                "footprint_high": 298697784,
+                "active_high": 270021264,
+                "residual": 28676520,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 28676520
+            },
+            "prefill": {
+              "samples": 3,
+              "stable_samples": 2,
+              "footprint_peak": 691193152,
+              "footprint_p95": 691193152,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616865036374500,
+                "span_ns": 7000,
+                "active": 585728232,
+                "cache": 38191136,
+                "managed": 623919368,
+                "footprint": 691193152,
+                "footprint_high": 691193152,
+                "active_high": 620380416,
+                "residual": 67273784,
+                "stable": true
+              },
+              "managed_peak": 623919368,
+              "residual_p95": 67273784
+            },
+            "decode": {
+              "samples": 13,
+              "stable_samples": 6,
+              "footprint_peak": 364463424,
+              "footprint_p95": 364463424,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616865234574000,
+                "span_ns": 6000,
+                "active": 294063516,
+                "cache": 136708,
+                "managed": 294200224,
+                "footprint": 364463424,
+                "footprint_high": 691193152,
+                "active_high": 294099612,
+                "residual": 70263200,
+                "stable": true
+              },
+              "managed_peak": 294200224,
+              "residual_p95": 70263200
+            }
+          },
+          "lifetime_footprint_peak": 691193152
+        },
+        {
+          "active_prefill_peak": "591.64 MiB",
+          "grammar_vocab": 49152,
+          "context": 1024,
+          "prompt_tokens": 896,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 28987840,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 17000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 257,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 26,
+              "stable_samples": 26,
+              "footprint_peak": 299009104,
+              "footprint_p95": 299009104,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616868049026500,
+                "span_ns": 7000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 299009104,
+                "footprint_high": 299009104,
+                "active_high": 270021264,
+                "residual": 28987840,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 28987840
+            },
+            "prefill": {
+              "samples": 2,
+              "stable_samples": 2,
+              "footprint_peak": 691209560,
+              "footprint_p95": 691209560,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616868717308000,
+                "span_ns": 10000,
+                "active": 617038064,
+                "cache": 6881304,
+                "managed": 623919368,
+                "footprint": 691209560,
+                "footprint_high": 691209560,
+                "active_high": 620380416,
+                "residual": 67290192,
+                "stable": true
+              },
+              "managed_peak": 623919368,
+              "residual_p95": 67290192
+            },
+            "decode": {
+              "samples": 14,
+              "stable_samples": 9,
+              "footprint_peak": 477103472,
+              "footprint_p95": 477103472,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616868941841500,
+                "span_ns": 5000,
+                "active": 294063516,
+                "cache": 136708,
+                "managed": 294200224,
+                "footprint": 365905264,
+                "footprint_high": 691225944,
+                "active_high": 294099612,
+                "residual": 71705040,
+                "stable": true
+              },
+              "managed_peak": 294200224,
+              "residual_p95": 71705040
+            }
+          },
+          "lifetime_footprint_peak": 691225944
+        },
+        {
+          "active_prefill_peak": "591.64 MiB",
+          "grammar_vocab": 49152,
+          "context": 1024,
+          "prompt_tokens": 896,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 28053928,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 14000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 254,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 25,
+              "stable_samples": 25,
+              "footprint_peak": 298075192,
+              "footprint_p95": 298075192,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616879152377000,
+                "span_ns": 8000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 298075192,
+                "footprint_high": 298075192,
+                "active_high": 270021264,
+                "residual": 28053928,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 28053928
+            },
+            "prefill": {
+              "samples": 3,
+              "stable_samples": 3,
+              "footprint_peak": 691389808,
+              "footprint_p95": 691389808,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616879852058000,
+                "span_ns": 12000,
+                "active": 585728232,
+                "cache": 38191136,
+                "managed": 623919368,
+                "footprint": 691389808,
+                "footprint_high": 691389808,
+                "active_high": 620380416,
+                "residual": 67470440,
+                "stable": true
+              },
+              "managed_peak": 623919368,
+              "residual_p95": 67470440
+            },
+            "decode": {
+              "samples": 14,
+              "stable_samples": 11,
+              "footprint_peak": 365036912,
+              "footprint_p95": 365036912,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616880045074500,
+                "span_ns": 5000,
+                "active": 293977880,
+                "cache": 222344,
+                "managed": 294200224,
+                "footprint": 365036912,
+                "footprint_high": 691438960,
+                "active_high": 294101148,
+                "residual": 70836688,
+                "stable": true
+              },
+              "managed_peak": 294200224,
+              "residual_p95": 70836688
+            }
+          },
+          "lifetime_footprint_peak": 691438960
+        },
+        {
+          "active_prefill_peak": "957.08 MiB",
+          "grammar_vocab": 49152,
+          "context": 4096,
+          "prompt_tokens": 3968,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 28463552,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 24000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 259,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 26,
+              "stable_samples": 26,
+              "footprint_peak": 298484816,
+              "footprint_p95": 298484816,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616865972205500,
+                "span_ns": 5000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 298484816,
+                "footprint_high": 298484816,
+                "active_high": 270021264,
+                "residual": 28463552,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 28463552
+            },
+            "prefill": {
+              "samples": 13,
+              "stable_samples": 13,
+              "footprint_peak": 1096926816,
+              "footprint_p95": 1096926816,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616866906577000,
+                "span_ns": 6000,
+                "active": 894161108,
+                "cache": 134922292,
+                "managed": 1029083400,
+                "footprint": 1096926816,
+                "footprint_high": 1096926816,
+                "active_high": 1003573472,
+                "residual": 67843416,
+                "stable": true
+              },
+              "managed_peak": 1029083400,
+              "residual_p95": 523760984
+            },
+            "decode": {
+              "samples": 17,
+              "stable_samples": 12,
+              "footprint_peak": 752944736,
+              "footprint_p95": 752944736,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616867168124500,
+                "span_ns": 5000,
+                "active": 364846620,
+                "cache": 132484,
+                "managed": 364979104,
+                "footprint": 435603040,
+                "footprint_high": 1096926816,
+                "active_high": 364846620,
+                "residual": 70623936,
+                "stable": true
+              },
+              "managed_peak": 364979104,
+              "residual_p95": 70623936
+            }
+          },
+          "lifetime_footprint_peak": 1096926816
+        },
+        {
+          "active_prefill_peak": "957.08 MiB",
+          "grammar_vocab": 49152,
+          "context": 4096,
+          "prompt_tokens": 3968,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 28643776,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 30000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 257,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 26,
+              "stable_samples": 26,
+              "footprint_peak": 298665040,
+              "footprint_p95": 298665040,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616869591981500,
+                "span_ns": 15000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 298665040,
+                "footprint_high": 298665040,
+                "active_high": 270021264,
+                "residual": 28643776,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 28643776
+            },
+            "prefill": {
+              "samples": 14,
+              "stable_samples": 14,
+              "footprint_peak": 1096828464,
+              "footprint_p95": 1096828464,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616870568823000,
+                "span_ns": 6000,
+                "active": 894161108,
+                "cache": 134922292,
+                "managed": 1029083400,
+                "footprint": 1096828464,
+                "footprint_high": 1096828464,
+                "active_high": 1003573472,
+                "residual": 67745064,
+                "stable": true
+              },
+              "managed_peak": 1029083400,
+              "residual_p95": 67745064
+            },
+            "decode": {
+              "samples": 17,
+              "stable_samples": 16,
+              "footprint_peak": 436487728,
+              "footprint_p95": 436487728,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616871166835000,
+                "span_ns": 4000,
+                "active": 366145308,
+                "cache": 108676,
+                "managed": 366253984,
+                "footprint": 436487728,
+                "footprint_high": 1096828464,
+                "active_high": 366145308,
+                "residual": 70233744,
+                "stable": true
+              },
+              "managed_peak": 366253984,
+              "residual_p95": 70233744
+            }
+          },
+          "lifetime_footprint_peak": 1096828464
+        },
+        {
+          "active_prefill_peak": "957.08 MiB",
+          "grammar_vocab": 49152,
+          "context": 4096,
+          "prompt_tokens": 3968,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 29446568,
+          "loaded_samples": 12,
+          "sampling_p95_span_ns": 28000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 260,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 26,
+              "stable_samples": 26,
+              "footprint_peak": 299467832,
+              "footprint_p95": 299467832,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616880791220000,
+                "span_ns": 6000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 299467832,
+                "footprint_high": 299467832,
+                "active_high": 270021264,
+                "residual": 29446568,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 29446568
+            },
+            "prefill": {
+              "samples": 14,
+              "stable_samples": 14,
+              "footprint_peak": 1097811552,
+              "footprint_p95": 1097811552,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616881713739000,
+                "span_ns": 8000,
+                "active": 894161108,
+                "cache": 134922292,
+                "managed": 1029083400,
+                "footprint": 1097811552,
+                "footprint_high": 1097811552,
+                "active_high": 1003573472,
+                "residual": 68728152,
+                "stable": true
+              },
+              "managed_peak": 1029083400,
+              "residual_p95": 68728152
+            },
+            "decode": {
+              "samples": 17,
+              "stable_samples": 16,
+              "footprint_peak": 435750496,
+              "footprint_p95": 435750496,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616881971904500,
+                "span_ns": 7000,
+                "active": 364846620,
+                "cache": 132484,
+                "managed": 364979104,
+                "footprint": 435750496,
+                "footprint_high": 1097811552,
+                "active_high": 364846620,
+                "residual": 70771392,
+                "stable": true
+              },
+              "managed_peak": 364979104,
+              "residual_p95": 70771392
+            }
+          },
+          "lifetime_footprint_peak": 1097811552
+        }
+      ]
+    }
+  },
+  "forecast": {
+    "mid": {
+      "1024": {
+        "entries": {
+          "loaded_residual": 25760713.5301673,
+          "prefill_residual": 64177777.530167304
+        },
+        "file_bytes": {
+          "loaded_residual": 25552613.407065876,
+          "prefill_residual": 63969677.407065876
+        },
+        "constant": {
+          "loaded_residual": 23564688,
+          "prefill_residual": 61981752
+        }
+      },
+      "4096": {
+        "entries": {
+          "loaded_residual": 25873037.372601956,
+          "prefill_residual": 64728613.372601956
+        },
+        "file_bytes": {
+          "loaded_residual": 25685344.86420462,
+          "prefill_residual": 64540920.864204615
+        },
+        "constant": {
+          "loaded_residual": 23892368,
+          "prefill_residual": 62747944
+        }
+      }
+    },
+    "vocab-only": {
+      "1024": {
+        "entries": {
+          "loaded_residual": 37097896.0,
+          "prefill_residual": 75514960.0
+        },
+        "file_bytes": {
+          "loaded_residual": 30552680.44441908,
+          "prefill_residual": 68969744.44441909
+        },
+        "constant": {
+          "loaded_residual": 23564688,
+          "prefill_residual": 61981752
+        }
+      },
+      "4096": {
+        "entries": {
+          "loaded_residual": 36098424.0,
+          "prefill_residual": 74954000.0
+        },
+        "file_bytes": {
+          "loaded_residual": 30195073.692852437,
+          "prefill_residual": 69050649.69285244
+        },
+        "constant": {
+          "loaded_residual": 23892368,
+          "prefill_residual": 62747944
+        }
+      }
+    }
+  },
+  "scores": {
+    "constant": {
+      "loaded_residual": 3.2031707763671875,
+      "prefill_residual": 3.3047332763671875
+    },
+    "entries": {
+      "loaded_residual": 3.710024534512499,
+      "prefill_residual": 3.562714352687504
+    },
+    "file_bytes": {
+      "loaded_residual": 0.8055889878545077,
+      "prefill_residual": 0.6485476970283095
+    }
+  }
+}

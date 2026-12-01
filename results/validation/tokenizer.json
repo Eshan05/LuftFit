@@ -1,0 +1,396 @@
+{
+  "source_sha256": {
+    "controlled tokenizer comparison": "9ebb0369e57b585495d862f4a20c9b4e34dcfc80b2df944899e1ed1f9ea9a2e8",
+    "adapted tokenizer comparison": "19e15a12c7f2ab164ece818deed5c533bba4e7b7a3a65fb84eb244558c7ebc86",
+    "first-generation warm-up comparison": "a21917fde9964ec797d0f4d9fd26b3306d95a26cf8b56b63c1d3c562e5402063"
+  },
+  "controlled": {
+    "anchors": {
+      "small": {
+        "entries": 258,
+        "merges": 0,
+        "file_bytes": 2883,
+        "results": {
+          "1024": {
+            "loaded_residual": 23564688,
+            "loaded_range": [
+              23466384,
+              23744912
+            ],
+            "prefill_residual": 61981752,
+            "prefill_range": [
+              61916216,
+              62260304
+            ],
+            "lifetime_footprint": 685917504,
+            "active_prefill_peaks": [
+              "591.64 MiB",
+              "591.64 MiB",
+              "591.64 MiB"
+            ],
+            "grammar_vocab": [
+              49152
+            ],
+            "swap_pages": 0
+          },
+          "4096": {
+            "loaded_residual": 23892368,
+            "loaded_range": [
+              23876032,
+              23908776
+            ],
+            "prefill_residual": 62747944,
+            "prefill_range": [
+              62649592,
+              62895352
+            ],
+            "lifetime_footprint": 1091831344,
+            "active_prefill_peaks": [
+              "957.08 MiB",
+              "957.08 MiB",
+              "957.08 MiB"
+            ],
+            "grammar_vocab": [
+              49152
+            ],
+            "swap_pages": 0
+          }
+        }
+      },
+      "full": {
+        "entries": 49152,
+        "merges": 48894,
+        "file_bytes": 1176892,
+        "results": {
+          "1024": {
+            "loaded_residual": 37097896,
+            "loaded_range": [
+              36639144,
+              37523928
+            ],
+            "prefill_residual": 75416632,
+            "prefill_range": [
+              75220048,
+              75908200
+            ],
+            "lifetime_footprint": 699336000,
+            "active_prefill_peaks": [
+              "591.64 MiB",
+              "591.64 MiB",
+              "591.64 MiB"
+            ],
+            "grammar_vocab": [
+              49152
+            ],
+            "swap_pages": 0
+          },
+          "4096": {
+            "loaded_residual": 36098424,
+            "loaded_range": [
+              35639768,
+              37851560
+            ],
+            "prefill_residual": 75347144,
+            "prefill_range": [
+              75298088,
+              76789008
+            ],
+            "lifetime_footprint": 1104430544,
+            "active_prefill_peaks": [
+              "957.08 MiB",
+              "957.08 MiB",
+              "957.08 MiB"
+            ],
+            "grammar_vocab": [
+              49152
+            ],
+            "swap_pages": 0
+          }
+        }
+      }
+    },
+    "holdout": {
+      "mid": {
+        "entries": 8192,
+        "merges": 7934,
+        "file_bytes": 175336,
+        "results": {
+          "1024": {
+            "loaded_residual": 25530816,
+            "loaded_range": [
+              25317824,
+              26366352
+            ],
+            "prefill_residual": 63816808,
+            "prefill_range": [
+              63767656,
+              64537680
+            ],
+            "lifetime_footprint": 687736176,
+            "active_prefill_peaks": [
+              "591.64 MiB",
+              "591.64 MiB",
+              "591.64 MiB"
+            ],
+            "grammar_vocab": [
+              49152
+            ],
+            "swap_pages": 0
+          },
+          "4096": {
+            "loaded_residual": 25547200,
+            "loaded_range": [
+              25334208,
+              26268120
+            ],
+            "prefill_residual": 64517416,
+            "prefill_range": [
+              63943976,
+              64877984
+            ],
+            "lifetime_footprint": 1093600816,
+            "active_prefill_peaks": [
+              "957.08 MiB",
+              "957.08 MiB",
+              "957.08 MiB"
+            ],
+            "grammar_vocab": [
+              49152
+            ],
+            "swap_pages": 0
+          }
+        }
+      },
+      "vocab-only": {
+        "entries": 49152,
+        "merges": 0,
+        "file_bytes": 609093,
+        "results": {
+          "1024": {
+            "loaded_residual": 28676520,
+            "loaded_range": [
+              28053928,
+              28987840
+            ],
+            "prefill_residual": 67290192,
+            "prefill_range": [
+              67273784,
+              67470440
+            ],
+            "lifetime_footprint": 691225944,
+            "active_prefill_peaks": [
+              "591.64 MiB",
+              "591.64 MiB",
+              "591.64 MiB"
+            ],
+            "grammar_vocab": [
+              49152
+            ],
+            "swap_pages": 0
+          },
+          "4096": {
+            "loaded_residual": 28643776,
+            "loaded_range": [
+              28463552,
+              29446568
+            ],
+            "prefill_residual": 67843416,
+            "prefill_range": [
+              67745064,
+              68728152
+            ],
+            "lifetime_footprint": 1096926816,
+            "active_prefill_peaks": [
+              "957.08 MiB",
+              "957.08 MiB",
+              "957.08 MiB"
+            ],
+            "grammar_vocab": [
+              49152
+            ],
+            "swap_pages": 0
+          }
+        }
+      }
+    },
+    "forecast": {
+      "mid": {
+        "1024": {
+          "entries": {
+            "loaded_residual": 25760713.5301673,
+            "prefill_residual": 64177777.530167304
+          },
+          "file_bytes": {
+            "loaded_residual": 25552613.407065876,
+            "prefill_residual": 63969677.407065876
+          },
+          "constant": {
+            "loaded_residual": 23564688,
+            "prefill_residual": 61981752
+          }
+        },
+        "4096": {
+          "entries": {
+            "loaded_residual": 25873037.372601956,
+            "prefill_residual": 64728613.372601956
+          },
+          "file_bytes": {
+            "loaded_residual": 25685344.86420462,
+            "prefill_residual": 64540920.864204615
+          },
+          "constant": {
+            "loaded_residual": 23892368,
+            "prefill_residual": 62747944
+          }
+        }
+      },
+      "vocab-only": {
+        "1024": {
+          "entries": {
+            "loaded_residual": 37097896.0,
+            "prefill_residual": 75514960.0
+          },
+          "file_bytes": {
+            "loaded_residual": 30552680.44441908,
+            "prefill_residual": 68969744.44441909
+          },
+          "constant": {
+            "loaded_residual": 23564688,
+            "prefill_residual": 61981752
+          }
+        },
+        "4096": {
+          "entries": {
+            "loaded_residual": 36098424.0,
+            "prefill_residual": 74954000.0
+          },
+          "file_bytes": {
+            "loaded_residual": 30195073.692852437,
+            "prefill_residual": 69050649.69285244
+          },
+          "constant": {
+            "loaded_residual": 23892368,
+            "prefill_residual": 62747944
+          }
+        }
+      }
+    },
+    "scores": {
+      "constant": {
+        "loaded_residual": 3.2031707763671875,
+        "prefill_residual": 3.3047332763671875
+      },
+      "entries": {
+        "loaded_residual": 3.710024534512499,
+        "prefill_residual": 3.562714352687504
+      },
+      "file_bytes": {
+        "loaded_residual": 0.8055889878545077,
+        "prefill_residual": 0.6485476970283095
+      }
+    }
+  },
+  "adapted_release": {
+    "measurements": {
+      "entries": 49152,
+      "merges": 48900,
+      "file_bytes": 2104479,
+      "results": {
+        "1024": {
+          "loaded_residual": 34836928,
+          "loaded_range": [
+            34296256,
+            35099024
+          ],
+          "prefill_residual": 73221224,
+          "prefill_range": [
+            72549480,
+            73516112
+          ],
+          "lifetime_footprint": 697156976,
+          "active_prefill_peaks": [
+            "591.64 MiB",
+            "591.64 MiB",
+            "591.64 MiB"
+          ],
+          "grammar_vocab": [
+            49152
+          ],
+          "swap_pages": 0
+        },
+        "4096": {
+          "loaded_residual": 34918896,
+          "loaded_range": [
+            34902488,
+            35230144
+          ],
+          "prefill_residual": 74364272,
+          "prefill_range": [
+            73938288,
+            74397088
+          ],
+          "lifetime_footprint": 1103480440,
+          "active_prefill_peaks": [
+            "957.08 MiB",
+            "957.08 MiB",
+            "957.08 MiB"
+          ],
+          "grammar_vocab": [
+            49152
+          ],
+          "swap_pages": 0
+        }
+      }
+    },
+    "forecast": {
+      "1024": {
+        "constant": {
+          "loaded_residual": 23564688,
+          "prefill_residual": 61981752
+        },
+        "raw_file_bytes": {
+          "loaded_residual": 47790512.33351703,
+          "prefill_residual": 86207576.33351703
+        },
+        "compact_json_bytes": {
+          "loaded_residual": 39296564.34741472,
+          "prefill_residual": 77713628.34741472
+        },
+        "vocab_entries": {
+          "loaded_residual": 37097896.0,
+          "prefill_residual": 75514960.0
+        }
+      },
+      "4096": {
+        "constant": {
+          "loaded_residual": 23892368,
+          "prefill_residual": 62747944
+        },
+        "raw_file_bytes": {
+          "loaded_residual": 45742454.724527664,
+          "prefill_residual": 84598030.72452766
+        },
+        "compact_json_bytes": {
+          "loaded_residual": 38081477.01846919,
+          "prefill_residual": 76937053.0184692
+        },
+        "vocab_entries": {
+          "loaded_residual": 36098424.0,
+          "prefill_residual": 74954000.0
+        }
+      }
+    }
+  },
+  "warm_up": {
+    "1024": {
+      "ready_residual": 63132120,
+      "prefill_residual": 63556936,
+      "runner_peak": 661488720
+    },
+    "4096": {
+      "ready_residual": 62788104,
+      "prefill_residual": 63962512,
+      "runner_peak": 1106592920
+    }
+  }
+}

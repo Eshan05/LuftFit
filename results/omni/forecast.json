@@ -1,0 +1,155 @@
+{
+  "created_at": "2026-12-07T03:43:30.263195+00:00",
+  "ollama": "0.40.19",
+  "mlx": "0.32.5",
+  "model": "lfm3-omni:latest",
+  "quantization": "nvfp4",
+  "manifest_sha256": "ad6befc33bd02140bc375d5fc31689aea2feb7c1fd0589e2ae4e57a8e216c118",
+  "tensor_payload_bytes": 2373215432,
+  "tensor_payload_bytes_by_module": {
+    "codec": 147120740,
+    "model.audio_encoder": 219010688,
+    "model.audio_projector": 11545600,
+    "model.codebook_embedding": 99139584,
+    "model.depth_decoder": 167797120,
+    "model.language_model": 1349840996,
+    "model.multi_modal_projector": 50348032,
+    "model.vision_tower": 328412672
+  },
+  "budget_metric": "MLX active prefill peak through the last prompt chunk",
+  "hypothetical_active_budgets_gib": [
+    3,
+    3.5,
+    4,
+    4.5,
+    5
+  ],
+  "forecast_scope": "Single cold text request, native MLX BF16 KV. Baseline covers prefill weights and cache storage. Replay models in-flight compute and cache lifetimes. Neither forecasts process footprint or p95. The scheduler-queue scenario is scored as a point prediction.",
+  "source_hashes": {
+    "luftfit.mlx_command_buffers": "f345c0905e16121554c1e51cad30df5a6ae56da145100fd61f200c04c543324f",
+    "luftfit.ollama_command_buffers": "efaf2c9d0a7da9ff53762b0a7af031b98d13a77f9848a2e08efda2d319b2a903",
+    "luftfit.ollama_peak": "07c6aab758c3224c2e0c982a3298875ff66596a85eaed32280520f7c05d4072e"
+  },
+  "cases": [
+    {
+      "context": 16384,
+      "input_tokens": 15872,
+      "max_output_tokens": 512,
+      "prompt_file": "prompt-16384.txt",
+      "prompt_sha256": "495f75bdac5a7cc501f33f8b70883cb8e17b79a0270d617824f2c67480fa58f6",
+      "weights_plus_cache_bytes": 2586899708,
+      "replay": {
+        "completed_on_submit_peak_bytes": {
+          "bytes": 2678066376,
+          "chunk_end_tokens": 15871,
+          "command_buffers_in_chunk": 54
+        },
+        "scheduler_queue_peak_bytes": {
+          "bytes": 3240924360,
+          "chunk_end_tokens": 14336,
+          "command_buffers_in_chunk": 65
+        }
+      }
+    },
+    {
+      "context": 32768,
+      "input_tokens": 32256,
+      "max_output_tokens": 512,
+      "prompt_file": "prompt-32768.txt",
+      "prompt_sha256": "7ece248bc17c7e6ac293a89bac7c921f7fdbb36f5dcd74ed99dae7ea8f5918a5",
+      "weights_plus_cache_bytes": 2788226300,
+      "replay": {
+        "completed_on_submit_peak_bytes": {
+          "bytes": 2876247240,
+          "chunk_end_tokens": 32255,
+          "command_buffers_in_chunk": 60
+        },
+        "scheduler_queue_peak_bytes": {
+          "bytes": 3408696520,
+          "chunk_end_tokens": 30720,
+          "command_buffers_in_chunk": 71
+        }
+      }
+    },
+    {
+      "context": 49152,
+      "input_tokens": 48640,
+      "max_output_tokens": 512,
+      "prompt_file": "prompt-49152.txt",
+      "prompt_sha256": "82eb8d461fd8a188c689e4c9854bf84772a96657058a717872e19a9461ae2b85",
+      "weights_plus_cache_bytes": 2989552892,
+      "replay": {
+        "completed_on_submit_peak_bytes": {
+          "bytes": 3077573832,
+          "chunk_end_tokens": 48639,
+          "command_buffers_in_chunk": 66
+        },
+        "scheduler_queue_peak_bytes": {
+          "bytes": 3609957576,
+          "chunk_end_tokens": 47104,
+          "command_buffers_in_chunk": 77
+        }
+      }
+    },
+    {
+      "context": 65536,
+      "input_tokens": 65024,
+      "max_output_tokens": 512,
+      "prompt_file": "prompt-65536.txt",
+      "prompt_sha256": "29e1c5277a59188591791afe616c161b1b33bbee978fa051e3d479c160e90777",
+      "weights_plus_cache_bytes": 3190879484,
+      "replay": {
+        "completed_on_submit_peak_bytes": {
+          "bytes": 3278900424,
+          "chunk_end_tokens": 65023,
+          "command_buffers_in_chunk": 72
+        },
+        "scheduler_queue_peak_bytes": {
+          "bytes": 3844838600,
+          "chunk_end_tokens": 63488,
+          "command_buffers_in_chunk": 83
+        }
+      }
+    },
+    {
+      "context": 98304,
+      "input_tokens": 97792,
+      "max_output_tokens": 512,
+      "prompt_file": "prompt-98304.txt",
+      "prompt_sha256": "868ac2b26e06aa536ba0ad154e9a749db4128c470e3f6d66bb00b04c087946f8",
+      "weights_plus_cache_bytes": 3593532668,
+      "replay": {
+        "completed_on_submit_peak_bytes": {
+          "bytes": 3709389000,
+          "chunk_end_tokens": 97791,
+          "command_buffers_in_chunk": 78
+        },
+        "scheduler_queue_peak_bytes": {
+          "bytes": 4247557320,
+          "chunk_end_tokens": 96256,
+          "command_buffers_in_chunk": 89
+        }
+      }
+    },
+    {
+      "context": 128000,
+      "input_tokens": 127488,
+      "max_output_tokens": 512,
+      "prompt_file": "prompt-128000.txt",
+      "prompt_sha256": "aad658321704b29f9edd683f4aabc6e0d4d255c19c1087d6fc3968a3125f6f83",
+      "weights_plus_cache_bytes": 3957398780,
+      "replay": {
+        "completed_on_submit_peak_bytes": {
+          "bytes": 4114110664,
+          "chunk_end_tokens": 127487,
+          "command_buffers_in_chunk": 48
+        },
+        "scheduler_queue_peak_bytes": {
+          "bytes": 4683699400,
+          "chunk_end_tokens": 126976,
+          "command_buffers_in_chunk": 89
+        }
+      }
+    }
+  ]
+}

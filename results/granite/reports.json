@@ -1,0 +1,38 @@
+{
+  "rtx_3080_ti_12g_q6k_fp16_kv": {
+    "source": "https://atomic.chat/blog/guides/best-local-llm-12gb",
+    "scope": "llama.cpp device-memory readings after allocating the stated context and generating a short response.",
+    "nominal_vram_mib": 12288,
+    "runs": [
+      {
+        "context": 8192,
+        "reported_device_memory_mib": 8244,
+        "outcome": "completed"
+      },
+      {
+        "context": 16384,
+        "reported_device_memory_mib": 9532,
+        "outcome": "completed"
+      },
+      {
+        "context": 32768,
+        "reported_device_memory_mib": null,
+        "outcome": "OOM"
+      }
+    ]
+  },
+  "m6_24g_omlx_1k": {
+    "active_peak_gib": 5.26,
+    "process_peak_gib": 5.79,
+    "scope": "Unmatched checkpoint revision, runtime and benchmark batching",
+    "source": "https://omlx.ai/benchmarks/performance/2dxo82wm"
+  },
+  "m4_max_36g_mlx_lm_8k": {
+    "reported_idle": 4.85,
+    "filled_context": 8.13,
+    "peak_over_jobs": 10.01,
+    "median_decode_tps_across_jobs": 42.6,
+    "metric": "server process-tree footprint",
+    "source": "https://unifiedmemory.dev/benchmarks/ep1/models/granite-4.2-8b/"
+  }
+}

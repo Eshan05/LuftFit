@@ -1,0 +1,256 @@
+{
+  "model": "mlx-community/gemma-4-12B-it-4bit",
+  "revision": "73bcf09",
+  "text_weight_bytes": 6698991200,
+  "config_sha256": "fbc1c1cb48ed86ec98482b2d41f5a03d3991aba74b7c29a93d430761e6518a38",
+  "metadata_sha256": "61177ac804972de343299fdbefb6803581b2a628f6d888449e1175c9707e4db7",
+  "score_and_kv_dtype": "bfloat16",
+  "published_assumptions": "One cold sequence, release-date MLX 0.31.2 selector, oMLX v0.4.2 default 2048 chunk",
+  "local_mlx": "0.32.5",
+  "local_gpu": "applegpu_g17g",
+  "scenarios": [
+    {
+      "prompt_target": 32768,
+      "benchmark": {
+        "peak_gib": 9.4,
+        "url": "https://omlx.ai/benchmarks/performance/sqoqp2iy"
+      },
+      "resident_gib": 7.051421731710434,
+      "resident_signed_difference_gib": -2.3485782682895664,
+      "resident_absolute_percent_difference": 24.984875194569852,
+      "scenarios": {
+        "released_0312_step2048": {
+          "resident_bytes": 7571406432,
+          "chunk_bound": {
+            "total_bytes": 9688413824,
+            "kv_bytes": 843053056,
+            "one_score_bytes": 2146369568,
+            "layer": 5,
+            "window": null,
+            "prefix_tokens": 30720,
+            "query_tokens": 2047,
+            "key_tokens": 32767,
+            "path": "materialized"
+          },
+          "combined_bytes": 9688413824,
+          "layer_calls_by_graph_path": {
+            "materialized": 768,
+            "fused": 0,
+            "unknown": 0
+          },
+          "estimate_gib": 9.023038506507874,
+          "signed_difference_gib": -0.3769614934921268,
+          "absolute_percent_difference": 4.010228654171562
+        },
+        "local_step2048": {
+          "resident_bytes": 7571406432,
+          "chunk_bound": {
+            "total_bytes": 7554612832,
+            "kv_bytes": 855621632,
+            "one_score_bytes": 0,
+            "layer": 0,
+            "window": 1024,
+            "prefix_tokens": 30720,
+            "query_tokens": 2047,
+            "key_tokens": 3070,
+            "path": "fused"
+          },
+          "combined_bytes": 7571406432,
+          "layer_calls_by_graph_path": {
+            "materialized": 0,
+            "fused": 768,
+            "unknown": 0
+          },
+          "estimate_gib": 7.051421731710434,
+          "signed_difference_gib": -2.3485782682895664,
+          "absolute_percent_difference": 24.984875194569852
+        },
+        "local_step512": {
+          "resident_bytes": 7571406432,
+          "chunk_bound": {
+            "total_bytes": 8099870336,
+            "kv_bytes": 865073152,
+            "one_score_bytes": 535805984,
+            "layer": 5,
+            "window": null,
+            "prefix_tokens": 32256,
+            "query_tokens": 511,
+            "key_tokens": 32767,
+            "path": "materialized"
+          },
+          "combined_bytes": 8099870336,
+          "layer_calls_by_graph_path": {
+            "materialized": 552,
+            "fused": 2520,
+            "unknown": 0
+          },
+          "estimate_gib": 7.543592095375061,
+          "signed_difference_gib": -1.8564079046249393,
+          "absolute_percent_difference": 19.749020261967438
+        }
+      }
+    },
+    {
+      "prompt_target": 65536,
+      "benchmark": {
+        "peak_gib": 11.6,
+        "url": "https://omlx.ai/benchmarks/performance/aaosiuep"
+      },
+      "resident_gib": 7.551421731710434,
+      "resident_signed_difference_gib": -4.048578268289566,
+      "resident_absolute_percent_difference": 34.901536795599704,
+      "scenarios": {
+        "released_0312_step2048": {
+          "resident_bytes": 8108277344,
+          "chunk_bound": {
+            "total_bytes": 12371719808,
+            "kv_bytes": 1379923968,
+            "one_score_bytes": 4292804640,
+            "layer": 5,
+            "window": null,
+            "prefix_tokens": 63488,
+            "query_tokens": 2047,
+            "key_tokens": 65535,
+            "path": "materialized"
+          },
+          "combined_bytes": 12371719808,
+          "layer_calls_by_graph_path": {
+            "materialized": 1536,
+            "fused": 0,
+            "unknown": 0
+          },
+          "estimate_gib": 11.522061944007874,
+          "signed_difference_gib": -0.07793805599212611,
+          "absolute_percent_difference": 0.6718797930355699
+        },
+        "local_step2048": {
+          "resident_bytes": 8108277344,
+          "chunk_bound": {
+            "total_bytes": 8091483744,
+            "kv_bytes": 1392492544,
+            "one_score_bytes": 0,
+            "layer": 0,
+            "window": 1024,
+            "prefix_tokens": 63488,
+            "query_tokens": 2047,
+            "key_tokens": 3070,
+            "path": "fused"
+          },
+          "combined_bytes": 8108277344,
+          "layer_calls_by_graph_path": {
+            "materialized": 0,
+            "fused": 1536,
+            "unknown": 0
+          },
+          "estimate_gib": 7.551421731710434,
+          "signed_difference_gib": -4.048578268289566,
+          "absolute_percent_difference": 34.901536795599704
+        },
+        "local_step512": {
+          "resident_bytes": 8108277344,
+          "chunk_bound": {
+            "total_bytes": 9172563584,
+            "kv_bytes": 1401944064,
+            "one_score_bytes": 1071628320,
+            "layer": 5,
+            "window": null,
+            "prefix_tokens": 65024,
+            "query_tokens": 511,
+            "key_tokens": 65535,
+            "path": "materialized"
+          },
+          "combined_bytes": 9172563584,
+          "layer_calls_by_graph_path": {
+            "materialized": 1064,
+            "fused": 5080,
+            "unknown": 0
+          },
+          "estimate_gib": 8.542615532875061,
+          "signed_difference_gib": -3.0573844671249386,
+          "absolute_percent_difference": 26.35676264762878
+        }
+      }
+    },
+    {
+      "prompt_target": 131072,
+      "benchmark": {
+        "peak_gib": 15.7,
+        "url": "https://omlx.ai/benchmarks/performance/on5b0zoi"
+      },
+      "resident_gib": 8.551421731710434,
+      "resident_signed_difference_gib": -7.148578268289565,
+      "resident_absolute_percent_difference": 45.53234565789532,
+      "scenarios": {
+        "released_0312_step2048": {
+          "resident_bytes": 9182019168,
+          "chunk_bound": {
+            "total_bytes": 17738331776,
+            "kv_bytes": 2453665792,
+            "one_score_bytes": 8585674784,
+            "layer": 5,
+            "window": null,
+            "prefix_tokens": 129024,
+            "query_tokens": 2047,
+            "key_tokens": 131071,
+            "path": "materialized"
+          },
+          "combined_bytes": 17738331776,
+          "layer_calls_by_graph_path": {
+            "materialized": 3072,
+            "fused": 0,
+            "unknown": 0
+          },
+          "estimate_gib": 16.520108819007874,
+          "signed_difference_gib": 0.8201088190078742,
+          "absolute_percent_difference": 5.223623051005569
+        },
+        "local_step2048": {
+          "resident_bytes": 9182019168,
+          "chunk_bound": {
+            "total_bytes": 9165225568,
+            "kv_bytes": 2466234368,
+            "one_score_bytes": 0,
+            "layer": 0,
+            "window": 1024,
+            "prefix_tokens": 129024,
+            "query_tokens": 2047,
+            "key_tokens": 3070,
+            "path": "fused"
+          },
+          "combined_bytes": 9182019168,
+          "layer_calls_by_graph_path": {
+            "materialized": 0,
+            "fused": 3072,
+            "unknown": 0
+          },
+          "estimate_gib": 8.551421731710434,
+          "signed_difference_gib": -7.148578268289565,
+          "absolute_percent_difference": 45.53234565789532
+        },
+        "local_step512": {
+          "resident_bytes": 9182019168,
+          "chunk_bound": {
+            "total_bytes": 11317950080,
+            "kv_bytes": 2475685888,
+            "one_score_bytes": 2143272992,
+            "layer": 5,
+            "window": null,
+            "prefix_tokens": 130560,
+            "query_tokens": 511,
+            "key_tokens": 131071,
+            "path": "materialized"
+          },
+          "combined_bytes": 11317950080,
+          "layer_calls_by_graph_path": {
+            "materialized": 2088,
+            "fused": 10200,
+            "unknown": 0
+          },
+          "estimate_gib": 10.540662407875061,
+          "signed_difference_gib": -5.159337592124938,
+          "absolute_percent_difference": 32.862022879776674
+        }
+      }
+    }
+  ]
+}

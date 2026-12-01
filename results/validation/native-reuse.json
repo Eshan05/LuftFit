@@ -1,0 +1,525 @@
+{
+  "source_sha256": {
+    "Qwen3 and Omni comparison": "7d3eae7391f814d958519340f3db527ad8143fd412754a2195cbdb9dd0622d19",
+    "Llama and SmolLM2 comparison": "8e2d9e1689db61f1ea166d3660ecf802e105d78113b0239fdf0b391c6baa8794",
+    "physical Metal binding comparison": "46cfa0e2e05aaa4cf64ef0385f43844d4bd9dc4b7e15e06b2924107fd989e0cd"
+  },
+  "qwen3_and_omni": {
+    "qwen3-ops40": {
+      "measured_mib": 453.76,
+      "prompt": 7000,
+      "old": {
+        "range_mib": [
+          172.74755859375,
+          587.75537109375
+        ],
+        "upper_error_pct": 29.53000949703588
+      },
+      "reused": {
+        "range_mib": [
+          164.74755859375,
+          453.75537109375
+        ],
+        "upper_error_pct": -0.0010201221460670595
+      }
+    },
+    "qwen3-ops12": {
+      "measured_mib": 389.76,
+      "prompt": 7000,
+      "old": {
+        "range_mib": [
+          153.74755859375,
+          526.74755859375
+        ],
+        "upper_error_pct": 35.146643727870995
+      },
+      "reused": {
+        "range_mib": [
+          135.74755859375,
+          405.74755859375
+        ],
+        "upper_error_pct": 4.101898243470337
+      }
+    },
+    "lfm3-ops40": {
+      "measured_mib": 3153.92,
+      "prompt": 10176,
+      "old": {
+        "range_mib": [
+          2508.0705032348633,
+          3031.781379699707
+        ],
+        "upper_error_pct": -3.8725972852923674
+      },
+      "reused": {
+        "range_mib": [
+          2494.5148391723633,
+          3042.088996887207
+        ],
+        "upper_error_pct": -3.545778051212234
+      }
+    },
+    "lfm3-ops12": {
+      "measured_mib": 3031.04,
+      "prompt": 10176,
+      "old": {
+        "range_mib": [
+          2508.0705032348633,
+          3031.781379699707
+        ],
+        "upper_error_pct": 0.024459581520108742
+      },
+      "reused": {
+        "range_mib": [
+          2490.5148391723633,
+          3014.977668762207
+        ],
+        "upper_error_pct": -0.5299280523448413
+      }
+    },
+    "geometry-ops40": {
+      "measured_mib": 452.01,
+      "prompt": 5000,
+      "old": {
+        "range_mib": [
+          153.90234375,
+          595.91015625
+        ],
+        "upper_error_pct": 31.8356134266941
+      },
+      "reused": {
+        "range_mib": [
+          139.90234375,
+          451.91015625
+        ],
+        "upper_error_pct": -0.022088836530165246
+      }
+    }
+  },
+  "llama_and_smollm2": [
+    {
+      "case": "llama-fixture",
+      "ops_limit": 40,
+      "prompt": 5000,
+      "old_upper_mib": 755.5361328125,
+      "current_upper_mib": 585.5361328125,
+      "observed_peak_mib": 657.6846580505371,
+      "old_pct": 14.878175059154852,
+      "new_pct": -10.970078799145888
+    },
+    {
+      "case": "llama-fixture",
+      "ops_limit": 12,
+      "prompt": 5000,
+      "old_upper_mib": 356.0283203125,
+      "current_upper_mib": 285.5283203125,
+      "observed_peak_mib": 325.68,
+      "old_pct": 9.31844765183616,
+      "new_pct": -12.328567823477032
+    },
+    {
+      "case": "smollm2",
+      "ops_limit": 40,
+      "prompt": 6145,
+      "old_upper_mib": 1068.8170166015625,
+      "current_upper_mib": 1030.5670166015625,
+      "observed_peak_mib": 1030.7702331542969,
+      "old_pct": 3.691102267363444,
+      "new_pct": -0.01971501952597876
+    },
+    {
+      "case": "smollm2",
+      "ops_limit": 12,
+      "prompt": 6145,
+      "old_upper_mib": 708.8170166015625,
+      "current_upper_mib": 635.3170166015625,
+      "observed_peak_mib": 619.77,
+      "old_pct": 14.36775200502809,
+      "new_pct": 2.508513900569964
+    }
+  ],
+  "median_absolute_error_pct_before": 14.36775200502809,
+  "median_absolute_error_pct_after": 2.508513900569964,
+  "closer_cases": 7,
+  "cases": 9,
+  "underestimates_over_one_percent_before": 1,
+  "underestimates_over_one_percent_after": 3,
+  "timing_and_binding": {
+    "qwen3": [
+      {
+        "prefill_active_high_water_mib": 357.76,
+        "allocator_sample_high_water_mib": 357.7632026672363,
+        "all_chunk_bound_bytes": 370854148,
+        "peak_concurrent_bound_bytes": 370854148,
+        "physical_submissions": 5,
+        "submissions_with_buffer_bindings": 5,
+        "peak_pending_with_buffer_bindings": 5,
+        "buffer_size_counts": {
+          "98304": 14,
+          "3145728": 30,
+          "1048576": 24,
+          "196608": 16,
+          "4194304": 21,
+          "1536": 15,
+          "256": 15,
+          "6144": 16,
+          "8388608": 14,
+          "49152": 21,
+          "786432": 14,
+          "393216": 14,
+          "1572864": 7,
+          "12582912": 1,
+          "4": 1,
+          "8192": 1
+        },
+        "modeled_buffer_size_counts": {
+          "8192": 1,
+          "12582912": 1,
+          "3145728": 44,
+          "196608": 16,
+          "6144": 16,
+          "1048576": 48,
+          "393216": 14,
+          "49152": 21,
+          "4194304": 28,
+          "786432": 14,
+          "98304": 14,
+          "8388608": 21,
+          "1572864": 7
+        },
+        "modeled_all_chunk_bound_bytes": 528113664
+      },
+      {
+        "prefill_active_high_water_mib": 421.76,
+        "allocator_sample_high_water_mib": 421.76323318481445,
+        "all_chunk_bound_bytes": 437963044,
+        "peak_concurrent_bound_bytes": 437963044,
+        "physical_submissions": 6,
+        "submissions_with_buffer_bindings": 6,
+        "peak_pending_with_buffer_bindings": 6,
+        "buffer_size_counts": {
+          "98304": 14,
+          "3145728": 30,
+          "1048576": 56,
+          "4194304": 21,
+          "196608": 16,
+          "1536": 15,
+          "8192": 1,
+          "256": 15,
+          "6144": 16,
+          "2": 16,
+          "49152": 21,
+          "786432": 14,
+          "393216": 14,
+          "1572864": 7,
+          "8388608": 14,
+          "2097152": 16,
+          "12582912": 1,
+          "4": 1
+        },
+        "modeled_buffer_size_counts": {
+          "8192": 1,
+          "12582912": 1,
+          "3145728": 44,
+          "196608": 16,
+          "6144": 16,
+          "1048576": 64,
+          "2097152": 16,
+          "393216": 14,
+          "49152": 21,
+          "4194304": 28,
+          "786432": 14,
+          "98304": 14,
+          "8388608": 21,
+          "1572864": 7
+        },
+        "modeled_all_chunk_bound_bytes": 578445312
+      },
+      {
+        "prefill_active_high_water_mib": 421.76,
+        "allocator_sample_high_water_mib": 293.2432403564453,
+        "all_chunk_bound_bytes": 303200064,
+        "peak_concurrent_bound_bytes": 303200064,
+        "physical_submissions": 5,
+        "submissions_with_buffer_bindings": 5,
+        "peak_pending_with_buffer_bindings": 5,
+        "buffer_size_counts": {
+          "98304": 14,
+          "2621440": 16,
+          "196608": 16,
+          "1536": 15,
+          "1851392": 37,
+          "475136": 24,
+          "3702784": 14,
+          "256": 15,
+          "1392640": 30,
+          "524288": 16,
+          "6144": 16,
+          "2": 16,
+          "49152": 21,
+          "786432": 14,
+          "393216": 14,
+          "1572864": 7,
+          "2097152": 16,
+          "12582912": 1,
+          "3612": 1,
+          "4": 1
+        },
+        "modeled_buffer_size_counts": {
+          "3612": 1,
+          "12582912": 1,
+          "1387008": 44,
+          "196608": 16,
+          "6144": 16,
+          "462336": 32,
+          "2097152": 16,
+          "524288": 16,
+          "2621440": 16,
+          "393216": 14,
+          "49152": 21,
+          "1849344": 28,
+          "786432": 14,
+          "98304": 14,
+          "3698688": 21,
+          "1572864": 7
+        },
+        "modeled_all_chunk_bound_bytes": 334927388
+      }
+    ],
+    "lfm3": [
+      {
+        "prefill_active_high_water_mib": 3102.72,
+        "allocator_sample_high_water_mib": 3101.316014289856,
+        "all_chunk_bound_bytes": 2252219255,
+        "peak_concurrent_bound_bytes": 961902139,
+        "physical_submissions": 94,
+        "submissions_with_buffer_bindings": 53,
+        "peak_pending_with_buffer_bindings": 11,
+        "buffer_size_counts": {
+          "4": 278,
+          "2097152": 59,
+          "32768": 28,
+          "262144": 34,
+          "8388608": 35,
+          "983040": 69,
+          "65536": 25,
+          "8421376": 13,
+          "7864320": 69,
+          "786432": 13,
+          "2048": 11,
+          "524288": 22,
+          "4096": 93,
+          "25165824": 3,
+          "6291456": 13,
+          "31457280": 11,
+          "2": 13,
+          "256": 23,
+          "16384": 11,
+          "8192": 5,
+          "1": 5,
+          "4194304": 4,
+          "1048576": 3,
+          "16777216": 2,
+          "524288000": 1
+        }
+      },
+      {
+        "prefill_active_high_water_mib": 3153.92,
+        "allocator_sample_high_water_mib": 3150.8482370376587,
+        "all_chunk_bound_bytes": 2353408629,
+        "peak_concurrent_bound_bytes": 999586261,
+        "physical_submissions": 94,
+        "submissions_with_buffer_bindings": 53,
+        "peak_pending_with_buffer_bindings": 11,
+        "buffer_size_counts": {
+          "4": 216,
+          "2097152": 69,
+          "8421376": 13,
+          "32768": 28,
+          "262144": 34,
+          "8388608": 35,
+          "983040": 69,
+          "2": 12,
+          "7864320": 69,
+          "786432": 13,
+          "4194304": 12,
+          "2048": 11,
+          "65536": 25,
+          "524288": 22,
+          "25165824": 3,
+          "4096": 93,
+          "6291456": 13,
+          "31457280": 11,
+          "256": 23,
+          "16384": 11,
+          "2359296": 10,
+          "4718592": 4,
+          "1": 5,
+          "8192": 3,
+          "18874368": 2,
+          "1048576": 3,
+          "524288000": 1,
+          "9212": 2
+        }
+      },
+      {
+        "prefill_active_high_water_mib": 3153.92,
+        "allocator_sample_high_water_mib": 3103.348253250122,
+        "all_chunk_bound_bytes": 2343971441,
+        "peak_concurrent_bound_bytes": 978910048,
+        "physical_submissions": 106,
+        "submissions_with_buffer_bindings": 59,
+        "peak_pending_with_buffer_bindings": 11,
+        "buffer_size_counts": {
+          "4": 215,
+          "32768": 28,
+          "262144": 34,
+          "8421376": 13,
+          "4718592": 4,
+          "983040": 69,
+          "2097152": 47,
+          "7864320": 69,
+          "786432": 13,
+          "4194304": 12,
+          "2048": 11,
+          "524288": 22,
+          "65536": 25,
+          "4096": 93,
+          "1": 5,
+          "2": 12,
+          "6291456": 25,
+          "18874368": 2,
+          "256": 23,
+          "16384": 11,
+          "2359296": 14,
+          "1048576": 3,
+          "25165824": 3,
+          "8388608": 33,
+          "31457280": 10,
+          "8192": 3,
+          "524288000": 1,
+          "9212": 2
+        }
+      },
+      {
+        "prefill_active_high_water_mib": 3153.92,
+        "allocator_sample_high_water_mib": 3133.3794717788696,
+        "all_chunk_bound_bytes": 2385914481,
+        "peak_concurrent_bound_bytes": 910645689,
+        "physical_submissions": 106,
+        "submissions_with_buffer_bindings": 59,
+        "peak_pending_with_buffer_bindings": 11,
+        "buffer_size_counts": {
+          "4": 215,
+          "32768": 28,
+          "262144": 34,
+          "8388608": 44,
+          "983040": 69,
+          "2097152": 47,
+          "9212": 2,
+          "8421376": 13,
+          "7864320": 69,
+          "786432": 13,
+          "2048": 11,
+          "524288": 22,
+          "65536": 25,
+          "4096": 93,
+          "2359296": 14,
+          "6291456": 25,
+          "256": 23,
+          "16384": 11,
+          "2": 12,
+          "1048576": 3,
+          "31457280": 10,
+          "1": 5,
+          "8192": 3,
+          "25165824": 3,
+          "18874368": 2,
+          "4718592": 4,
+          "524288000": 1
+        }
+      },
+      {
+        "prefill_active_high_water_mib": 3153.92,
+        "allocator_sample_high_water_mib": 3156.1294679641724,
+        "all_chunk_bound_bytes": 2447583857,
+        "peak_concurrent_bound_bytes": 927431101,
+        "physical_submissions": 111,
+        "submissions_with_buffer_bindings": 64,
+        "peak_pending_with_buffer_bindings": 11,
+        "buffer_size_counts": {
+          "262144": 44,
+          "4": 215,
+          "8421376": 13,
+          "32768": 38,
+          "2097152": 47,
+          "983040": 69,
+          "2359296": 14,
+          "2": 12,
+          "7864320": 69,
+          "786432": 13,
+          "2048": 11,
+          "10485760": 12,
+          "524288": 22,
+          "65536": 25,
+          "4096": 93,
+          "8388608": 45,
+          "6291456": 13,
+          "31457280": 10,
+          "256": 23,
+          "1": 5,
+          "16384": 11,
+          "1048576": 3,
+          "25165824": 3,
+          "4718592": 4,
+          "18874368": 2,
+          "9212": 2,
+          "8192": 3,
+          "524288000": 1
+        }
+      },
+      {
+        "prefill_active_high_water_mib": 3174.4,
+        "allocator_sample_high_water_mib": 3173.9099855422974,
+        "all_chunk_bound_bytes": 2480612705,
+        "peak_concurrent_bound_bytes": 927336397,
+        "physical_submissions": 106,
+        "submissions_with_buffer_bindings": 59,
+        "peak_pending_with_buffer_bindings": 11,
+        "buffer_size_counts": {
+          "4": 216,
+          "30474240": 10,
+          "262144": 34,
+          "4440064": 4,
+          "32768": 41,
+          "983040": 69,
+          "2359296": 10,
+          "2097152": 38,
+          "8126464": 33,
+          "7864320": 69,
+          "786432": 13,
+          "12582912": 12,
+          "2048": 11,
+          "10485760": 12,
+          "524288": 22,
+          "65536": 25,
+          "4096": 93,
+          "2031616": 9,
+          "6291456": 13,
+          "7932": 3,
+          "8159232": 13,
+          "2": 12,
+          "256": 23,
+          "16384": 11,
+          "17760256": 2,
+          "8952": 2,
+          "24379392": 3,
+          "2293760": 10,
+          "1015808": 3,
+          "1": 5,
+          "524288000": 1
+        }
+      }
+    ]
+  }
+}

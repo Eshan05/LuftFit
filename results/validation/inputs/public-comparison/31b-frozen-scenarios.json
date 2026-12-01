@@ -1,0 +1,256 @@
+{
+  "checkpoint": "mlx-community/gemma-4-31B-it-4bit",
+  "revision": "696d436c404745a59f30e4939a658162b0a9e57f",
+  "weight_bits": 4,
+  "text_weight_bytes": 17269170808,
+  "config_sha256": "a01be3d45e0eb70ae89cef6d3e823dd44de6ec4dfc41b91dc357f97e457915c0",
+  "index_sha256": "a9ca8373aacc37ab9d7f16ff4bbb392c055e1b51b0fec6258cbfc578056c5fef",
+  "shard_headers": [
+    {
+      "all_bytes": 5366557728,
+      "text_bytes": 5366557728,
+      "header_bytes_read": 59784,
+      "shard": "model-00001-of-00004.safetensors",
+      "header_sha256": "ab18f8b87da8acb5c5d5e23de5ce5f461ddae88484d13f68ed34a119e9c13b71"
+    },
+    {
+      "all_bytes": 5361572904,
+      "text_bytes": 5361572904,
+      "header_bytes_read": 69669,
+      "shard": "model-00002-of-00004.safetensors",
+      "header_sha256": "398d06d51a80cb28ce39f31a9f537c60b954b5eac7164b87c7329cb25218cc34"
+    },
+    {
+      "all_bytes": 5367206950,
+      "text_bytes": 5367206950,
+      "header_bytes_read": 69144,
+      "shard": "model-00003-of-00004.safetensors",
+      "header_sha256": "2188dd44a6bd683d728550ae3adee2935682d0daaccb0ea9f3bb03abbabea7d0"
+    },
+    {
+      "all_bytes": 2316417642,
+      "text_bytes": 1173833226,
+      "header_bytes_read": 62855,
+      "shard": "model-00004-of-00004.safetensors",
+      "header_sha256": "527d96aa95ef8e6a0f8a556d5a7ec8205fc2d699efbd6322fa43fd3a0f658ef4"
+    }
+  ],
+  "batch": 1,
+  "kv_score_dtype": "bfloat16",
+  "historical_selector": "MLX 0.31.2",
+  "historical_chunk": 2048,
+  "local_mlx": "0.32.5",
+  "local_gpu": "applegpu_g17g",
+  "local_chunks": [
+    2048,
+    512
+  ],
+  "estimate_scope": "live text weights, KV and one materialized score",
+  "before_report_search": true,
+  "context_predictions": {
+    "32768": {
+      "old_default": {
+        "resident_bytes": 20792386168,
+        "chunk_bound": {
+          "total_bytes": 24934122168,
+          "kv_bytes": 3372212224,
+          "one_score_bytes": 4292739136,
+          "layer": 5,
+          "window": null,
+          "prefix_tokens": 30720,
+          "query_tokens": 2047,
+          "key_tokens": 32767,
+          "path": "materialized"
+        },
+        "combined_bytes": 24934122168,
+        "layer_calls_by_graph_path": {
+          "materialized": 960,
+          "fused": 0,
+          "unknown": 0
+        },
+        "resident_gib": 19.364418618381023,
+        "estimated_gib": 23.221710853278637
+      },
+      "local_default": {
+        "resident_bytes": 20792386168,
+        "chunk_bound": {
+          "total_bytes": 20658135672,
+          "kv_bytes": 3388964864,
+          "one_score_bytes": 0,
+          "layer": 0,
+          "window": 1024,
+          "prefix_tokens": 30720,
+          "query_tokens": 2047,
+          "key_tokens": 3070,
+          "path": "fused"
+        },
+        "combined_bytes": 20792386168,
+        "layer_calls_by_graph_path": {
+          "materialized": 0,
+          "fused": 960,
+          "unknown": 0
+        },
+        "resident_gib": 19.364418618381023,
+        "estimated_gib": 19.364418618381023
+      },
+      "local_short_chunk": {
+        "resident_bytes": 20792386168,
+        "chunk_bound": {
+          "total_bytes": 21826241208,
+          "kv_bytes": 3485458432,
+          "one_score_bytes": 1071611968,
+          "layer": 5,
+          "window": null,
+          "prefix_tokens": 32256,
+          "query_tokens": 511,
+          "key_tokens": 32767,
+          "path": "materialized"
+        },
+        "combined_bytes": 21826241208,
+        "layer_calls_by_graph_path": {
+          "materialized": 690,
+          "fused": 3150,
+          "unknown": 0
+        },
+        "resident_gib": 19.364418618381023,
+        "estimated_gib": 20.327271156013012
+      }
+    },
+    "65536": {
+      "old_default": {
+        "resident_bytes": 23476740728,
+        "chunk_bound": {
+          "total_bytes": 31911346872,
+          "kv_bytes": 6056566784,
+          "one_score_bytes": 8585609280,
+          "layer": 5,
+          "window": null,
+          "prefix_tokens": 63488,
+          "query_tokens": 2047,
+          "key_tokens": 65535,
+          "path": "materialized"
+        },
+        "combined_bytes": 31911346872,
+        "layer_calls_by_graph_path": {
+          "materialized": 1920,
+          "fused": 0,
+          "unknown": 0
+        },
+        "resident_gib": 21.864418618381023,
+        "estimated_gib": 29.719757728278637
+      },
+      "local_default": {
+        "resident_bytes": 23476740728,
+        "chunk_bound": {
+          "total_bytes": 23342490232,
+          "kv_bytes": 6073319424,
+          "one_score_bytes": 0,
+          "layer": 0,
+          "window": 1024,
+          "prefix_tokens": 63488,
+          "query_tokens": 2047,
+          "key_tokens": 3070,
+          "path": "fused"
+        },
+        "combined_bytes": 23476740728,
+        "layer_calls_by_graph_path": {
+          "materialized": 0,
+          "fused": 1920,
+          "unknown": 0
+        },
+        "resident_gib": 21.864418618381023,
+        "estimated_gib": 21.864418618381023
+      },
+      "local_short_chunk": {
+        "resident_bytes": 23476740728,
+        "chunk_bound": {
+          "total_bytes": 25582240440,
+          "kv_bytes": 6169812992,
+          "one_score_bytes": 2143256640,
+          "layer": 5,
+          "window": null,
+          "prefix_tokens": 65024,
+          "query_tokens": 511,
+          "key_tokens": 65535,
+          "path": "materialized"
+        },
+        "combined_bytes": 25582240440,
+        "layer_calls_by_graph_path": {
+          "materialized": 1330,
+          "fused": 6350,
+          "unknown": 0
+        },
+        "resident_gib": 21.864418618381023,
+        "estimated_gib": 23.825318031013012
+      }
+    },
+    "131072": {
+      "old_default": {
+        "resident_bytes": 28845449848,
+        "chunk_bound": {
+          "total_bytes": 45865796280,
+          "kv_bytes": 11425275904,
+          "one_score_bytes": 17171349568,
+          "layer": 5,
+          "window": null,
+          "prefix_tokens": 129024,
+          "query_tokens": 2047,
+          "key_tokens": 131071,
+          "path": "materialized"
+        },
+        "combined_bytes": 45865796280,
+        "layer_calls_by_graph_path": {
+          "materialized": 3840,
+          "fused": 0,
+          "unknown": 0
+        },
+        "resident_gib": 26.864418618381023,
+        "estimated_gib": 42.71585147827864
+      },
+      "local_default": {
+        "resident_bytes": 28845449848,
+        "chunk_bound": {
+          "total_bytes": 28711199352,
+          "kv_bytes": 11442028544,
+          "one_score_bytes": 0,
+          "layer": 0,
+          "window": 1024,
+          "prefix_tokens": 129024,
+          "query_tokens": 2047,
+          "key_tokens": 3070,
+          "path": "fused"
+        },
+        "combined_bytes": 28845449848,
+        "layer_calls_by_graph_path": {
+          "materialized": 0,
+          "fused": 3840,
+          "unknown": 0
+        },
+        "resident_gib": 26.864418618381023,
+        "estimated_gib": 26.864418618381023
+      },
+      "local_short_chunk": {
+        "resident_bytes": 28845449848,
+        "chunk_bound": {
+          "total_bytes": 33094238904,
+          "kv_bytes": 11538522112,
+          "one_score_bytes": 4286545984,
+          "layer": 5,
+          "window": null,
+          "prefix_tokens": 130560,
+          "query_tokens": 511,
+          "key_tokens": 131071,
+          "path": "materialized"
+        },
+        "combined_bytes": 33094238904,
+        "layer_calls_by_graph_path": {
+          "materialized": 2610,
+          "fused": 12750,
+          "unknown": 0
+        },
+        "resident_gib": 26.864418618381023,
+        "estimated_gib": 30.821411781013012
+      }
+    }
+  }
+}

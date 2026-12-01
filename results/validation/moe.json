@@ -1,0 +1,386 @@
+{
+  "source_sha256": {
+    "MoE comparison": "7299aebe34fab2373db855e94191e0823880201bb6c3fa26466323ce0c5c3dd5"
+  },
+  "cases": [
+    {
+      "route": "top2",
+      "top_k": 2,
+      "batch": 1,
+      "prompt": 1026,
+      "expected_weights": 87804672,
+      "expected_prefill_kv": 7864320,
+      "predicted": {
+        "process_peak_bytes": {
+          "runtime_replay": 273237248,
+          "weights_plus_kv": 95668992,
+          "active_experts_plus_kv": 63818496
+        },
+        "decode_p95_bytes": {
+          "runtime_replay": 192357242,
+          "weights_plus_kv": 95668992,
+          "active_experts_plus_kv": 63818496
+        }
+      },
+      "observed": {
+        "configured_context": 16384,
+        "process_peak_bytes": 270189384.0,
+        "process_peak_worst_trial_bytes": 270975816,
+        "decode_p95_bytes": 208610120.0,
+        "decode_p95_worst_trial_bytes": 208618312,
+        "decode_active_p95": 95776776.0,
+        "decode_pool_p95": 3906982.5,
+        "pool_before_boundary_clear": 3364750.5,
+        "decode_peak_sampled": 208675656.0,
+        "prefill_peak_sampled": 270189384.0,
+        "prefill_p95": 270189384.0,
+        "startup_peak_sampled": 153797364.0,
+        "decode_tokens_per_second": 645.5190792700771,
+        "warning_or_critical_samples": 0,
+        "host_pageouts": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "route": "top4",
+      "top_k": 4,
+      "batch": 1,
+      "prompt": 1026,
+      "expected_weights": 87804672,
+      "expected_prefill_kv": 7864320,
+      "predicted": {
+        "process_peak_bytes": {
+          "runtime_replay": 305939712,
+          "weights_plus_kv": 95668992,
+          "active_experts_plus_kv": 74435328
+        },
+        "decode_p95_bytes": {
+          "runtime_replay": 192403466,
+          "weights_plus_kv": 95668992,
+          "active_experts_plus_kv": 74435328
+        }
+      },
+      "observed": {
+        "configured_context": 16384,
+        "process_peak_bytes": 304907092.0,
+        "process_peak_worst_trial_bytes": 306676552,
+        "decode_p95_bytes": 208708436.0,
+        "decode_p95_worst_trial_bytes": 208929632,
+        "decode_active_p95": 95761589.0,
+        "decode_pool_p95": 3891875.0,
+        "pool_before_boundary_clear": 3392213.0,
+        "decode_peak_sampled": 208773972.0,
+        "prefill_peak_sampled": 304907092.0,
+        "prefill_p95": 304907092.0,
+        "startup_peak_sampled": 153977588.0,
+        "decode_tokens_per_second": 639.9740129612555,
+        "warning_or_critical_samples": 0,
+        "host_pageouts": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "route": "top2",
+      "top_k": 2,
+      "batch": 1,
+      "prompt": 4098,
+      "expected_weights": 87804672,
+      "expected_prefill_kv": 26738688,
+      "predicted": {
+        "process_peak_bytes": {
+          "runtime_replay": 327910656,
+          "weights_plus_kv": 114543360,
+          "active_experts_plus_kv": 82692864
+        },
+        "decode_p95_bytes": {
+          "runtime_replay": 220674938,
+          "weights_plus_kv": 114543360,
+          "active_experts_plus_kv": 82692864
+        }
+      },
+      "observed": {
+        "configured_context": 16384,
+        "process_peak_bytes": 308945736.0,
+        "process_peak_worst_trial_bytes": 308970312,
+        "decode_p95_bytes": 236495688.0,
+        "decode_p95_worst_trial_bytes": 236618568,
+        "decode_active_p95": 114895377.0,
+        "decode_pool_p95": 12466516.0,
+        "pool_before_boundary_clear": 11370745.0,
+        "decode_peak_sampled": 236634952.0,
+        "prefill_peak_sampled": 296346440.0,
+        "prefill_p95": 296346440.0,
+        "startup_peak_sampled": 153961192.0,
+        "decode_tokens_per_second": 637.2583527075612,
+        "warning_or_critical_samples": 0,
+        "host_pageouts": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "route": "top4",
+      "top_k": 4,
+      "batch": 1,
+      "prompt": 4098,
+      "expected_weights": 87804672,
+      "expected_prefill_kv": 26738688,
+      "predicted": {
+        "process_peak_bytes": {
+          "runtime_replay": 366101784,
+          "weights_plus_kv": 114543360,
+          "active_experts_plus_kv": 93309696
+        },
+        "decode_p95_bytes": {
+          "runtime_replay": 220721162,
+          "weights_plus_kv": 114543360,
+          "active_experts_plus_kv": 93309696
+        }
+      },
+      "observed": {
+        "configured_context": 16384,
+        "process_peak_bytes": 331162476.0,
+        "process_peak_worst_trial_bytes": 334840672,
+        "decode_p95_bytes": 236561260.0,
+        "decode_p95_worst_trial_bytes": 236733280,
+        "decode_active_p95": 114819510.0,
+        "decode_pool_p95": 12485190.0,
+        "pool_before_boundary_clear": 11384925.0,
+        "decode_peak_sampled": 236692332.0,
+        "prefill_peak_sampled": 305857376.0,
+        "prefill_p95": 305857376.0,
+        "startup_peak_sampled": 154100480.0,
+        "decode_tokens_per_second": 631.2244687428124,
+        "warning_or_critical_samples": 0,
+        "host_pageouts": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "route": "top2",
+      "top_k": 2,
+      "batch": 2,
+      "prompt": 4352,
+      "expected_weights": 87804672,
+      "expected_prefill_kv": 53477376,
+      "predicted": {
+        "process_peak_bytes": {
+          "runtime_replay": 449070384,
+          "weights_plus_kv": 144427776,
+          "active_experts_plus_kv": 112577280
+        },
+        "decode_p95_bytes": {
+          "runtime_replay": 317807694,
+          "weights_plus_kv": 144427776,
+          "active_experts_plus_kv": 112577280
+        }
+      },
+      "observed": {
+        "configured_context": 16384,
+        "process_peak_bytes": 422200196.0,
+        "process_peak_worst_trial_bytes": 422527864,
+        "decode_p95_bytes": 333161348.0,
+        "decode_p95_worst_trial_bytes": 334840720,
+        "decode_active_p95": 145169907.0,
+        "decode_pool_p95": 78501667.0,
+        "pool_before_boundary_clear": 77016858.0,
+        "decode_peak_sampled": 333300612.0,
+        "prefill_peak_sampled": 422200196.0,
+        "prefill_p95": 422200196.0,
+        "startup_peak_sampled": 154116840.0,
+        "decode_tokens_per_second": 1265.7865094250378,
+        "warning_or_critical_samples": 0,
+        "host_pageouts": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "route": "top4",
+      "top_k": 4,
+      "batch": 2,
+      "prompt": 4352,
+      "expected_weights": 87804672,
+      "expected_prefill_kv": 53477376,
+      "predicted": {
+        "process_peak_bytes": {
+          "runtime_replay": 506152240,
+          "weights_plus_kv": 144427776,
+          "active_experts_plus_kv": 123194112
+        },
+        "decode_p95_bytes": {
+          "runtime_replay": 317900142,
+          "weights_plus_kv": 144427776,
+          "active_experts_plus_kv": 123194112
+        }
+      },
+      "observed": {
+        "configured_context": 16384,
+        "process_peak_bytes": 471966608.0,
+        "process_peak_worst_trial_bytes": 474219384,
+        "decode_p95_bytes": 337126288.0,
+        "decode_p95_worst_trial_bytes": 338543480,
+        "decode_active_p95": 145796176.0,
+        "decode_pool_p95": 82037321.0,
+        "pool_before_boundary_clear": 80468200.0,
+        "decode_peak_sampled": 337281936.0,
+        "prefill_peak_sampled": 471966608.0,
+        "prefill_p95": 471966608.0,
+        "startup_peak_sampled": 153854708.0,
+        "decode_tokens_per_second": 1207.950684610073,
+        "warning_or_critical_samples": 0,
+        "host_pageouts": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "route": "top2",
+      "top_k": 2,
+      "batch": 1,
+      "prompt": 8066,
+      "expected_weights": 87804672,
+      "expected_prefill_kv": 50331648,
+      "predicted": {
+        "process_peak_bytes": {
+          "runtime_replay": 379733248,
+          "weights_plus_kv": 139709184,
+          "active_experts_plus_kv": 107858688
+        },
+        "decode_p95_bytes": {
+          "runtime_replay": 256072314,
+          "weights_plus_kv": 139709184,
+          "active_experts_plus_kv": 107858688
+        }
+      },
+      "observed": {
+        "configured_context": 16384,
+        "process_peak_bytes": 363987796.0,
+        "process_peak_worst_trial_bytes": 364839752,
+        "decode_p95_bytes": 275891028.0,
+        "decode_p95_worst_trial_bytes": 278528840,
+        "decode_active_p95": 138644090.5,
+        "decode_pool_p95": 27787969.0,
+        "pool_before_boundary_clear": 25736519.0,
+        "decode_peak_sampled": 328409940.0,
+        "prefill_peak_sampled": 363987796.0,
+        "prefill_p95": 363987796.0,
+        "startup_peak_sampled": 153813748.0,
+        "decode_tokens_per_second": 616.5408894689987,
+        "warning_or_critical_samples": 0,
+        "host_pageouts": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "route": "top4",
+      "top_k": 4,
+      "batch": 1,
+      "prompt": 8066,
+      "expected_weights": 87804672,
+      "expected_prefill_kv": 50331648,
+      "predicted": {
+        "process_peak_bytes": {
+          "runtime_replay": 406291712,
+          "weights_plus_kv": 139709184,
+          "active_experts_plus_kv": 118475520
+        },
+        "decode_p95_bytes": {
+          "runtime_replay": 272895754,
+          "weights_plus_kv": 139709184,
+          "active_experts_plus_kv": 118475520
+        }
+      },
+      "observed": {
+        "configured_context": 16384,
+        "process_peak_bytes": 388801364.0,
+        "process_peak_worst_trial_bytes": 391512904,
+        "decode_p95_bytes": 273097556.0,
+        "decode_p95_worst_trial_bytes": 273990496,
+        "decode_active_p95": 139731303.0,
+        "decode_pool_p95": 24691042.5,
+        "pool_before_boundary_clear": 22562887.0,
+        "decode_peak_sampled": 325591892.0,
+        "prefill_peak_sampled": 388801364.0,
+        "prefill_p95": 388801364.0,
+        "startup_peak_sampled": 153780980.0,
+        "decode_tokens_per_second": 604.5677507073109,
+        "warning_or_critical_samples": 0,
+        "host_pageouts": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "scores": {
+    "decode_p95_bytes": {
+      "runtime_replay": {
+        "median_absolute_error_pct": 6.69,
+        "within_10_pct": 8,
+        "fit_calls": 265,
+        "false_fits": 6,
+        "false_rejects": 0,
+        "case_budget_pairs": 296
+      },
+      "weights_plus_kv": {
+        "median_absolute_error_pct": 52.86,
+        "within_10_pct": 0,
+        "fit_calls": 292,
+        "false_fits": 33,
+        "false_rejects": 0,
+        "case_budget_pairs": 296
+      },
+      "active_experts_plus_kv": {
+        "median_absolute_error_pct": 63.9,
+        "within_10_pct": 0,
+        "fit_calls": 296,
+        "false_fits": 37,
+        "false_rejects": 0,
+        "case_budget_pairs": 296
+      }
+    },
+    "process_peak_bytes": {
+      "runtime_replay": {
+        "median_absolute_error_pct": 5.32,
+        "within_10_pct": 7,
+        "fit_calls": 233,
+        "false_fits": 0,
+        "false_rejects": 5,
+        "case_budget_pairs": 296
+      },
+      "weights_plus_kv": {
+        "median_absolute_error_pct": 65.0,
+        "within_10_pct": 0,
+        "fit_calls": 292,
+        "false_fits": 54,
+        "false_rejects": 0,
+        "case_budget_pairs": 296
+      },
+      "active_experts_plus_kv": {
+        "median_absolute_error_pct": 73.28,
+        "within_10_pct": 0,
+        "fit_calls": 296,
+        "false_fits": 58,
+        "false_rejects": 0,
+        "case_budget_pairs": 296
+      }
+    }
+  },
+  "output": 128,
+  "runtime": [
+    "0.32.5",
+    "0.32.2"
+  ]
+}

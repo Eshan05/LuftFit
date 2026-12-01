@@ -1,0 +1,238 @@
+{
+  "frozen_sha256": "2f443527695de929e46fec3196526c53f7fcc61299f0105b8443ce0b81ded760",
+  "budgets_gib": [
+    3,
+    3.5,
+    4,
+    4.5,
+    5
+  ],
+  "rows": [
+    {
+      "context": 16384,
+      "prompt": 15872,
+      "output": 512,
+      "run": "16384-run1.json",
+      "weights_plus_kv_bytes": 2586899708,
+      "predicted_replay_bytes": 3240924360,
+      "measured_active_after_prefill_bytes": 2598455214.08,
+      "measured_active_prefill_peak_bytes": 3371549327.36,
+      "measured_active_request_peak_bytes": 3371549327.36,
+      "runner_lifetime_high_water_bytes": 3768421136,
+      "startup": {
+        "process_tree_p95_bytes": 2297105528,
+        "process_tree_sampled_peak_bytes": 2538294704,
+        "covered_seconds": 0.6929402351379395,
+        "intervals": 7,
+        "max_sample_gap_seconds": 0.11423206329345703,
+        "host_warning_seconds": 0.0,
+        "host_critical_seconds": 0.0
+      },
+      "prefill": {
+        "process_tree_p95_bytes": 3730443720,
+        "process_tree_sampled_peak_bytes": 3780840904,
+        "covered_seconds": 14.58299994468689,
+        "intervals": 123,
+        "max_sample_gap_seconds": 0.12667322158813477,
+        "host_warning_seconds": 0.0,
+        "host_critical_seconds": 0.0
+      },
+      "decode": {
+        "process_tree_p95_bytes": 2982055368,
+        "process_tree_sampled_peak_bytes": 3687796168,
+        "covered_seconds": 6.658999919891357,
+        "intervals": 59,
+        "max_sample_gap_seconds": 0.12313580513000488,
+        "host_warning_seconds": 0.0,
+        "host_critical_seconds": 0.0
+      },
+      "paging_delta_pages": {
+        "pageins": 139593,
+        "pageouts": 42,
+        "swapins": 0,
+        "swapouts": 0
+      },
+      "prefill_seconds": 14.58547075,
+      "decode_tokens_per_second": 77.06257676659325,
+      "max_prefill_chunk": 2048
+    },
+    {
+      "context": 49152,
+      "prompt": 48640,
+      "output": 512,
+      "run": "49152-run1.json",
+      "weights_plus_kv_bytes": 2989552892,
+      "predicted_replay_bytes": 3609957576,
+      "measured_active_after_prefill_bytes": 3006477107.2,
+      "measured_active_prefill_peak_bytes": 3758096384.0,
+      "measured_active_request_peak_bytes": 3758096384.0,
+      "runner_lifetime_high_water_bytes": 4432595728,
+      "startup": {
+        "process_tree_p95_bytes": 2564197784,
+        "process_tree_sampled_peak_bytes": 2564197784,
+        "covered_seconds": 0.5102832317352295,
+        "intervals": 5,
+        "max_sample_gap_seconds": 0.12166309356689453,
+        "host_warning_seconds": 0.0,
+        "host_critical_seconds": 0.0
+      },
+      "prefill": {
+        "process_tree_p95_bytes": 4332244400,
+        "process_tree_sampled_peak_bytes": 4445621680,
+        "covered_seconds": 56.08699989318848,
+        "intervals": 468,
+        "max_sample_gap_seconds": 0.1389620304107666,
+        "host_warning_seconds": 0.0,
+        "host_critical_seconds": 0.0
+      },
+      "decode": {
+        "process_tree_p95_bytes": 3801648560,
+        "process_tree_sampled_peak_bytes": 4386114992,
+        "covered_seconds": 8.498000144958496,
+        "intervals": 75,
+        "max_sample_gap_seconds": 0.1389620304107666,
+        "host_warning_seconds": 0.0,
+        "host_critical_seconds": 0.0
+      },
+      "paging_delta_pages": {
+        "pageins": 11585,
+        "pageouts": 111,
+        "swapins": 0,
+        "swapouts": 0
+      },
+      "prefill_seconds": 56.090635042,
+      "decode_tokens_per_second": 60.37962420748347,
+      "max_prefill_chunk": 2048
+    },
+    {
+      "context": 65536,
+      "prompt": 65024,
+      "output": 512,
+      "run": "65536-run1.json",
+      "weights_plus_kv_bytes": 3190879484,
+      "predicted_replay_bytes": 3844838600,
+      "measured_active_after_prefill_bytes": 3350074490.88,
+      "measured_active_prefill_peak_bytes": 4005057003.52,
+      "measured_active_request_peak_bytes": 4005057003.52,
+      "runner_lifetime_high_water_bytes": 4918545096,
+      "startup": {
+        "process_tree_p95_bytes": 2620575056,
+        "process_tree_sampled_peak_bytes": 2620575056,
+        "covered_seconds": 0.5120868682861328,
+        "intervals": 5,
+        "max_sample_gap_seconds": 0.12015295028686523,
+        "host_warning_seconds": 0.0,
+        "host_critical_seconds": 0.0
+      },
+      "prefill": {
+        "process_tree_p95_bytes": 4685532544,
+        "process_tree_sampled_peak_bytes": 4931456384,
+        "covered_seconds": 94.48700022697449,
+        "intervals": 575,
+        "max_sample_gap_seconds": 0.46350598335266113,
+        "host_warning_seconds": 0.0,
+        "host_critical_seconds": 0.0
+      },
+      "decode": {
+        "process_tree_p95_bytes": 4322233728,
+        "process_tree_sampled_peak_bytes": 4931456384,
+        "covered_seconds": 19.85099983215332,
+        "intervals": 140,
+        "max_sample_gap_seconds": 0.22280073165893555,
+        "host_warning_seconds": 0.0,
+        "host_critical_seconds": 0.0
+      },
+      "paging_delta_pages": {
+        "pageins": 59535,
+        "pageouts": 371,
+        "swapins": 0,
+        "swapouts": 0
+      },
+      "prefill_seconds": 94.505428209,
+      "decode_tokens_per_second": 25.85621167985356,
+      "max_prefill_chunk": 2048
+    },
+    {
+      "context": 128000,
+      "prompt": 127488,
+      "output": 512,
+      "run": "128000-run1.json",
+      "weights_plus_kv_bytes": 3957398780,
+      "predicted_replay_bytes": 4683699400,
+      "measured_active_after_prefill_bytes": 4005057003.52,
+      "measured_active_prefill_peak_bytes": 4939212390.4,
+      "measured_active_request_peak_bytes": 4939212390.4,
+      "runner_lifetime_high_water_bytes": 6349654752,
+      "startup": {
+        "process_tree_p95_bytes": 2556366184,
+        "process_tree_sampled_peak_bytes": 2556366184,
+        "covered_seconds": 1.271237850189209,
+        "intervals": 9,
+        "max_sample_gap_seconds": 0.1573188304901123,
+        "host_warning_seconds": 0.0,
+        "host_critical_seconds": 0.0
+      },
+      "prefill": {
+        "process_tree_p95_bytes": 6024596864,
+        "process_tree_sampled_peak_bytes": 6362779008,
+        "covered_seconds": 326.0480000972748,
+        "intervals": 1201,
+        "max_sample_gap_seconds": 0.5939068794250488,
+        "host_warning_seconds": 0.0,
+        "host_critical_seconds": 0.0
+      },
+      "decode": {
+        "process_tree_p95_bytes": 5733633408,
+        "process_tree_sampled_peak_bytes": 6024596864,
+        "covered_seconds": 21.283999919891357,
+        "intervals": 72,
+        "max_sample_gap_seconds": 0.4359161853790283,
+        "host_warning_seconds": 0.0,
+        "host_critical_seconds": 0.0
+      },
+      "paging_delta_pages": {
+        "pageins": 158875,
+        "pageouts": 361,
+        "swapins": 0,
+        "swapouts": 0
+      },
+      "prefill_seconds": 326.086254917,
+      "decode_tokens_per_second": 24.17800936616888,
+      "max_prefill_chunk": 2048
+    }
+  ],
+  "scores": {
+    "weights_plus_kv_bytes": {
+      "signed_pct_errors": [
+        -23.272672091509893,
+        -20.450340104954577,
+        -20.328737363898398,
+        -19.877938683266215
+      ],
+      "median_absolute_pct_error": 20.389538734426488,
+      "decisions": {
+        "correct_fit": 11,
+        "correct_exclusion": 2,
+        "false_fit": 6,
+        "false_exclusion": 0,
+        "rounding": 1
+      }
+    },
+    "predicted_replay_bytes": {
+      "signed_pct_errors": [
+        -3.8743306022540835,
+        -3.9418576019150886,
+        -4.000402575523543,
+        -5.173152523196256
+      ],
+      "median_absolute_pct_error": 3.971130088719316,
+      "decisions": {
+        "correct_fit": 11,
+        "correct_exclusion": 7,
+        "false_fit": 1,
+        "false_exclusion": 0,
+        "rounding": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,191 @@
+[
+  {
+    "study": "decode-transition",
+    "input": "transition comparison",
+    "path": "results/validation/inputs/decode-transition/transition-comparison.json",
+    "original_sha256": "483c0441ee017f0fc37e200feeb3a8f237c708cd8cba29489d71dc6f139c9a75",
+    "published_sha256": "483c0441ee017f0fc37e200feeb3a8f237c708cd8cba29489d71dc6f139c9a75"
+  },
+  {
+    "study": "decode-transition",
+    "input": "frozen forecast",
+    "path": "results/validation/inputs/decode-transition/frozen-forecast.json",
+    "original_sha256": "fed4be24373dbe712aba4fa3c6816282af4344f07b14d5197971934ef8af3e9e",
+    "published_sha256": "fed4be24373dbe712aba4fa3c6816282af4344f07b14d5197971934ef8af3e9e"
+  },
+  {
+    "study": "decode-transition",
+    "input": "capacity trace",
+    "path": "results/validation/inputs/decode-transition/capacity-trace.json",
+    "original_sha256": "2ad2583070e5af6f550b332ce1a242300764027bf003e6d896f77b0a2ea0913c",
+    "published_sha256": "2ad2583070e5af6f550b332ce1a242300764027bf003e6d896f77b0a2ea0913c"
+  },
+  {
+    "study": "dense-replay",
+    "input": "paired comparison",
+    "path": "results/validation/inputs/dense-replay/paired-comparison.json",
+    "original_sha256": "d2ca791fe28305cea9b3cc1ba680a29007776ac1edb3ee87b4cd260107aa3967",
+    "published_sha256": "d2ca791fe28305cea9b3cc1ba680a29007776ac1edb3ee87b4cd260107aa3967"
+  },
+  {
+    "study": "dense-replay",
+    "input": "budget scorecard",
+    "path": "results/validation/inputs/dense-replay/budget-scorecard.json",
+    "original_sha256": "d58ebf9b381a740157ef6c12eb02ff4354d1e02916663ee1bb3e5404e7ab067c",
+    "published_sha256": "d58ebf9b381a740157ef6c12eb02ff4354d1e02916663ee1bb3e5404e7ab067c"
+  },
+  {
+    "study": "moe",
+    "input": "MoE comparison",
+    "path": "results/validation/inputs/moe/moe-comparison.json",
+    "original_sha256": "7299aebe34fab2373db855e94191e0823880201bb6c3fa26466323ce0c5c3dd5",
+    "published_sha256": "21aca3cca70ab823a0ae83d0dfad96e8ab9d5001c5b25ad3f6dd7a6441412897"
+  },
+  {
+    "study": "native-reuse",
+    "input": "Qwen3 and Omni comparison",
+    "path": "results/validation/inputs/native-reuse/qwen3-and-omni-comparison.json",
+    "original_sha256": "7d3eae7391f814d958519340f3db527ad8143fd412754a2195cbdb9dd0622d19",
+    "published_sha256": "7d3eae7391f814d958519340f3db527ad8143fd412754a2195cbdb9dd0622d19"
+  },
+  {
+    "study": "native-reuse",
+    "input": "Llama and SmolLM2 comparison",
+    "path": "results/validation/inputs/native-reuse/llama-and-smollm2-comparison.json",
+    "original_sha256": "8e2d9e1689db61f1ea166d3660ecf802e105d78113b0239fdf0b391c6baa8794",
+    "published_sha256": "8e2d9e1689db61f1ea166d3660ecf802e105d78113b0239fdf0b391c6baa8794"
+  },
+  {
+    "study": "native-reuse",
+    "input": "physical Metal binding comparison",
+    "path": "results/validation/inputs/native-reuse/physical-metal-binding-comparison.json",
+    "original_sha256": "46cfa0e2e05aaa4cf64ef0385f43844d4bd9dc4b7e15e06b2924107fd989e0cd",
+    "published_sha256": "46cfa0e2e05aaa4cf64ef0385f43844d4bd9dc4b7e15e06b2924107fd989e0cd"
+  },
+  {
+    "study": "phase-p95",
+    "input": "p95 comparison",
+    "path": "results/validation/inputs/phase-p95/p95-comparison.json",
+    "original_sha256": "a952bb08809471859291bb6f35cb6c29c8afae5fad44a2698325f1acc9e0b194",
+    "published_sha256": "f7ba279ef29c72e91b4ea69c67d64296d6e791921eb72f083d837557a5282322"
+  },
+  {
+    "study": "process-footprint",
+    "input": "frozen holdout comparison",
+    "path": "results/validation/inputs/process-footprint/frozen-holdout-comparison.json",
+    "original_sha256": "74834da1522a4327646593b59de5e9a12907f573ad00158a094527db9d8c954b",
+    "published_sha256": "74834da1522a4327646593b59de5e9a12907f573ad00158a094527db9d8c954b"
+  },
+  {
+    "study": "process-footprint",
+    "input": "synchronized Omni comparison",
+    "path": "results/validation/inputs/process-footprint/synchronized-omni-comparison.json",
+    "original_sha256": "5f7b6d8d82d6688ad2af726a536d7e433d46e6c7ad51b63517e8debeef889b28",
+    "published_sha256": "5f7b6d8d82d6688ad2af726a536d7e433d46e6c7ad51b63517e8debeef889b28"
+  },
+  {
+    "study": "process-footprint",
+    "input": "1 GiB repeat runs",
+    "path": "results/validation/inputs/process-footprint/1-gib-repeat-runs.json",
+    "original_sha256": "850c4d3684f78cec565d98b483e99069cd201e3044814d0b08633bbc54f1eab8",
+    "published_sha256": "850c4d3684f78cec565d98b483e99069cd201e3044814d0b08633bbc54f1eab8"
+  },
+  {
+    "study": "public-comparison",
+    "input": "12B historical scenario",
+    "path": "results/validation/inputs/public-comparison/12b-historical-scenario.json",
+    "original_sha256": "5049ef5579740a043770ea985ea0473792419d621d3f1f898cd31681a4829167",
+    "published_sha256": "5049ef5579740a043770ea985ea0473792419d621d3f1f898cd31681a4829167"
+  },
+  {
+    "study": "public-comparison",
+    "input": "31B frozen scenarios",
+    "path": "results/validation/inputs/public-comparison/31b-frozen-scenarios.json",
+    "original_sha256": "3662f6af7773de00f9070059960566df90eecaab4cfd060f78cf8b19516c35da",
+    "published_sha256": "3662f6af7773de00f9070059960566df90eecaab4cfd060f78cf8b19516c35da"
+  },
+  {
+    "study": "public-comparison",
+    "input": "Granite frozen forecast",
+    "path": "results/granite/forecast.json",
+    "original_sha256": "dc5516407bb7863d9cc41e307f648231fb7aeaa69f6030c58ec9218a2a02f512",
+    "published_sha256": "dc5516407bb7863d9cc41e307f648231fb7aeaa69f6030c58ec9218a2a02f512"
+  },
+  {
+    "study": "public-comparison",
+    "input": "Granite public readings",
+    "path": "results/granite/reports.json",
+    "original_sha256": "631e0f7fd6589439378701ca979d1b162e051dbcb9237332192e8b2ed4ec8adf",
+    "published_sha256": "631e0f7fd6589439378701ca979d1b162e051dbcb9237332192e8b2ed4ec8adf"
+  },
+  {
+    "study": "public-comparison",
+    "input": "Qwen hybrid frozen floors",
+    "path": "results/validation/inputs/public-comparison/qwen-hybrid-frozen-floors.json",
+    "original_sha256": "9c623069dddfd31887015bf6102ba6c4a5455573df4f806f680e6c91a2af3d0b",
+    "published_sha256": "9c623069dddfd31887015bf6102ba6c4a5455573df4f806f680e6c91a2af3d0b"
+  },
+  {
+    "study": "quantized-kv",
+    "input": "frozen forecast",
+    "path": "results/validation/inputs/quantized-kv/frozen-forecast.json",
+    "original_sha256": "9c62f1705ca881e00afaacc1e5212ab7179abc38f95e2106293e178fcd6634e6",
+    "published_sha256": "9c62f1705ca881e00afaacc1e5212ab7179abc38f95e2106293e178fcd6634e6"
+  },
+  {
+    "study": "quantized-kv",
+    "input": "observed component sizes",
+    "path": "results/validation/inputs/quantized-kv/observed-component-sizes.json",
+    "original_sha256": "f76889d911bd6796688dc75e5d0e1365508ea75fe33032459540fe3cb3c30ad4",
+    "published_sha256": "f76889d911bd6796688dc75e5d0e1365508ea75fe33032459540fe3cb3c30ad4"
+  },
+  {
+    "study": "quantized-weights",
+    "input": "weight quantization comparison",
+    "path": "results/validation/inputs/quantized-weights/weight-quantization-comparison.json",
+    "original_sha256": "ae78274fdcf1cb9a6855eded288f967dedeede6901af09208622af5eec1c79ec",
+    "published_sha256": "6b933bb1bbf3f29c7f28098a09eec719dd64c8c6807a625308bf7ade0fcaeb5c"
+  },
+  {
+    "study": "quantized-weights",
+    "input": "verified tensor layout",
+    "path": "results/validation/inputs/quantized-weights/verified-tensor-layout.json",
+    "original_sha256": "2df646be043190d6fcfcd45150f71c9ce86b55c047fa978b1d75b4fd4b45769f",
+    "published_sha256": "2df646be043190d6fcfcd45150f71c9ce86b55c047fa978b1d75b4fd4b45769f"
+  },
+  {
+    "study": "selected-chunk",
+    "input": "frozen forecast",
+    "path": "results/validation/inputs/selected-chunk/frozen-forecast.json",
+    "original_sha256": "9832a1c5ac16f295d64550792ff32da4be2941d9e7697b03a21a1f95dc5c23a2",
+    "published_sha256": "9832a1c5ac16f295d64550792ff32da4be2941d9e7697b03a21a1f95dc5c23a2"
+  },
+  {
+    "study": "selected-chunk",
+    "input": "scored results",
+    "path": "results/validation/inputs/selected-chunk/scored-results.json",
+    "original_sha256": "37d039dc23ff1ec8bce209e6b2543b2ae19692c79dc330fda35ad70d3ed9d53e",
+    "published_sha256": "37d039dc23ff1ec8bce209e6b2543b2ae19692c79dc330fda35ad70d3ed9d53e"
+  },
+  {
+    "study": "tokenizer",
+    "input": "controlled tokenizer comparison",
+    "path": "results/validation/inputs/tokenizer/controlled-tokenizer-comparison.json",
+    "original_sha256": "9ebb0369e57b585495d862f4a20c9b4e34dcfc80b2df944899e1ed1f9ea9a2e8",
+    "published_sha256": "9ebb0369e57b585495d862f4a20c9b4e34dcfc80b2df944899e1ed1f9ea9a2e8"
+  },
+  {
+    "study": "tokenizer",
+    "input": "adapted tokenizer comparison",
+    "path": "results/validation/inputs/tokenizer/adapted-tokenizer-comparison.json",
+    "original_sha256": "19e15a12c7f2ab164ece818deed5c533bba4e7b7a3a65fb84eb244558c7ebc86",
+    "published_sha256": "19e15a12c7f2ab164ece818deed5c533bba4e7b7a3a65fb84eb244558c7ebc86"
+  },
+  {
+    "study": "tokenizer",
+    "input": "first-generation warm-up comparison",
+    "path": "results/validation/inputs/tokenizer/first-generation-warm-up-comparison.json",
+    "original_sha256": "a21917fde9964ec797d0f4d9fd26b3306d95a26cf8b56b63c1d3c562e5402063",
+    "published_sha256": "a21917fde9964ec797d0f4d9fd26b3306d95a26cf8b56b63c1d3c562e5402063"
+  }
+]

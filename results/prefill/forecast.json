@@ -1,0 +1,165 @@
+{
+  "device": "Apple M5",
+  "architecture": "applegpu_g17g",
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "numpy": "2.5.5",
+  "python": "3.12.16",
+  "output_tokens": 4,
+  "trials": 2,
+  "weights_bytes": 18394504,
+  "config": {
+    "model_type": "gemma4_text",
+    "hidden_size": 192,
+    "intermediate_size": 384,
+    "vocab_size": 256,
+    "num_hidden_layers": 4,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 2,
+    "num_global_key_value_heads": 1,
+    "head_dim": 128,
+    "global_head_dim": 512,
+    "sliding_window": 512,
+    "layer_types": [
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "hidden_size_per_layer_input": 0,
+    "num_kv_shared_layers": 0,
+    "attention_k_eq_v": true,
+    "max_position_embeddings": 16384,
+    "torch_dtype": "bfloat16"
+  },
+  "checkpoint_hashes": {
+    "config_sha256": "202ac2c9804a6d12862eed6c2e537af0f7de419740bd66fa9d4f2830ba2b6438",
+    "safetensors_header_sha256": "c1d2c46b5b4b1f9d8ff7eee4eb70e5ea5cebdf790846870cb97a6a9a576789d7"
+  },
+  "source_hashes": {
+    "experiment.py": "5e8259edb59bdb371b3146c168e14eabb8bdc4c1e8e4df38ff769b2949f8f124",
+    "mlx_prefill.py": "b4c479b940cacfaabaef820a138ff6fbab284733e1be2141d9f4d7a2fc65a9d9",
+    "mlx_profile.py": "6b91a88d79b6efb8bdcef95a4adc54b8d488644f1929264151973e92a469a429",
+    "macos_memory.py": "2b99c8af67090ee735bea236141414e3e637cb889cd607e89ddfe449d9db7fea"
+  },
+  "cases": [
+    {
+      "name": "hybrid-8k-step512",
+      "batch": 1,
+      "prompt": 8193,
+      "prefill_step": 512,
+      "prediction": {
+        "resident_bytes": 53001608,
+        "weights_and_scores_bytes": 152612232,
+        "simultaneous_peak": {
+          "bytes": 186166664,
+          "layer": 1,
+          "chunk_tokens": 512,
+          "prefix_tokens": 7680,
+          "key_tokens": 8192,
+          "path": "materialized",
+          "live_kv_bytes": 33554432,
+          "score_bytes": 134217728
+        },
+        "attention_paths": {
+          "fused": 32,
+          "materialized": 32
+        },
+        "budgets_bytes": {
+          "below_resident": 51953032,
+          "above_counted_buffers": 219721096,
+          "roomy_control": 1073741824,
+          "resident_disagreement": 119584136,
+          "simultaneous_disagreement": 169389448
+        }
+      }
+    },
+    {
+      "name": "hybrid-8k-step2048",
+      "batch": 1,
+      "prompt": 8193,
+      "prefill_step": 2048,
+      "prediction": {
+        "resident_bytes": 53001608,
+        "weights_and_scores_bytes": 18394504,
+        "simultaneous_peak": {
+          "bytes": 48803208,
+          "layer": 1,
+          "chunk_tokens": 2048,
+          "prefix_tokens": 6144,
+          "key_tokens": 8192,
+          "path": "fused",
+          "live_kv_bytes": 30408704,
+          "score_bytes": 0
+        },
+        "attention_paths": {
+          "fused": 16
+        },
+        "budgets_bytes": {
+          "below_resident": 51953032,
+          "above_counted_buffers": 86556040,
+          "roomy_control": 1073741824
+        }
+      }
+    },
+    {
+      "name": "hybrid-12k-b2-step512",
+      "batch": 2,
+      "prompt": 12289,
+      "prefill_step": 512,
+      "prediction": {
+        "resident_bytes": 121163144,
+        "weights_and_scores_bytes": 421047688,
+        "simultaneous_peak": {
+          "bytes": 521710984,
+          "layer": 1,
+          "chunk_tokens": 512,
+          "prefix_tokens": 11776,
+          "key_tokens": 12288,
+          "path": "materialized",
+          "live_kv_bytes": 100663296,
+          "score_bytes": 402653184
+        },
+        "attention_paths": {
+          "fused": 48,
+          "materialized": 48
+        },
+        "budgets_bytes": {
+          "below_resident": 120114568,
+          "above_counted_buffers": 555265416,
+          "roomy_control": 1073741824,
+          "resident_disagreement": 321437064,
+          "simultaneous_disagreement": 471379336
+        }
+      }
+    },
+    {
+      "name": "hybrid-12k-b2-step2048",
+      "batch": 2,
+      "prompt": 12289,
+      "prefill_step": 2048,
+      "prediction": {
+        "resident_bytes": 121163144,
+        "weights_and_scores_bytes": 18394504,
+        "simultaneous_peak": {
+          "bytes": 112766344,
+          "layer": 1,
+          "chunk_tokens": 2048,
+          "prefix_tokens": 10240,
+          "key_tokens": 12288,
+          "path": "fused",
+          "live_kv_bytes": 94371840,
+          "score_bytes": 0
+        },
+        "attention_paths": {
+          "fused": 24
+        },
+        "budgets_bytes": {
+          "below_resident": 120114568,
+          "above_counted_buffers": 154717576,
+          "roomy_control": 1073741824
+        }
+      }
+    }
+  ]
+}

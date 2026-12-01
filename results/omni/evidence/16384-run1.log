@@ -1,0 +1,11 @@
+time=2026-12-07T09:13:44.902+05:30 "MLX version"=0.32.5
+time=2026-12-07T09:13:45.581+05:30 msg="cache miss" total=15872 matched=0 cached=0
+time=2026-12-07T09:13:47.256+05:30 msg="mlx prompt forward" processed=2048 total=15872 tokens=2048 memory.active="2.26 GiB" memory.peak="3.03 GiB"
+time=2026-12-07T09:13:48.997+05:30 msg="mlx prompt forward" processed=4096 total=15872 tokens=2048 memory.active="2.28 GiB" memory.peak="3.08 GiB"
+time=2026-12-07T09:13:50.799+05:30 msg="mlx prompt forward" processed=6144 total=15872 tokens=2048 memory.active="2.31 GiB" memory.peak="3.08 GiB"
+time=2026-12-07T09:13:52.660+05:30 msg="mlx prompt forward" processed=8192 total=15872 tokens=2048 memory.active="2.33 GiB" memory.peak="3.08 GiB"
+time=2026-12-07T09:13:54.581+05:30 msg="mlx prompt forward" processed=10240 total=15872 tokens=2048 memory.active="2.36 GiB" memory.peak="3.08 GiB"
+time=2026-12-07T09:13:56.559+05:30 msg="mlx prompt forward" processed=12288 total=15872 tokens=2048 memory.active="2.38 GiB" memory.peak="3.11 GiB"
+time=2026-12-07T09:13:58.601+05:30 msg="mlx prompt forward" processed=14336 total=15872 tokens=2048 memory.active="2.40 GiB" memory.peak="3.14 GiB"
+time=2026-12-07T09:14:00.164+05:30 msg="mlx prompt forward" processed=15871 total=15872 tokens=1535 memory.active="2.42 GiB" memory.peak="3.14 GiB"
+time=2026-12-07T09:14:06.823+05:30 msg="MLX batch request finished" memory.active="2.41 GiB" memory.peak="3.14 GiB"

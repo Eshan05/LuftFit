@@ -1,0 +1,54 @@
+{
+  "12288": {
+    "default": {
+      "raw": [
+        "12288-default-1.json",
+        "12288-default-2.json"
+      ],
+      "pool_before_mib": 438.4252815246582,
+      "pool_after_mib": 438.4252815246582,
+      "decode_active_p95_mib": 534.9699277877808,
+      "decode_footprint_p95_mib": 1077.9542121887207,
+      "process_lifetime_peak_mib": 1105.5323371887207,
+      "decode_tps": 187.90057199894852
+    },
+    "clear": {
+      "raw": [
+        "12288-clear-1.json",
+        "12288-clear-2.json"
+      ],
+      "pool_before_mib": 431.6463508605957,
+      "pool_after_mib": 0.0,
+      "decode_active_p95_mib": 534.9658045768738,
+      "decode_footprint_p95_mib": 640.6573486328125,
+      "process_lifetime_peak_mib": 1095.6339111328125,
+      "decode_tps": 187.34392499020143
+    }
+  },
+  "12290": {
+    "default": {
+      "raw": [
+        "12290-default-1.json",
+        "12290-default-2.json"
+      ],
+      "pool_before_mib": 153.0737361907959,
+      "pool_after_mib": 153.0737361907959,
+      "decode_active_p95_mib": 534.995078086853,
+      "decode_footprint_p95_mib": 792.0948257446289,
+      "process_lifetime_peak_mib": 1100.547950744629,
+      "decode_tps": 187.53196569961955
+    },
+    "clear": {
+      "raw": [
+        "12290-clear-1.json",
+        "12290-clear-2.json"
+      ],
+      "pool_before_mib": 162.25342273712158,
+      "pool_after_mib": 0.0,
+      "decode_active_p95_mib": 534.9689946174622,
+      "decode_footprint_p95_mib": 640.6026382446289,
+      "process_lifetime_peak_mib": 1105.485450744629,
+      "decode_tps": 187.20984847049843
+    }
+  }
+}

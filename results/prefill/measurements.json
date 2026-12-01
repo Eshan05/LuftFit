@@ -1,0 +1,669 @@
+{
+  "forecast_sha256": "dc18056cad81f22b839bf394567212bbc8c0301517f5f2ca117ecb8ac3721077",
+  "trials": {
+    "hybrid-8k-step512": [
+      {
+        "device": "Apple M5",
+        "host_page_size_bytes": 16384,
+        "mlx": "0.32.5",
+        "mlx_lm": "0.32.2",
+        "checkpoint": "synthetic-hybrid",
+        "batch": 1,
+        "prompt_tokens_per_request": 8193,
+        "requested_output_tokens_per_request": 4,
+        "prefill_step": 512,
+        "sample_interval_seconds": 0.01,
+        "prompt_source": "random token IDs",
+        "status": "completed",
+        "phases": {
+          "startup": {
+            "seconds": 0.008829083002638072,
+            "samples": 2,
+            "max_sample_gap_seconds": 0.008829083002638072,
+            "process_footprint_p95_bytes": null,
+            "process_footprint_sampled_peak_bytes": 81560248,
+            "process_footprint_phase_high_water_bytes": 81560248,
+            "process_lifetime_high_water_bytes_at_end": 81560248,
+            "mlx_active_p95_bytes": null,
+            "mlx_active_sampled_peak_bytes": 18394544,
+            "mlx_cache_sampled_peak_bytes": 556,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 18394544,
+            "host_paging_delta_pages": {
+              "pageins": 3,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            }
+          },
+          "prefill": {
+            "seconds": 3.7006564999755938,
+            "samples": 306,
+            "max_sample_gap_seconds": 0.01685216699843295,
+            "process_footprint_p95_bytes": 346948376,
+            "process_footprint_sampled_peak_bytes": 401310488,
+            "process_footprint_phase_high_water_bytes": 401310488,
+            "process_lifetime_high_water_bytes_at_end": 401310488,
+            "mlx_active_p95_bytes": 162270206,
+            "mlx_active_sampled_peak_bytes": 277898750,
+            "mlx_cache_sampled_peak_bytes": 134728213,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 277898750,
+            "host_paging_delta_pages": {
+              "pageins": 530,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 1
+          },
+          "decode": {
+            "seconds": 0.007503915985580534,
+            "samples": 2,
+            "max_sample_gap_seconds": 0.007503915985580534,
+            "process_footprint_p95_bytes": null,
+            "process_footprint_sampled_peak_bytes": 272565016,
+            "process_footprint_phase_high_water_bytes": null,
+            "process_lifetime_high_water_bytes_at_end": 401310488,
+            "mlx_active_p95_bytes": null,
+            "mlx_active_sampled_peak_bytes": 54082000,
+            "mlx_cache_sampled_peak_bytes": 144605904,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 72335156,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 3,
+            "generated_tokens_per_second": 399.791256427281
+          }
+        },
+        "configured_context_tokens": 16384,
+        "generated_tokens": 4,
+        "process_lifetime_high_water_bytes_at_benchmark_end": 401310488
+      },
+      {
+        "device": "Apple M5",
+        "host_page_size_bytes": 16384,
+        "mlx": "0.32.5",
+        "mlx_lm": "0.32.2",
+        "checkpoint": "synthetic-hybrid",
+        "batch": 1,
+        "prompt_tokens_per_request": 8193,
+        "requested_output_tokens_per_request": 4,
+        "prefill_step": 512,
+        "sample_interval_seconds": 0.01,
+        "prompt_source": "random token IDs",
+        "status": "completed",
+        "phases": {
+          "startup": {
+            "seconds": 0.009270959009882063,
+            "samples": 2,
+            "max_sample_gap_seconds": 0.009270959009882063,
+            "process_footprint_p95_bytes": null,
+            "process_footprint_sampled_peak_bytes": 81183416,
+            "process_footprint_phase_high_water_bytes": 81183416,
+            "process_lifetime_high_water_bytes_at_end": 81183416,
+            "mlx_active_p95_bytes": null,
+            "mlx_active_sampled_peak_bytes": 18394544,
+            "mlx_cache_sampled_peak_bytes": 556,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 18394544,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            }
+          },
+          "prefill": {
+            "seconds": 0.4077465839800425,
+            "samples": 34,
+            "max_sample_gap_seconds": 0.015802625013748184,
+            "process_footprint_p95_bytes": 400048920,
+            "process_footprint_sampled_peak_bytes": 400048920,
+            "process_footprint_phase_high_water_bytes": 400048920,
+            "process_lifetime_high_water_bytes_at_end": 400048920,
+            "mlx_active_p95_bytes": 265053182,
+            "mlx_active_sampled_peak_bytes": 277898750,
+            "mlx_cache_sampled_peak_bytes": 145476629,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 277898750,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 1
+          },
+          "decode": {
+            "seconds": 0.005236041994066909,
+            "samples": 2,
+            "max_sample_gap_seconds": 0.005236041994066909,
+            "process_footprint_p95_bytes": null,
+            "process_footprint_sampled_peak_bytes": 234226456,
+            "process_footprint_phase_high_water_bytes": null,
+            "process_lifetime_high_water_bytes_at_end": 400048920,
+            "mlx_active_p95_bytes": null,
+            "mlx_active_sampled_peak_bytes": 54082000,
+            "mlx_cache_sampled_peak_bytes": 107979472,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 55319124,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 3,
+            "generated_tokens_per_second": 572.9518600880924
+          }
+        },
+        "configured_context_tokens": 16384,
+        "generated_tokens": 4,
+        "process_lifetime_high_water_bytes_at_benchmark_end": 400048920
+      }
+    ],
+    "hybrid-8k-step2048": [
+      {
+        "device": "Apple M5",
+        "host_page_size_bytes": 16384,
+        "mlx": "0.32.5",
+        "mlx_lm": "0.32.2",
+        "checkpoint": "synthetic-hybrid",
+        "batch": 1,
+        "prompt_tokens_per_request": 8193,
+        "requested_output_tokens_per_request": 4,
+        "prefill_step": 2048,
+        "sample_interval_seconds": 0.01,
+        "prompt_source": "random token IDs",
+        "status": "completed",
+        "phases": {
+          "startup": {
+            "seconds": 0.009436874999664724,
+            "samples": 2,
+            "max_sample_gap_seconds": 0.009436874999664724,
+            "process_footprint_p95_bytes": null,
+            "process_footprint_sampled_peak_bytes": 82248400,
+            "process_footprint_phase_high_water_bytes": 82248400,
+            "process_lifetime_high_water_bytes_at_end": 82248400,
+            "mlx_active_p95_bytes": null,
+            "mlx_active_sampled_peak_bytes": 18394544,
+            "mlx_cache_sampled_peak_bytes": 556,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 18394544,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            }
+          },
+          "prefill": {
+            "seconds": 1.1539132920152042,
+            "samples": 96,
+            "max_sample_gap_seconds": 0.012952290999237448,
+            "process_footprint_p95_bytes": 403964768,
+            "process_footprint_sampled_peak_bytes": 403964768,
+            "process_footprint_phase_high_water_bytes": 403964768,
+            "process_lifetime_high_water_bytes_at_end": 403964768,
+            "mlx_active_p95_bytes": 243324404,
+            "mlx_active_sampled_peak_bytes": 246255090,
+            "mlx_cache_sampled_peak_bytes": 136393241,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 272762889,
+            "host_paging_delta_pages": {
+              "pageins": 270,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 1
+          },
+          "decode": {
+            "seconds": 0.0075167909963056445,
+            "samples": 2,
+            "max_sample_gap_seconds": 0.0075167909963056445,
+            "process_footprint_p95_bytes": null,
+            "process_footprint_sampled_peak_bytes": 264045408,
+            "process_footprint_phase_high_water_bytes": null,
+            "process_lifetime_high_water_bytes_at_end": 403964768,
+            "mlx_active_p95_bytes": null,
+            "mlx_active_sampled_peak_bytes": 54082000,
+            "mlx_cache_sampled_peak_bytes": 136533714,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 55015056,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 3,
+            "generated_tokens_per_second": 399.1064806078074
+          }
+        },
+        "configured_context_tokens": 16384,
+        "generated_tokens": 4,
+        "process_lifetime_high_water_bytes_at_benchmark_end": 403964768
+      },
+      {
+        "device": "Apple M5",
+        "host_page_size_bytes": 16384,
+        "mlx": "0.32.5",
+        "mlx_lm": "0.32.2",
+        "checkpoint": "synthetic-hybrid",
+        "batch": 1,
+        "prompt_tokens_per_request": 8193,
+        "requested_output_tokens_per_request": 4,
+        "prefill_step": 2048,
+        "sample_interval_seconds": 0.01,
+        "prompt_source": "random token IDs",
+        "status": "completed",
+        "phases": {
+          "startup": {
+            "seconds": 0.00968320801621303,
+            "samples": 2,
+            "max_sample_gap_seconds": 0.00968320801621303,
+            "process_footprint_p95_bytes": null,
+            "process_footprint_sampled_peak_bytes": 81560248,
+            "process_footprint_phase_high_water_bytes": 81560248,
+            "process_lifetime_high_water_bytes_at_end": 81560248,
+            "mlx_active_p95_bytes": null,
+            "mlx_active_sampled_peak_bytes": 18394544,
+            "mlx_cache_sampled_peak_bytes": 556,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 18394544,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            }
+          },
+          "prefill": {
+            "seconds": 0.341988083004253,
+            "samples": 29,
+            "max_sample_gap_seconds": 0.013494124985300004,
+            "process_footprint_p95_bytes": 390136672,
+            "process_footprint_sampled_peak_bytes": 390349664,
+            "process_footprint_phase_high_water_bytes": 390431608,
+            "process_lifetime_high_water_bytes_at_end": 390431608,
+            "mlx_active_p95_bytes": 243324404,
+            "mlx_active_sampled_peak_bytes": 243324404,
+            "mlx_cache_sampled_peak_bytes": 127461913,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 254918659,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 1
+          },
+          "decode": {
+            "seconds": 0.008945917012169957,
+            "samples": 2,
+            "max_sample_gap_seconds": 0.008945917012169957,
+            "process_footprint_p95_bytes": null,
+            "process_footprint_sampled_peak_bytes": 263635832,
+            "process_footprint_phase_high_water_bytes": null,
+            "process_lifetime_high_water_bytes_at_end": 390431608,
+            "mlx_active_p95_bytes": null,
+            "mlx_active_sampled_peak_bytes": 54082000,
+            "mlx_cache_sampled_peak_bytes": 136531792,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 55014800,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 3,
+            "generated_tokens_per_second": 335.348516638241
+          }
+        },
+        "configured_context_tokens": 16384,
+        "generated_tokens": 4,
+        "process_lifetime_high_water_bytes_at_benchmark_end": 390431608
+      }
+    ],
+    "hybrid-12k-b2-step512": [
+      {
+        "device": "Apple M5",
+        "host_page_size_bytes": 16384,
+        "mlx": "0.32.5",
+        "mlx_lm": "0.32.2",
+        "checkpoint": "synthetic-hybrid",
+        "batch": 2,
+        "prompt_tokens_per_request": 12289,
+        "requested_output_tokens_per_request": 4,
+        "prefill_step": 512,
+        "sample_interval_seconds": 0.01,
+        "prompt_source": "random token IDs",
+        "status": "completed",
+        "phases": {
+          "startup": {
+            "seconds": 0.009181333996821195,
+            "samples": 2,
+            "max_sample_gap_seconds": 0.009181333996821195,
+            "process_footprint_p95_bytes": null,
+            "process_footprint_sampled_peak_bytes": 81986256,
+            "process_footprint_phase_high_water_bytes": 81986256,
+            "process_lifetime_high_water_bytes_at_end": 81986256,
+            "mlx_active_p95_bytes": null,
+            "mlx_active_sampled_peak_bytes": 18394544,
+            "mlx_cache_sampled_peak_bytes": 556,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 18394544,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            }
+          },
+          "prefill": {
+            "seconds": 2.12920816699625,
+            "samples": 135,
+            "max_sample_gap_seconds": 0.0641674590006005,
+            "process_footprint_p95_bytes": 836256584,
+            "process_footprint_sampled_peak_bytes": 854344520,
+            "process_footprint_phase_high_water_bytes": 854344520,
+            "process_lifetime_high_water_bytes_at_end": 854344520,
+            "mlx_active_p95_bytes": 631246346,
+            "mlx_active_sampled_peak_bytes": 671663642,
+            "mlx_cache_sampled_peak_bytes": 522680352,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 671663642,
+            "host_paging_delta_pages": {
+              "pageins": 15,
+              "pageouts": 135,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 2
+          },
+          "decode": {
+            "seconds": 0.0362427500076592,
+            "samples": 4,
+            "max_sample_gap_seconds": 0.015030375012429431,
+            "process_footprint_p95_bytes": 571622216,
+            "process_footprint_sampled_peak_bytes": 571622216,
+            "process_footprint_phase_high_water_bytes": null,
+            "process_lifetime_high_water_bytes_at_end": 854344520,
+            "mlx_active_p95_bytes": 203499148,
+            "mlx_active_sampled_peak_bytes": 203499148,
+            "mlx_cache_sampled_peak_bytes": 442975584,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 229097092,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 6,
+            "generated_tokens_per_second": 165.55035141461443
+          }
+        },
+        "configured_context_tokens": 16384,
+        "generated_tokens": 8,
+        "process_lifetime_high_water_bytes_at_benchmark_end": 854344520
+      },
+      {
+        "device": "Apple M5",
+        "host_page_size_bytes": 16384,
+        "mlx": "0.32.5",
+        "mlx_lm": "0.32.2",
+        "checkpoint": "synthetic-hybrid",
+        "batch": 2,
+        "prompt_tokens_per_request": 12289,
+        "requested_output_tokens_per_request": 4,
+        "prefill_step": 512,
+        "sample_interval_seconds": 0.01,
+        "prompt_source": "random token IDs",
+        "status": "completed",
+        "phases": {
+          "startup": {
+            "seconds": 0.009420457994565368,
+            "samples": 2,
+            "max_sample_gap_seconds": 0.009420457994565368,
+            "process_footprint_p95_bytes": null,
+            "process_footprint_sampled_peak_bytes": 81314488,
+            "process_footprint_phase_high_water_bytes": 81314488,
+            "process_lifetime_high_water_bytes_at_end": 81314488,
+            "mlx_active_p95_bytes": null,
+            "mlx_active_sampled_peak_bytes": 18394544,
+            "mlx_cache_sampled_peak_bytes": 556,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 18394544,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            }
+          },
+          "prefill": {
+            "seconds": 1.7074266250128858,
+            "samples": 113,
+            "max_sample_gap_seconds": 0.056320417003007606,
+            "process_footprint_p95_bytes": 864551728,
+            "process_footprint_sampled_peak_bytes": 881410864,
+            "process_footprint_phase_high_water_bytes": 881410864,
+            "process_lifetime_high_water_bytes_at_end": 881410864,
+            "mlx_active_p95_bytes": 641254936,
+            "mlx_active_sampled_peak_bytes": 671663642,
+            "mlx_cache_sampled_peak_bytes": 433158216,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 671663642,
+            "host_paging_delta_pages": {
+              "pageins": 42,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 2
+          },
+          "decode": {
+            "seconds": 0.03338379200431518,
+            "samples": 4,
+            "max_sample_gap_seconds": 0.012766375002684072,
+            "process_footprint_p95_bytes": 470860592,
+            "process_footprint_sampled_peak_bytes": 470860592,
+            "process_footprint_phase_high_water_bytes": null,
+            "process_lifetime_high_water_bytes_at_end": 881410864,
+            "mlx_active_p95_bytes": 177719378,
+            "mlx_active_sampled_peak_bytes": 177719378,
+            "mlx_cache_sampled_peak_bytes": 343297876,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 178616462,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 6,
+            "generated_tokens_per_second": 179.72793501782067
+          }
+        },
+        "configured_context_tokens": 16384,
+        "generated_tokens": 8,
+        "process_lifetime_high_water_bytes_at_benchmark_end": 881410864
+      }
+    ],
+    "hybrid-12k-b2-step2048": [
+      {
+        "device": "Apple M5",
+        "host_page_size_bytes": 16384,
+        "mlx": "0.32.5",
+        "mlx_lm": "0.32.2",
+        "checkpoint": "synthetic-hybrid",
+        "batch": 2,
+        "prompt_tokens_per_request": 12289,
+        "requested_output_tokens_per_request": 4,
+        "prefill_step": 2048,
+        "sample_interval_seconds": 0.01,
+        "prompt_source": "random token IDs",
+        "status": "completed",
+        "phases": {
+          "startup": {
+            "seconds": 0.010391124989837408,
+            "samples": 2,
+            "max_sample_gap_seconds": 0.010391124989837408,
+            "process_footprint_p95_bytes": null,
+            "process_footprint_sampled_peak_bytes": 81724112,
+            "process_footprint_phase_high_water_bytes": 81724112,
+            "process_lifetime_high_water_bytes_at_end": 81724112,
+            "mlx_active_p95_bytes": null,
+            "mlx_active_sampled_peak_bytes": 18394544,
+            "mlx_cache_sampled_peak_bytes": 556,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 18394544,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            }
+          },
+          "prefill": {
+            "seconds": 1.8511043339967728,
+            "samples": 152,
+            "max_sample_gap_seconds": 0.020926915982272476,
+            "process_footprint_p95_bytes": 768148392,
+            "process_footprint_sampled_peak_bytes": 768148392,
+            "process_footprint_phase_high_water_bytes": 768148392,
+            "process_lifetime_high_water_bytes_at_end": 768148392,
+            "mlx_active_p95_bytes": 487126552,
+            "mlx_active_sampled_peak_bytes": 560092694,
+            "mlx_cache_sampled_peak_bytes": 430556210,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 612988440,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 2
+          },
+          "decode": {
+            "seconds": 0.03528520799591206,
+            "samples": 4,
+            "max_sample_gap_seconds": 0.013577125006122515,
+            "process_footprint_p95_bytes": 490144704,
+            "process_footprint_sampled_peak_bytes": 490144704,
+            "process_footprint_phase_high_water_bytes": null,
+            "process_lifetime_high_water_bytes_at_end": 768148392,
+            "mlx_active_p95_bytes": 176665670,
+            "mlx_active_sampled_peak_bytes": 176665670,
+            "mlx_cache_sampled_peak_bytes": 361089892,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 177561730,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 6,
+            "generated_tokens_per_second": 170.04292565584777
+          }
+        },
+        "configured_context_tokens": 16384,
+        "generated_tokens": 8,
+        "process_lifetime_high_water_bytes_at_benchmark_end": 768148392
+      },
+      {
+        "device": "Apple M5",
+        "host_page_size_bytes": 16384,
+        "mlx": "0.32.5",
+        "mlx_lm": "0.32.2",
+        "checkpoint": "synthetic-hybrid",
+        "batch": 2,
+        "prompt_tokens_per_request": 12289,
+        "requested_output_tokens_per_request": 4,
+        "prefill_step": 2048,
+        "sample_interval_seconds": 0.01,
+        "prompt_source": "random token IDs",
+        "status": "completed",
+        "phases": {
+          "startup": {
+            "seconds": 0.011807832983322442,
+            "samples": 2,
+            "max_sample_gap_seconds": 0.011807832983322442,
+            "process_footprint_p95_bytes": null,
+            "process_footprint_sampled_peak_bytes": 81085136,
+            "process_footprint_phase_high_water_bytes": 81085136,
+            "process_lifetime_high_water_bytes_at_end": 81085136,
+            "mlx_active_p95_bytes": null,
+            "mlx_active_sampled_peak_bytes": 18394544,
+            "mlx_cache_sampled_peak_bytes": 556,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 18394544,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            }
+          },
+          "prefill": {
+            "seconds": 1.917257499997504,
+            "samples": 153,
+            "max_sample_gap_seconds": 0.0233257079962641,
+            "process_footprint_p95_bytes": 813908904,
+            "process_footprint_sampled_peak_bytes": 813908904,
+            "process_footprint_phase_high_water_bytes": 813908904,
+            "process_lifetime_high_water_bytes_at_end": 813908904,
+            "mlx_active_p95_bytes": 487126552,
+            "mlx_active_sampled_peak_bytes": 589452822,
+            "mlx_cache_sampled_peak_bytes": 477226042,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 638154264,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 2
+          },
+          "decode": {
+            "seconds": 0.034089666994987056,
+            "samples": 4,
+            "max_sample_gap_seconds": 0.012725166976451874,
+            "process_footprint_p95_bytes": 514753472,
+            "process_footprint_sampled_peak_bytes": 514753472,
+            "process_footprint_phase_high_water_bytes": null,
+            "process_lifetime_high_water_bytes_at_end": 813908904,
+            "mlx_active_p95_bytes": 176666686,
+            "mlx_active_sampled_peak_bytes": 176666686,
+            "mlx_cache_sampled_peak_bytes": 386877272,
+            "host_warning_or_critical_sampled_seconds": 0,
+            "mlx_allocator_peak_bytes": 203399998,
+            "host_paging_delta_pages": {
+              "pageins": 0,
+              "pageouts": 0,
+              "swapins": 0,
+              "swapouts": 0
+            },
+            "generated_tokens": 6,
+            "generated_tokens_per_second": 176.00641276086125
+          }
+        },
+        "configured_context_tokens": 16384,
+        "generated_tokens": 8,
+        "process_lifetime_high_water_bytes_at_benchmark_end": 813908904
+      }
+    ]
+  }
+}

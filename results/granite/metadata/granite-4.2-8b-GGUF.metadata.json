@@ -1,0 +1,68 @@
+{
+  "id": "ibm-granite/granite-4.2-8b-GGUF",
+  "sha": "40810e10af3567962da08f06a982d795f4238bd5",
+  "safetensors": null,
+  "tensors": [
+    {
+      "name": "granite-4.2-8b-Q2_K.gguf",
+      "file_bytes": 3412312192
+    },
+    {
+      "name": "granite-4.2-8b-Q3_K_L.gguf",
+      "file_bytes": 4699897984
+    },
+    {
+      "name": "granite-4.2-8b-Q3_K_M.gguf",
+      "file_bytes": 4347052160
+    },
+    {
+      "name": "granite-4.2-8b-Q3_K_S.gguf",
+      "file_bytes": 3942957184
+    },
+    {
+      "name": "granite-4.2-8b-Q4_0.gguf",
+      "file_bytes": 5055955072
+    },
+    {
+      "name": "granite-4.2-8b-Q4_1.gguf",
+      "file_bytes": 5579718784
+    },
+    {
+      "name": "granite-4.2-8b-Q4_K_M.gguf",
+      "file_bytes": 5347917952
+    },
+    {
+      "name": "granite-4.2-8b-Q4_K_S.gguf",
+      "file_bytes": 5090820224
+    },
+    {
+      "name": "granite-4.2-8b-Q5_0.gguf",
+      "file_bytes": 6103482496
+    },
+    {
+      "name": "granite-4.2-8b-Q5_1.gguf",
+      "file_bytes": 6627246208
+    },
+    {
+      "name": "granite-4.2-8b-Q5_K_M.gguf",
+      "file_bytes": 6253887616
+    },
+    {
+      "name": "granite-4.2-8b-Q5_K_S.gguf",
+      "file_bytes": 6103482496
+    },
+    {
+      "name": "granite-4.2-8b-Q6_K.gguf",
+      "file_bytes": 7216480384
+    },
+    {
+      "name": "granite-4.2-8b-Q8_0.gguf",
+      "file_bytes": 9345613952
+    },
+    {
+      "name": "granite-4.2-8b-bf16.gguf",
+      "file_bytes": 17587421312
+    }
+  ],
+  "config": null
+}

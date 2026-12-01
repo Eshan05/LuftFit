@@ -1,0 +1,337 @@
+{
+  "source_sha256": {
+    "p95 comparison": "a952bb08809471859291bb6f35cb6c29c8afae5fad44a2698325f1acc9e0b194"
+  },
+  "scores": {
+    "process_footprint": {
+      "resident_p95": {
+        "prefill": {
+          "median_absolute_error_pct": 42.25,
+          "within_10_pct": 0,
+          "too_low": 6,
+          "cases": 6
+        },
+        "decode": {
+          "median_absolute_error_pct": 30.63,
+          "within_10_pct": 0,
+          "too_low": 6,
+          "cases": 6
+        }
+      },
+      "replay_p95": {
+        "prefill": {
+          "median_absolute_error_pct": 14.89,
+          "within_10_pct": 0,
+          "too_low": 0,
+          "cases": 6
+        },
+        "decode": {
+          "median_absolute_error_pct": 30.43,
+          "within_10_pct": 0,
+          "too_low": 6,
+          "cases": 6
+        }
+      },
+      "replay_peak": {
+        "prefill": {
+          "median_absolute_error_pct": 14.89,
+          "within_10_pct": 0,
+          "too_low": 0,
+          "cases": 6
+        },
+        "decode": {
+          "median_absolute_error_pct": 30.43,
+          "within_10_pct": 0,
+          "too_low": 6,
+          "cases": 6
+        }
+      }
+    },
+    "mlx_active": {
+      "resident_p95": {
+        "prefill": {
+          "median_absolute_error_pct": 38.86,
+          "within_10_pct": 0,
+          "too_low": 6,
+          "cases": 6
+        },
+        "decode": {
+          "median_absolute_error_pct": 0.58,
+          "within_10_pct": 6,
+          "too_low": 6,
+          "cases": 6
+        }
+      },
+      "replay_p95": {
+        "prefill": {
+          "median_absolute_error_pct": 34.26,
+          "within_10_pct": 0,
+          "too_low": 0,
+          "cases": 6
+        },
+        "decode": {
+          "median_absolute_error_pct": 0.36,
+          "within_10_pct": 6,
+          "too_low": 6,
+          "cases": 6
+        }
+      },
+      "replay_peak": {
+        "prefill": {
+          "median_absolute_error_pct": 34.26,
+          "within_10_pct": 0,
+          "too_low": 0,
+          "cases": 6
+        },
+        "decode": {
+          "median_absolute_error_pct": 0.36,
+          "within_10_pct": 6,
+          "too_low": 6,
+          "cases": 6
+        }
+      }
+    }
+  },
+  "workloads": [
+    {
+      "batch": 1,
+      "prompt": 1024,
+      "predicted": {
+        "mlx_active": {
+          "prefill": {
+            "resident_p95": 292622976,
+            "replay_p95": 628670974,
+            "replay_peak": 628670974
+          },
+          "decode": {
+            "resident_p95": 298521216,
+            "replay_p95": 299441656,
+            "replay_peak": 299441668
+          }
+        },
+        "process_footprint": {
+          "prefill": {
+            "resident_p95": 385111328,
+            "replay_p95": 721159326,
+            "replay_peak": 721159326
+          },
+          "decode": {
+            "resident_p95": 391009568,
+            "replay_p95": 391930008,
+            "replay_peak": 391930020
+          }
+        }
+      },
+      "observed": {
+        "process_footprint": {
+          "prefill": 629523524.0,
+          "decode": 446866500.0
+        },
+        "mlx_active": {
+          "prefill": 460594160.0,
+          "decode": 300076758.0
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "prompt": 3072,
+      "predicted": {
+        "mlx_active": {
+          "prefill": {
+            "resident_p95": 339808896,
+            "replay_p95": 725135870,
+            "replay_peak": 725135870
+          },
+          "decode": {
+            "resident_p95": 345707136,
+            "replay_p95": 346631672,
+            "replay_peak": 346631684
+          }
+        },
+        "process_footprint": {
+          "prefill": {
+            "resident_p95": 432297248,
+            "replay_p95": 817624222,
+            "replay_peak": 817624222
+          },
+          "decode": {
+            "resident_p95": 438195488,
+            "replay_p95": 439120024,
+            "replay_peak": 439120036
+          }
+        }
+      },
+      "observed": {
+        "process_footprint": {
+          "prefill": 709600300.0,
+          "decode": 567673900.0
+        },
+        "mlx_active": {
+          "prefill": 564796524.0,
+          "decode": 347278619.5
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "prompt": 7168,
+      "predicted": {
+        "mlx_active": {
+          "prefill": {
+            "resident_p95": 434180736,
+            "replay_p95": 918065662,
+            "replay_peak": 918065662
+          },
+          "decode": {
+            "resident_p95": 440078976,
+            "replay_p95": 441011704,
+            "replay_peak": 441011716
+          }
+        },
+        "process_footprint": {
+          "prefill": {
+            "resident_p95": 526669088,
+            "replay_p95": 1010554014,
+            "replay_peak": 1010554014
+          },
+          "decode": {
+            "resident_p95": 532567328,
+            "replay_p95": 533500056,
+            "replay_peak": 533500068
+          }
+        }
+      },
+      "observed": {
+        "process_footprint": {
+          "prefill": 901170256.0,
+          "decode": 810853456.0
+        },
+        "mlx_active": {
+          "prefill": 698981502.0,
+          "decode": 442914326.5
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "prompt": 12288,
+      "predicted": {
+        "mlx_active": {
+          "prefill": {
+            "resident_p95": 552145536,
+            "replay_p95": 1159227902,
+            "replay_peak": 1159227902
+          },
+          "decode": {
+            "resident_p95": 558043776,
+            "replay_p95": 558986744,
+            "replay_peak": 558986756
+          }
+        },
+        "process_footprint": {
+          "prefill": {
+            "resident_p95": 644633888,
+            "replay_p95": 1251716254,
+            "replay_peak": 1251716254
+          },
+          "decode": {
+            "resident_p95": 650532128,
+            "replay_p95": 651475096,
+            "replay_peak": 651475108
+          }
+        }
+      },
+      "observed": {
+        "process_footprint": {
+          "prefill": 1129915436.0,
+          "decode": 1120445484.0
+        },
+        "mlx_active": {
+          "prefill": 877960312.0,
+          "decode": 560956604.5
+        }
+      }
+    },
+    {
+      "batch": 2,
+      "prompt": 2048,
+      "predicted": {
+        "mlx_active": {
+          "prefill": {
+            "resident_p95": 363401856,
+            "replay_p95": 1083730811,
+            "replay_peak": 1083730811
+          },
+          "decode": {
+            "resident_p95": 375198336,
+            "replay_p95": 377041142,
+            "replay_peak": 377041160
+          }
+        },
+        "process_footprint": {
+          "prefill": {
+            "resident_p95": 455890208,
+            "replay_p95": 1176219163,
+            "replay_peak": 1176219163
+          },
+          "decode": {
+            "resident_p95": 467686688,
+            "replay_p95": 469529494,
+            "replay_peak": 469529512
+          }
+        }
+      },
+      "observed": {
+        "process_footprint": {
+          "prefill": 861242532.0,
+          "decode": 640148644.0
+        },
+        "mlx_active": {
+          "prefill": 705045812.0,
+          "decode": 378453798.0
+        }
+      }
+    },
+    {
+      "batch": 2,
+      "prompt": 6144,
+      "predicted": {
+        "mlx_active": {
+          "prefill": {
+            "resident_p95": 552145536,
+            "replay_p95": 1467497339,
+            "replay_peak": 1467497339
+          },
+          "decode": {
+            "resident_p95": 563942016,
+            "replay_p95": 565797110,
+            "replay_peak": 565797128
+          }
+        },
+        "process_footprint": {
+          "prefill": {
+            "resident_p95": 644633888,
+            "replay_p95": 1559985691,
+            "replay_peak": 1559985691
+          },
+          "decode": {
+            "resident_p95": 656430368,
+            "replay_p95": 658285462,
+            "replay_peak": 658285480
+          }
+        }
+      },
+      "observed": {
+        "process_footprint": {
+          "prefill": 1252443312.0,
+          "decode": 1106257072.0
+        },
+        "mlx_active": {
+          "prefill": 1003890040.0,
+          "decode": 570496524.0
+        }
+      }
+    }
+  ]
+}

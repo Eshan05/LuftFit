@@ -1,0 +1,217 @@
+{
+  "source_sha256": {
+    "transition comparison": "483c0441ee017f0fc37e200feeb3a8f237c708cd8cba29489d71dc6f139c9a75",
+    "frozen forecast": "fed4be24373dbe712aba4fa3c6816282af4344f07b14d5197971934ef8af3e9e",
+    "capacity trace": "2ad2583070e5af6f550b332ce1a242300764027bf003e6d896f77b0a2ea0913c"
+  },
+  "comparison": {
+    "12288": {
+      "default": {
+        "pool_before_mib": 438.4252815246582,
+        "pool_after_mib": 438.4252815246582,
+        "decode_active_p95_mib": 534.9699277877808,
+        "decode_footprint_p95_mib": 1077.9542121887207,
+        "process_lifetime_peak_mib": 1105.5323371887207,
+        "decode_tps": 187.90057199894852
+      },
+      "clear": {
+        "pool_before_mib": 431.6463508605957,
+        "pool_after_mib": 0.0,
+        "decode_active_p95_mib": 534.9658045768738,
+        "decode_footprint_p95_mib": 640.6573486328125,
+        "process_lifetime_peak_mib": 1095.6339111328125,
+        "decode_tps": 187.34392499020143
+      }
+    },
+    "12290": {
+      "default": {
+        "pool_before_mib": 153.0737361907959,
+        "pool_after_mib": 153.0737361907959,
+        "decode_active_p95_mib": 534.995078086853,
+        "decode_footprint_p95_mib": 792.0948257446289,
+        "process_lifetime_peak_mib": 1100.547950744629,
+        "decode_tps": 187.53196569961955
+      },
+      "clear": {
+        "pool_before_mib": 162.25342273712158,
+        "pool_after_mib": 0.0,
+        "decode_active_p95_mib": 534.9689946174622,
+        "decode_footprint_p95_mib": 640.6026382446289,
+        "process_lifetime_peak_mib": 1105.485450744629,
+        "decode_tps": 187.20984847049843
+      }
+    }
+  },
+  "forecast": {
+    "mlx": "0.32.5",
+    "mlx_lm": "0.32.2",
+    "checkpoint_config_sha256": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+    "replay_sha256": "e1c64e3d01ec08848afa140743c8160e24c2e8e21b50d6151356db2e0478ec9c",
+    "forecasts": {
+      "12288": {
+        "prompt_tokens": 12288,
+        "batch": 1,
+        "prefill_step": 512,
+        "dtype": "bfloat16",
+        "page_size": 16384,
+        "kv_buffers": 60,
+        "capacity_rows": {
+          "after_prompt_chunks": 12288,
+          "after_prime": 12288,
+          "after_lookahead": 12544
+        },
+        "schedules": {
+          "per_buffer_release": {
+            "after_last_prefill_clear": {
+              "live_kv_bytes": 283115520,
+              "reusable_kv_bytes": 0,
+              "released_kv_bytes": 0,
+              "peak_live_kv_bytes": 283115520
+            },
+            "after_priming_forward": {
+              "live_kv_bytes": 283115520,
+              "reusable_kv_bytes": 4718592,
+              "released_kv_bytes": 0,
+              "peak_live_kv_bytes": 287834112
+            },
+            "decode_entry_default": {
+              "live_kv_bytes": 289013760,
+              "reusable_kv_bytes": 287932416,
+              "released_kv_bytes": 0,
+              "peak_live_kv_bytes": 293830656
+            },
+            "decode_entry_clear": {
+              "live_kv_bytes": 289013760,
+              "reusable_kv_bytes": 0,
+              "released_kv_bytes": 287932416,
+              "peak_live_kv_bytes": 293830656
+            }
+          },
+          "whole_cache_release": {
+            "after_last_prefill_clear": {
+              "live_kv_bytes": 283115520,
+              "reusable_kv_bytes": 0,
+              "released_kv_bytes": 0,
+              "peak_live_kv_bytes": 283115520
+            },
+            "after_priming_forward": {
+              "live_kv_bytes": 283115520,
+              "reusable_kv_bytes": 283115520,
+              "released_kv_bytes": 0,
+              "peak_live_kv_bytes": 566231040
+            },
+            "decode_entry_default": {
+              "live_kv_bytes": 289013760,
+              "reusable_kv_bytes": 572129280,
+              "released_kv_bytes": 0,
+              "peak_live_kv_bytes": 578027520
+            },
+            "decode_entry_clear": {
+              "live_kv_bytes": 289013760,
+              "reusable_kv_bytes": 0,
+              "released_kv_bytes": 572129280,
+              "peak_live_kv_bytes": 578027520
+            }
+          }
+        }
+      },
+      "12290": {
+        "prompt_tokens": 12290,
+        "batch": 1,
+        "prefill_step": 512,
+        "dtype": "bfloat16",
+        "page_size": 16384,
+        "kv_buffers": 60,
+        "capacity_rows": {
+          "after_prompt_chunks": 12544,
+          "after_prime": 12544,
+          "after_lookahead": 12544
+        },
+        "schedules": {
+          "per_buffer_release": {
+            "after_last_prefill_clear": {
+              "live_kv_bytes": 289013760,
+              "reusable_kv_bytes": 0,
+              "released_kv_bytes": 0,
+              "peak_live_kv_bytes": 289013760
+            },
+            "after_priming_forward": {
+              "live_kv_bytes": 289013760,
+              "reusable_kv_bytes": 4816896,
+              "released_kv_bytes": 0,
+              "peak_live_kv_bytes": 293830656
+            },
+            "decode_entry_default": {
+              "live_kv_bytes": 289013760,
+              "reusable_kv_bytes": 4816896,
+              "released_kv_bytes": 0,
+              "peak_live_kv_bytes": 293830656
+            },
+            "decode_entry_clear": {
+              "live_kv_bytes": 289013760,
+              "reusable_kv_bytes": 0,
+              "released_kv_bytes": 4816896,
+              "peak_live_kv_bytes": 293830656
+            }
+          },
+          "whole_cache_release": {
+            "after_last_prefill_clear": {
+              "live_kv_bytes": 289013760,
+              "reusable_kv_bytes": 0,
+              "released_kv_bytes": 0,
+              "peak_live_kv_bytes": 289013760
+            },
+            "after_priming_forward": {
+              "live_kv_bytes": 289013760,
+              "reusable_kv_bytes": 289013760,
+              "released_kv_bytes": 0,
+              "peak_live_kv_bytes": 578027520
+            },
+            "decode_entry_default": {
+              "live_kv_bytes": 289013760,
+              "reusable_kv_bytes": 289013760,
+              "released_kv_bytes": 0,
+              "peak_live_kv_bytes": 578027520
+            },
+            "decode_entry_clear": {
+              "live_kv_bytes": 289013760,
+              "reusable_kv_bytes": 0,
+              "released_kv_bytes": 289013760,
+              "peak_live_kv_bytes": 578027520
+            }
+          }
+        }
+      }
+    }
+  },
+  "capacities": {
+    "12288": [
+      {
+        "offset": 12287,
+        "before": 12288,
+        "after": 12288,
+        "layers": 30
+      },
+      {
+        "offset": 12288,
+        "before": 12288,
+        "after": 12544,
+        "layers": 30
+      }
+    ],
+    "12290": [
+      {
+        "offset": 12289,
+        "before": 12544,
+        "after": 12544,
+        "layers": 30
+      },
+      {
+        "offset": 12290,
+        "before": 12544,
+        "after": 12544,
+        "layers": 30
+      }
+    ]
+  }
+}

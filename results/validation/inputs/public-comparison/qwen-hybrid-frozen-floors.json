@@ -1,0 +1,242 @@
+{
+  "frozen_at": "2026-12-06T13:07:52.355847+00:00",
+  "recorded_before_report_search": true,
+  "batch": 1,
+  "prefill_step": 2048,
+  "kv_and_convolution_dtype": "BF16",
+  "recurrent_dtype": "float32",
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "architecture": "applegpu_g17g",
+  "metric": "Nominal active-memory floor for one text request",
+  "forecasts": {
+    "qwen3.8-27b": {
+      "repository": "mlx-community/Qwen3.8-27B-4bit",
+      "revision": "b935172e4bb5dcd0543774a34748fb92422e3027",
+      "shards": {
+        "model-00001-of-00003.safetensors": {
+          "payload_bytes": 5343164000,
+          "text_bytes": 4421703808,
+          "header_bytes_read": 104662,
+          "header_sha256": "d16c876049004eb2ad58e1826a371d635a82a7ae902b76887a0be2670c7e1982"
+        },
+        "model-00002-of-00003.safetensors": {
+          "payload_bytes": 5354090816,
+          "text_bytes": 5354090816,
+          "header_bytes_read": 94314,
+          "header_sha256": "9166a0770932dbfe3ad5ff61dc557870e9f14986e56b568fc049997cc2ed9aab"
+        },
+        "model-00003-of-00003.safetensors": {
+          "payload_bytes": 5357007424,
+          "text_bytes": 5357007424,
+          "header_bytes_read": 80133,
+          "header_sha256": "96b0ca9e070b260c9b4d24d67504ebde99eaa94bf8129b71ec2af7304f417e45"
+        }
+      },
+      "config_sha256": "14b65a0ee06517060a6bbd979bb1a8ff54e7b304b1a1f01d54344b88b8285e85",
+      "index_sha256": "13b840162b4cb35c66fef7df072f7dbb4717908204364f5e5d9f9655a2758fa8",
+      "checkpoint_payload_bytes": 16054262240,
+      "text_weight_bytes": 15132802048,
+      "context_estimates": {
+        "1024": {
+          "full_attention_kv_bytes": 67108864,
+          "conv_state_bytes": 2949120,
+          "recurrent_state_bytes": 150994944,
+          "peak_floor_bytes": 15353854976,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "4096": {
+          "full_attention_kv_bytes": 268435456,
+          "conv_state_bytes": 2949120,
+          "recurrent_state_bytes": 150994944,
+          "peak_floor_bytes": 15555181568,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "8192": {
+          "full_attention_kv_bytes": 536870912,
+          "conv_state_bytes": 2949120,
+          "recurrent_state_bytes": 150994944,
+          "peak_floor_bytes": 15823617024,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "16384": {
+          "full_attention_kv_bytes": 1073741824,
+          "conv_state_bytes": 2949120,
+          "recurrent_state_bytes": 150994944,
+          "peak_floor_bytes": 16360487936,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "32768": {
+          "full_attention_kv_bytes": 2147483648,
+          "conv_state_bytes": 2949120,
+          "recurrent_state_bytes": 150994944,
+          "peak_floor_bytes": 17434229760,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "65536": {
+          "full_attention_kv_bytes": 4294967296,
+          "conv_state_bytes": 2949120,
+          "recurrent_state_bytes": 150994944,
+          "peak_floor_bytes": 19581713408,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "131072": {
+          "full_attention_kv_bytes": 8589934592,
+          "conv_state_bytes": 2949120,
+          "recurrent_state_bytes": 150994944,
+          "peak_floor_bytes": 23876680704,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "200000": {
+          "full_attention_kv_bytes": 13107200000,
+          "conv_state_bytes": 2949120,
+          "recurrent_state_bytes": 150994944,
+          "peak_floor_bytes": 28393946112,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "262144": {
+          "full_attention_kv_bytes": 17179869184,
+          "conv_state_bytes": 2949120,
+          "recurrent_state_bytes": 150994944,
+          "peak_floor_bytes": 32466615296,
+          "attention_paths": [
+            "fused"
+          ]
+        }
+      }
+    },
+    "qwen3.6-35b-a3b": {
+      "repository": "mlx-community/Qwen3.6-35B-A3B-4bit",
+      "revision": "38740b847e4cb78f352aba30aa41c76e08e6eb46",
+      "shards": {
+        "model-00001-of-00004.safetensors": {
+          "payload_bytes": 5288107104,
+          "text_bytes": 4394964608,
+          "header_bytes_read": 88914,
+          "header_sha256": "c77fc19d9726541f2a3db9248e7b2d2f16ec22051d061799f973a1aacffb085c"
+        },
+        "model-00002-of-00004.safetensors": {
+          "payload_bytes": 5368405504,
+          "text_bytes": 5368405504,
+          "header_bytes_read": 67245,
+          "header_sha256": "f329afe4ae479a43118579c30639b1080c2ae57294864da40d9cf36fd571ac41"
+        },
+        "model-00003-of-00004.safetensors": {
+          "payload_bytes": 5368256256,
+          "text_bytes": 5368256256,
+          "header_bytes_read": 67883,
+          "header_sha256": "a862fc14f653dbee09fbdb4936c747e23d95394e1946c90ecdc3035252bbe6ee"
+        },
+        "model-00004-of-00004.safetensors": {
+          "payload_bytes": 4377161088,
+          "text_bytes": 4377161088,
+          "header_bytes_read": 50277,
+          "header_sha256": "c7b43b465fcb8e4359ca6fa9ef05a8ba2ee0ce70219c1348d651283b93e2fb4c"
+        }
+      },
+      "config_sha256": "a822a9e48b0aafbe3144ec37d4fb067e178ed96615ce6e4420b3149893cc5767",
+      "index_sha256": "0b28df60e33753a14e816d3b31577ae2c93884c58430a4a6de6ae9ea483842ea",
+      "checkpoint_payload_bytes": 20401929952,
+      "text_weight_bytes": 19508787456,
+      "context_estimates": {
+        "1024": {
+          "full_attention_kv_bytes": 20971520,
+          "conv_state_bytes": 1474560,
+          "recurrent_state_bytes": 62914560,
+          "peak_floor_bytes": 19594148096,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "4096": {
+          "full_attention_kv_bytes": 83886080,
+          "conv_state_bytes": 1474560,
+          "recurrent_state_bytes": 62914560,
+          "peak_floor_bytes": 19657062656,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "8192": {
+          "full_attention_kv_bytes": 167772160,
+          "conv_state_bytes": 1474560,
+          "recurrent_state_bytes": 62914560,
+          "peak_floor_bytes": 19740948736,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "16384": {
+          "full_attention_kv_bytes": 335544320,
+          "conv_state_bytes": 1474560,
+          "recurrent_state_bytes": 62914560,
+          "peak_floor_bytes": 19908720896,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "32768": {
+          "full_attention_kv_bytes": 671088640,
+          "conv_state_bytes": 1474560,
+          "recurrent_state_bytes": 62914560,
+          "peak_floor_bytes": 20244265216,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "65536": {
+          "full_attention_kv_bytes": 1342177280,
+          "conv_state_bytes": 1474560,
+          "recurrent_state_bytes": 62914560,
+          "peak_floor_bytes": 20915353856,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "131072": {
+          "full_attention_kv_bytes": 2684354560,
+          "conv_state_bytes": 1474560,
+          "recurrent_state_bytes": 62914560,
+          "peak_floor_bytes": 22257531136,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "200000": {
+          "full_attention_kv_bytes": 4096000000,
+          "conv_state_bytes": 1474560,
+          "recurrent_state_bytes": 62914560,
+          "peak_floor_bytes": 23669176576,
+          "attention_paths": [
+            "fused"
+          ]
+        },
+        "262144": {
+          "full_attention_kv_bytes": 5368709120,
+          "conv_state_bytes": 1474560,
+          "recurrent_state_bytes": 62914560,
+          "peak_floor_bytes": 24941885696,
+          "attention_paths": [
+            "fused"
+          ]
+        }
+      }
+    }
+  }
+}

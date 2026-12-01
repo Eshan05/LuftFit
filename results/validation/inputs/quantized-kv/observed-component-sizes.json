@@ -1,0 +1,448 @@
+{
+  "dense-delayed-4bit": [
+    {
+      "offset": 192,
+      "quantized": false,
+      "capacity": 256,
+      "before": 262144,
+      "after": 262144,
+      "score": null
+    },
+    {
+      "offset": 384,
+      "quantized": true,
+      "capacity": 448,
+      "before": 458752,
+      "after": 129024,
+      "score": null
+    },
+    {
+      "offset": 576,
+      "quantized": true,
+      "capacity": 640,
+      "before": 184320,
+      "after": 184320,
+      "score": {
+        "query_tokens": 192,
+        "key_tokens": 576,
+        "bytes": 884736
+      }
+    },
+    {
+      "offset": 768,
+      "quantized": true,
+      "capacity": 832,
+      "before": 239616,
+      "after": 239616,
+      "score": {
+        "query_tokens": 192,
+        "key_tokens": 768,
+        "bytes": 1179648
+      }
+    },
+    {
+      "offset": 960,
+      "quantized": true,
+      "capacity": 1088,
+      "before": 313344,
+      "after": 313344,
+      "score": {
+        "query_tokens": 192,
+        "key_tokens": 960,
+        "bytes": 1474560
+      }
+    },
+    {
+      "offset": 961,
+      "quantized": true,
+      "capacity": 1088,
+      "before": 313344,
+      "after": 313344,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 961,
+        "bytes": 7688
+      }
+    },
+    {
+      "offset": 962,
+      "quantized": true,
+      "capacity": 1088,
+      "before": 313344,
+      "after": 313344,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 962,
+        "bytes": 7696
+      }
+    },
+    {
+      "offset": 963,
+      "quantized": true,
+      "capacity": 1088,
+      "before": 313344,
+      "after": 313344,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 963,
+        "bytes": 7704
+      }
+    },
+    {
+      "offset": 964,
+      "quantized": true,
+      "capacity": 1088,
+      "before": 313344,
+      "after": 313344,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 964,
+        "bytes": 7712
+      }
+    },
+    {
+      "offset": 965,
+      "quantized": true,
+      "capacity": 1088,
+      "before": 313344,
+      "after": 313344,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 965,
+        "bytes": 7720
+      }
+    }
+  ],
+  "dense-short-4bit": [
+    {
+      "offset": 254,
+      "quantized": false,
+      "capacity": 256,
+      "before": 262144,
+      "after": 262144,
+      "score": null
+    },
+    {
+      "offset": 255,
+      "quantized": false,
+      "capacity": 256,
+      "before": 262144,
+      "after": 262144,
+      "score": null
+    },
+    {
+      "offset": 256,
+      "quantized": false,
+      "capacity": 256,
+      "before": 262144,
+      "after": 262144,
+      "score": null
+    }
+  ],
+  "hybrid-decode-switch-8bit": [
+    {
+      "offset": 254,
+      "quantized": false,
+      "capacity": 256,
+      "before": 262144,
+      "after": 262144,
+      "score": null
+    },
+    {
+      "offset": 255,
+      "quantized": false,
+      "capacity": 256,
+      "before": 262144,
+      "after": 262144,
+      "score": null
+    },
+    {
+      "offset": 256,
+      "quantized": false,
+      "capacity": 256,
+      "before": 262144,
+      "after": 262144,
+      "score": null
+    },
+    {
+      "offset": 257,
+      "quantized": true,
+      "capacity": 512,
+      "before": 524288,
+      "after": 278528,
+      "score": null
+    },
+    {
+      "offset": 258,
+      "quantized": true,
+      "capacity": 512,
+      "before": 278528,
+      "after": 278528,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 258,
+        "bytes": 2064
+      }
+    },
+    {
+      "offset": 259,
+      "quantized": true,
+      "capacity": 512,
+      "before": 278528,
+      "after": 278528,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 259,
+        "bytes": 2072
+      }
+    }
+  ],
+  "hybrid-early-4bit": [
+    {
+      "offset": 512,
+      "quantized": true,
+      "capacity": 512,
+      "before": 524288,
+      "after": 147456,
+      "score": null
+    },
+    {
+      "offset": 1024,
+      "quantized": true,
+      "capacity": 1024,
+      "before": 294912,
+      "after": 294912,
+      "score": {
+        "query_tokens": 512,
+        "key_tokens": 1024,
+        "bytes": 4194304
+      }
+    },
+    {
+      "offset": 1300,
+      "quantized": true,
+      "capacity": 1536,
+      "before": 442368,
+      "after": 442368,
+      "score": {
+        "query_tokens": 276,
+        "key_tokens": 1300,
+        "bytes": 2870400
+      }
+    },
+    {
+      "offset": 1301,
+      "quantized": true,
+      "capacity": 1536,
+      "before": 442368,
+      "after": 442368,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 1301,
+        "bytes": 10408
+      }
+    },
+    {
+      "offset": 1302,
+      "quantized": true,
+      "capacity": 1536,
+      "before": 442368,
+      "after": 442368,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 1302,
+        "bytes": 10416
+      }
+    },
+    {
+      "offset": 1303,
+      "quantized": true,
+      "capacity": 1536,
+      "before": 442368,
+      "after": 442368,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 1303,
+        "bytes": 10424
+      }
+    },
+    {
+      "offset": 1304,
+      "quantized": true,
+      "capacity": 1536,
+      "before": 442368,
+      "after": 442368,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 1304,
+        "bytes": 10432
+      }
+    },
+    {
+      "offset": 1305,
+      "quantized": true,
+      "capacity": 1536,
+      "before": 442368,
+      "after": 442368,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 1305,
+        "bytes": 10440
+      }
+    },
+    {
+      "offset": 1306,
+      "quantized": true,
+      "capacity": 1536,
+      "before": 442368,
+      "after": 442368,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 1306,
+        "bytes": 10448
+      }
+    },
+    {
+      "offset": 1307,
+      "quantized": true,
+      "capacity": 1536,
+      "before": 442368,
+      "after": 442368,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 1307,
+        "bytes": 10456
+      }
+    },
+    {
+      "offset": 1308,
+      "quantized": true,
+      "capacity": 1536,
+      "before": 442368,
+      "after": 442368,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 1308,
+        "bytes": 10464
+      }
+    },
+    {
+      "offset": 1309,
+      "quantized": true,
+      "capacity": 1536,
+      "before": 442368,
+      "after": 442368,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 1309,
+        "bytes": 10472
+      }
+    }
+  ],
+  "hybrid-early-3bit": [
+    {
+      "offset": 192,
+      "quantized": true,
+      "capacity": 256,
+      "before": 262144,
+      "after": 65536,
+      "score": null
+    },
+    {
+      "offset": 384,
+      "quantized": true,
+      "capacity": 448,
+      "before": 114688,
+      "after": 114688,
+      "score": {
+        "query_tokens": 192,
+        "key_tokens": 384,
+        "bytes": 589824
+      }
+    },
+    {
+      "offset": 576,
+      "quantized": true,
+      "capacity": 640,
+      "before": 163840,
+      "after": 163840,
+      "score": {
+        "query_tokens": 192,
+        "key_tokens": 576,
+        "bytes": 884736
+      }
+    },
+    {
+      "offset": 768,
+      "quantized": true,
+      "capacity": 832,
+      "before": 212992,
+      "after": 212992,
+      "score": {
+        "query_tokens": 192,
+        "key_tokens": 768,
+        "bytes": 1179648
+      }
+    },
+    {
+      "offset": 960,
+      "quantized": true,
+      "capacity": 1088,
+      "before": 278528,
+      "after": 278528,
+      "score": {
+        "query_tokens": 192,
+        "key_tokens": 960,
+        "bytes": 1474560
+      }
+    },
+    {
+      "offset": 961,
+      "quantized": true,
+      "capacity": 1088,
+      "before": 278528,
+      "after": 278528,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 961,
+        "bytes": 7688
+      }
+    },
+    {
+      "offset": 962,
+      "quantized": true,
+      "capacity": 1088,
+      "before": 278528,
+      "after": 278528,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 962,
+        "bytes": 7696
+      }
+    },
+    {
+      "offset": 963,
+      "quantized": true,
+      "capacity": 1088,
+      "before": 278528,
+      "after": 278528,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 963,
+        "bytes": 7704
+      }
+    },
+    {
+      "offset": 964,
+      "quantized": true,
+      "capacity": 1088,
+      "before": 278528,
+      "after": 278528,
+      "score": {
+        "query_tokens": 1,
+        "key_tokens": 964,
+        "bytes": 7712
+      }
+    }
+  ]
+}

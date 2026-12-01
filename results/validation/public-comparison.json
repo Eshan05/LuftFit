@@ -1,0 +1,100 @@
+{
+  "scope": "Selected 4-bit Apple silicon public comparisons. Active peaks and equivalent binary GiB values. These reports use varying runtimes and workload details.",
+  "source_sha256": {
+    "12B historical scenario": "5049ef5579740a043770ea985ea0473792419d621d3f1f898cd31681a4829167",
+    "31B frozen scenarios": "3662f6af7773de00f9070059960566df90eecaab4cfd060f78cf8b19516c35da",
+    "Granite frozen forecast": "dc5516407bb7863d9cc41e307f648231fb7aeaa69f6030c58ec9218a2a02f512",
+    "Granite public readings": "631e0f7fd6589439378701ca979d1b162e051dbcb9237332192e8b2ed4ec8adf",
+    "Qwen hybrid frozen floors": "9c623069dddfd31887015bf6102ba6c4a5455573df4f806f680e6c91a2af3d0b"
+  },
+  "rows": [
+    {
+      "model": "Gemma 4 12B",
+      "context_tokens": 32768,
+      "reported_hardware": "M5",
+      "reported_runtime": "oMLX 0.4.2",
+      "weights_and_state_gib": 7.051421731710434,
+      "luftfit_scenario_gib": 9.023038506507874,
+      "reported_mlx_active_peak_gib": 9.4,
+      "scenario": "Retrospective. MLX 0.31.2 kernel selector and 2,048-token chunks assumed.",
+      "source": "https://omlx.ai/benchmarks/performance/sqoqp2iy"
+    },
+    {
+      "model": "Gemma 4 12B",
+      "context_tokens": 65536,
+      "reported_hardware": "M5",
+      "reported_runtime": "oMLX 0.4.2",
+      "weights_and_state_gib": 7.551421731710434,
+      "luftfit_scenario_gib": 11.522061944007874,
+      "reported_mlx_active_peak_gib": 11.6,
+      "scenario": "Retrospective. MLX 0.31.2 kernel selector and 2,048-token chunks assumed.",
+      "source": "https://omlx.ai/benchmarks/performance/aaosiuep"
+    },
+    {
+      "model": "Gemma 4 12B",
+      "context_tokens": 131072,
+      "reported_hardware": "M5",
+      "reported_runtime": "oMLX 0.4.2",
+      "weights_and_state_gib": 8.551421731710434,
+      "luftfit_scenario_gib": 16.520108819007874,
+      "reported_mlx_active_peak_gib": 15.7,
+      "scenario": "Retrospective. MLX 0.31.2 kernel selector and 2,048-token chunks assumed.",
+      "source": "https://omlx.ai/benchmarks/performance/on5b0zoi"
+    },
+    {
+      "model": "Gemma 4 31B",
+      "context_tokens": 131072,
+      "reported_hardware": "M5 Pro",
+      "reported_runtime": "oMLX 0.8.0",
+      "weights_and_state_gib": 26.864418618381023,
+      "luftfit_scenario_gib": 26.864418618381023,
+      "reported_mlx_active_peak_gib": 29.25,
+      "scenario": "Frozen fused-attention scenario from MLX 0.32.5 on the local M5. Checkpoint revision and actual chunk size are unverified.",
+      "source": "https://omlx.ai/benchmarks/performance/s8vswa0h"
+    },
+    {
+      "model": "Gemma 4 31B",
+      "context_tokens": 131072,
+      "reported_hardware": "M1 Max",
+      "reported_runtime": "oMLX 0.4.2.dev3",
+      "weights_and_state_gib": 26.864418618381023,
+      "luftfit_scenario_gib": 42.71585147827864,
+      "reported_mlx_active_peak_gib": 37.4,
+      "scenario": "Frozen release-era scenario using MLX 0.31.2 and 2,048-token chunks. The reported model uses a different 4-bit checkpoint (QAT-oQ4).",
+      "source": "https://omlx.ai/benchmarks/performance/4selbtyy"
+    },
+    {
+      "model": "Granite 4.2 8B",
+      "context_tokens": 1024,
+      "reported_hardware": "M6",
+      "reported_runtime": "oMLX 0.7.0",
+      "weights_and_state_gib": 4.762336730957031,
+      "luftfit_scenario_gib": 4.718320846557617,
+      "reported_mlx_active_peak_gib": 5.26,
+      "scenario": "Frozen MLX-LM 0.32.2 partial prefill scenario with 512 output tokens reserved. The baseline counts the cache through those output tokens. The oMLX run uses different workload settings and an unverified checkpoint revision.",
+      "source": "https://omlx.ai/benchmarks/performance/2dxo82wm"
+    },
+    {
+      "model": "Qwen3.8 27B",
+      "context_tokens": 131072,
+      "reported_hardware": "M5 Max",
+      "reported_runtime": "oMLX 0.8.0rc1",
+      "weights_and_state_gib": 22.236891746520996,
+      "luftfit_scenario_gib": null,
+      "reported_mlx_active_peak_gib": 24.75,
+      "scenario": "Frozen weights, KV, and fixed recurrent/convolution state floor. The study stops at the floor.",
+      "source": "https://omlx.ai/benchmarks/performance/7ujupd93"
+    },
+    {
+      "model": "Qwen3.6 35B-A3B",
+      "context_tokens": 131072,
+      "reported_hardware": "M1 Max",
+      "reported_runtime": "oMLX 0.7.3",
+      "weights_and_state_gib": 20.728941202163696,
+      "luftfit_scenario_gib": null,
+      "reported_mlx_active_peak_gib": 23.63,
+      "scenario": "Frozen weights, KV, and fixed recurrent/convolution state floor. The study stops at the floor.",
+      "source": "https://omlx.ai/benchmarks/performance/f26weu0s"
+    }
+  ]
+}

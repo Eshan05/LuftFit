@@ -1,0 +1,190 @@
+{
+  "dense-delayed-4bit": {
+    "model": "mlx-lm 0.32.2 KVCache / QuantizedKVCache",
+    "prompt_tokens": 961,
+    "output_tokens": 4,
+    "prefill_step": 192,
+    "full_attention_layers": 2,
+    "kv_dtype": "bfloat16",
+    "kv_bits": 4,
+    "kv_group_size": 64,
+    "quantized_kv_start": 300,
+    "unquantized_bytes_per_token": 1024,
+    "quantized_bytes_per_token": 288,
+    "conversion": {
+      "after_tokens": 384,
+      "phase": "prefill",
+      "plain_cache_bytes": 458752,
+      "quantized_cache_bytes": 129024
+    },
+    "prefill": {
+      "cache_tokens_reserved": 1088,
+      "full_attention_kv_bytes": 313344,
+      "unquantized_full_attention_kv_bytes": 1114112,
+      "peak_cache_storage_bytes": 458752,
+      "largest_quantized_score": {
+        "query_tokens": 192,
+        "key_tokens": 960,
+        "bytes": 1474560
+      }
+    },
+    "decode": {
+      "cache_tokens_reserved": 1088,
+      "full_attention_kv_bytes": 313344,
+      "unquantized_full_attention_kv_bytes": 1114112,
+      "peak_cache_storage_bytes": 313344,
+      "largest_quantized_score": {
+        "query_tokens": 1,
+        "key_tokens": 965,
+        "bytes": 7720
+      }
+    }
+  },
+  "dense-short-4bit": {
+    "model": "mlx-lm 0.32.2 KVCache / QuantizedKVCache",
+    "prompt_tokens": 255,
+    "output_tokens": 1,
+    "prefill_step": 2048,
+    "full_attention_layers": 2,
+    "kv_dtype": "bfloat16",
+    "kv_bits": 4,
+    "kv_group_size": 64,
+    "quantized_kv_start": 257,
+    "unquantized_bytes_per_token": 1024,
+    "quantized_bytes_per_token": 288,
+    "conversion": null,
+    "prefill": {
+      "cache_tokens_reserved": 256,
+      "full_attention_kv_bytes": 262144,
+      "unquantized_full_attention_kv_bytes": 262144,
+      "peak_cache_storage_bytes": 262144,
+      "largest_quantized_score": null
+    },
+    "decode": {
+      "cache_tokens_reserved": 256,
+      "full_attention_kv_bytes": 262144,
+      "unquantized_full_attention_kv_bytes": 262144,
+      "peak_cache_storage_bytes": 262144,
+      "largest_quantized_score": null
+    }
+  },
+  "hybrid-decode-switch-8bit": {
+    "model": "mlx-lm 0.32.2 KVCache / QuantizedKVCache",
+    "prompt_tokens": 255,
+    "output_tokens": 4,
+    "prefill_step": 2048,
+    "full_attention_layers": 2,
+    "kv_dtype": "bfloat16",
+    "kv_bits": 8,
+    "kv_group_size": 64,
+    "quantized_kv_start": 257,
+    "unquantized_bytes_per_token": 1024,
+    "quantized_bytes_per_token": 544,
+    "conversion": {
+      "after_tokens": 257,
+      "phase": "decode",
+      "plain_cache_bytes": 524288,
+      "quantized_cache_bytes": 278528
+    },
+    "prefill": {
+      "cache_tokens_reserved": 256,
+      "full_attention_kv_bytes": 262144,
+      "unquantized_full_attention_kv_bytes": 262144,
+      "peak_cache_storage_bytes": 262144,
+      "largest_quantized_score": null
+    },
+    "decode": {
+      "cache_tokens_reserved": 512,
+      "full_attention_kv_bytes": 278528,
+      "unquantized_full_attention_kv_bytes": 524288,
+      "peak_cache_storage_bytes": 524288,
+      "largest_quantized_score": {
+        "query_tokens": 1,
+        "key_tokens": 259,
+        "bytes": 2072
+      }
+    }
+  },
+  "hybrid-early-4bit": {
+    "model": "mlx-lm 0.32.2 KVCache / QuantizedKVCache",
+    "prompt_tokens": 1301,
+    "output_tokens": 8,
+    "prefill_step": 512,
+    "full_attention_layers": 2,
+    "kv_dtype": "bfloat16",
+    "kv_bits": 4,
+    "kv_group_size": 64,
+    "quantized_kv_start": 0,
+    "unquantized_bytes_per_token": 1024,
+    "quantized_bytes_per_token": 288,
+    "conversion": {
+      "after_tokens": 512,
+      "phase": "prefill",
+      "plain_cache_bytes": 524288,
+      "quantized_cache_bytes": 147456
+    },
+    "prefill": {
+      "cache_tokens_reserved": 1536,
+      "full_attention_kv_bytes": 442368,
+      "unquantized_full_attention_kv_bytes": 1572864,
+      "peak_cache_storage_bytes": 524288,
+      "largest_quantized_score": {
+        "query_tokens": 512,
+        "key_tokens": 1024,
+        "bytes": 4194304
+      }
+    },
+    "decode": {
+      "cache_tokens_reserved": 1536,
+      "full_attention_kv_bytes": 442368,
+      "unquantized_full_attention_kv_bytes": 1572864,
+      "peak_cache_storage_bytes": 442368,
+      "largest_quantized_score": {
+        "query_tokens": 1,
+        "key_tokens": 1309,
+        "bytes": 10472
+      }
+    }
+  },
+  "hybrid-early-3bit": {
+    "model": "mlx-lm 0.32.2 KVCache / QuantizedKVCache",
+    "prompt_tokens": 961,
+    "output_tokens": 3,
+    "prefill_step": 192,
+    "full_attention_layers": 2,
+    "kv_dtype": "bfloat16",
+    "kv_bits": 3,
+    "kv_group_size": 32,
+    "quantized_kv_start": 0,
+    "unquantized_bytes_per_token": 1024,
+    "quantized_bytes_per_token": 256,
+    "conversion": {
+      "after_tokens": 192,
+      "phase": "prefill",
+      "plain_cache_bytes": 262144,
+      "quantized_cache_bytes": 65536
+    },
+    "prefill": {
+      "cache_tokens_reserved": 1088,
+      "full_attention_kv_bytes": 278528,
+      "unquantized_full_attention_kv_bytes": 1114112,
+      "peak_cache_storage_bytes": 278528,
+      "largest_quantized_score": {
+        "query_tokens": 192,
+        "key_tokens": 960,
+        "bytes": 1474560
+      }
+    },
+    "decode": {
+      "cache_tokens_reserved": 1088,
+      "full_attention_kv_bytes": 278528,
+      "unquantized_full_attention_kv_bytes": 1114112,
+      "peak_cache_storage_bytes": 278528,
+      "largest_quantized_score": {
+        "query_tokens": 1,
+        "key_tokens": 964,
+        "bytes": 7712
+      }
+    }
+  }
+}

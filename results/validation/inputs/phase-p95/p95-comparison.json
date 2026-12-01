@@ -1,0 +1,1164 @@
+{
+  "model": "SmolLM2-135M",
+  "checkpoint": "SmolLM2 local checkpoint",
+  "output_tokens": 128,
+  "prefill_step": 512,
+  "interval_ms": 10,
+  "runtime": [
+    "0.32.5",
+    "0.32.2"
+  ],
+  "process_baseline_bytes": 92488352,
+  "source_hashes": {
+    "experiment.py": "41250ac1ee08df9ce5ff0a7ca3d565d82224f7b546c8cf4421cd5602361e7a68",
+    "forecast.py": "f5702c5f2952cadcfce725e01a70bf5795aed550027b8f09efecf87a172278ce"
+  },
+  "workloads": [
+    {
+      "batch": 1,
+      "prompt": 1024,
+      "predicted": {
+        "mlx_active": {
+          "prefill": {
+            "resident_p95": 292622976,
+            "replay_p95": 628670974,
+            "replay_peak": 628670974
+          },
+          "decode": {
+            "resident_p95": 298521216,
+            "replay_p95": 299441656,
+            "replay_peak": 299441668
+          }
+        },
+        "process_footprint": {
+          "prefill": {
+            "resident_p95": 385111328,
+            "replay_p95": 721159326,
+            "replay_peak": 721159326
+          },
+          "decode": {
+            "resident_p95": 391009568,
+            "replay_p95": 391930008,
+            "replay_peak": 391930020
+          }
+        }
+      },
+      "observed": {
+        "process_footprint": {
+          "prefill": 629523524.0,
+          "decode": 446866500.0
+        },
+        "mlx_active": {
+          "prefill": 460594160.0,
+          "decode": 300076758.0
+        }
+      },
+      "telemetry": [
+        {
+          "phases": {
+            "startup": {
+              "seconds": 0.019268624993856065,
+              "samples": 3,
+              "max_sample_gap_seconds": 0.012658916995860636,
+              "process_footprint_p95_bytes": 225854256,
+              "process_footprint_sampled_peak_bytes": 337265552,
+              "process_footprint_phase_high_water_bytes": 337281936,
+              "process_lifetime_high_water_bytes_at_end": 337281936,
+              "mlx_active_p95_bytes": 270013064,
+              "mlx_active_sampled_peak_bytes": 270013064,
+              "mlx_cache_sampled_peak_bytes": 3628,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 270013064,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              }
+            },
+            "prefill": {
+              "seconds": 0.07544083301036153,
+              "samples": 8,
+              "max_sample_gap_seconds": 0.012595749998581596,
+              "process_footprint_p95_bytes": 660554856,
+              "process_footprint_sampled_peak_bytes": 660554856,
+              "process_footprint_phase_high_water_bytes": 660554856,
+              "process_lifetime_high_water_bytes_at_end": 660554856,
+              "mlx_active_p95_bytes": 471997424,
+              "mlx_active_sampled_peak_bytes": 471997424,
+              "mlx_cache_sampled_peak_bytes": 151395423,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 554376228,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 1
+            },
+            "decode": {
+              "seconds": 0.3786977499985369,
+              "samples": 32,
+              "max_sample_gap_seconds": 0.0126636250060983,
+              "process_footprint_p95_bytes": 447333480,
+              "process_footprint_sampled_peak_bytes": 447333480,
+              "process_footprint_phase_high_water_bytes": null,
+              "process_lifetime_high_water_bytes_at_end": 660554856,
+              "mlx_active_p95_bytes": 300076842,
+              "mlx_active_sampled_peak_bytes": 300140994,
+              "mlx_cache_sampled_peak_bytes": 69536102,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 300140998,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 127,
+              "generated_tokens_per_second": 335.35979551103924
+            }
+          }
+        },
+        {
+          "phases": {
+            "startup": {
+              "seconds": 0.01880520800477825,
+              "samples": 3,
+              "max_sample_gap_seconds": 0.012659707994316705,
+              "process_footprint_p95_bytes": 232833840,
+              "process_footprint_sampled_peak_bytes": 336642936,
+              "process_footprint_phase_high_water_bytes": 336675704,
+              "process_lifetime_high_water_bytes_at_end": 336675704,
+              "mlx_active_p95_bytes": 270013064,
+              "mlx_active_sampled_peak_bytes": 270013064,
+              "mlx_cache_sampled_peak_bytes": 3628,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 270013064,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              }
+            },
+            "prefill": {
+              "seconds": 0.06545479199849069,
+              "samples": 7,
+              "max_sample_gap_seconds": 0.012587582998094149,
+              "process_footprint_p95_bytes": 598492192,
+              "process_footprint_sampled_peak_bytes": 598492192,
+              "process_footprint_phase_high_water_bytes": 598492192,
+              "process_lifetime_high_water_bytes_at_end": 598492192,
+              "mlx_active_p95_bytes": 449190896,
+              "mlx_active_sampled_peak_bytes": 449190896,
+              "mlx_cache_sampled_peak_bytes": 78715971,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 489954464,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 1
+            },
+            "decode": {
+              "seconds": 0.37760166700172704,
+              "samples": 32,
+              "max_sample_gap_seconds": 0.012916457999381237,
+              "process_footprint_p95_bytes": 446399520,
+              "process_footprint_sampled_peak_bytes": 446399520,
+              "process_footprint_phase_high_water_bytes": null,
+              "process_lifetime_high_water_bytes_at_end": 598492192,
+              "mlx_active_p95_bytes": 300076674,
+              "mlx_active_sampled_peak_bytes": 300140998,
+              "mlx_cache_sampled_peak_bytes": 69536102,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 300140998,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 127,
+              "generated_tokens_per_second": 336.3332609424607
+            }
+          }
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "prompt": 3072,
+      "predicted": {
+        "mlx_active": {
+          "prefill": {
+            "resident_p95": 339808896,
+            "replay_p95": 725135870,
+            "replay_peak": 725135870
+          },
+          "decode": {
+            "resident_p95": 345707136,
+            "replay_p95": 346631672,
+            "replay_peak": 346631684
+          }
+        },
+        "process_footprint": {
+          "prefill": {
+            "resident_p95": 432297248,
+            "replay_p95": 817624222,
+            "replay_peak": 817624222
+          },
+          "decode": {
+            "resident_p95": 438195488,
+            "replay_p95": 439120024,
+            "replay_peak": 439120036
+          }
+        }
+      },
+      "observed": {
+        "process_footprint": {
+          "prefill": 709600300.0,
+          "decode": 567673900.0
+        },
+        "mlx_active": {
+          "prefill": 564796524.0,
+          "decode": 347278619.5
+        }
+      },
+      "telemetry": [
+        {
+          "phases": {
+            "startup": {
+              "seconds": 0.01907875000324566,
+              "samples": 3,
+              "max_sample_gap_seconds": 0.012652707999222912,
+              "process_footprint_p95_bytes": 226870064,
+              "process_footprint_sampled_peak_bytes": 336839544,
+              "process_footprint_phase_high_water_bytes": 336839544,
+              "process_lifetime_high_water_bytes_at_end": 336839544,
+              "mlx_active_p95_bytes": 270013064,
+              "mlx_active_sampled_peak_bytes": 270013064,
+              "mlx_cache_sampled_peak_bytes": 3628,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 270013064,
+              "host_paging_delta_pages": {
+                "pageins": 6,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              }
+            },
+            "prefill": {
+              "seconds": 0.16940195800270885,
+              "samples": 15,
+              "max_sample_gap_seconds": 0.012590041995281354,
+              "process_footprint_p95_bytes": 709166136,
+              "process_footprint_sampled_peak_bytes": 709166136,
+              "process_footprint_phase_high_water_bytes": 709166136,
+              "process_lifetime_high_water_bytes_at_end": 709166136,
+              "mlx_active_p95_bytes": 561323076,
+              "mlx_active_sampled_peak_bytes": 561323076,
+              "mlx_cache_sampled_peak_bytes": 209208415,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 580852808,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 1
+            },
+            "decode": {
+              "seconds": 0.45474850000755396,
+              "samples": 39,
+              "max_sample_gap_seconds": 0.012622624999494292,
+              "process_footprint_p95_bytes": 567559224,
+              "process_footprint_sampled_peak_bytes": 567690296,
+              "process_footprint_phase_high_water_bytes": null,
+              "process_lifetime_high_water_bytes_at_end": 709166136,
+              "mlx_active_p95_bytes": 347281213,
+              "mlx_active_sampled_peak_bytes": 347281227,
+              "mlx_cache_sampled_peak_bytes": 190147810,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 347333016,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 127,
+              "generated_tokens_per_second": 279.2752477421924
+            }
+          }
+        },
+        {
+          "phases": {
+            "startup": {
+              "seconds": 0.018924083007732406,
+              "samples": 3,
+              "max_sample_gap_seconds": 0.011796416001743637,
+              "process_footprint_p95_bytes": 209863472,
+              "process_footprint_sampled_peak_bytes": 336724880,
+              "process_footprint_phase_high_water_bytes": 336724880,
+              "process_lifetime_high_water_bytes_at_end": 336724880,
+              "mlx_active_p95_bytes": 270013064,
+              "mlx_active_sampled_peak_bytes": 270013064,
+              "mlx_cache_sampled_peak_bytes": 3628,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 270013064,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              }
+            },
+            "prefill": {
+              "seconds": 0.17280154199397657,
+              "samples": 15,
+              "max_sample_gap_seconds": 0.01273820799542591,
+              "process_footprint_p95_bytes": 710034464,
+              "process_footprint_sampled_peak_bytes": 710034464,
+              "process_footprint_phase_high_water_bytes": 710034464,
+              "process_lifetime_high_water_bytes_at_end": 710034464,
+              "mlx_active_p95_bytes": 568269972,
+              "mlx_active_sampled_peak_bytes": 568269972,
+              "mlx_cache_sampled_peak_bytes": 199759440,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 580852808,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 1
+            },
+            "decode": {
+              "seconds": 0.45858212499297224,
+              "samples": 39,
+              "max_sample_gap_seconds": 0.013003665997530334,
+              "process_footprint_p95_bytes": 567788576,
+              "process_footprint_sampled_peak_bytes": 567919648,
+              "process_footprint_phase_high_water_bytes": null,
+              "process_lifetime_high_water_bytes_at_end": 710034464,
+              "mlx_active_p95_bytes": 347276026,
+              "mlx_active_sampled_peak_bytes": 347281080,
+              "mlx_cache_sampled_peak_bytes": 190343266,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 347333047,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 127,
+              "generated_tokens_per_second": 276.94058071266136
+            }
+          }
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "prompt": 7168,
+      "predicted": {
+        "mlx_active": {
+          "prefill": {
+            "resident_p95": 434180736,
+            "replay_p95": 918065662,
+            "replay_peak": 918065662
+          },
+          "decode": {
+            "resident_p95": 440078976,
+            "replay_p95": 441011704,
+            "replay_peak": 441011716
+          }
+        },
+        "process_footprint": {
+          "prefill": {
+            "resident_p95": 526669088,
+            "replay_p95": 1010554014,
+            "replay_peak": 1010554014
+          },
+          "decode": {
+            "resident_p95": 532567328,
+            "replay_p95": 533500056,
+            "replay_peak": 533500068
+          }
+        }
+      },
+      "observed": {
+        "process_footprint": {
+          "prefill": 901170256.0,
+          "decode": 810853456.0
+        },
+        "mlx_active": {
+          "prefill": 698981502.0,
+          "decode": 442914326.5
+        }
+      },
+      "telemetry": [
+        {
+          "phases": {
+            "startup": {
+              "seconds": 0.018832041998393834,
+              "samples": 3,
+              "max_sample_gap_seconds": 0.012664042005781084,
+              "process_footprint_p95_bytes": 229229384,
+              "process_footprint_sampled_peak_bytes": 336675728,
+              "process_footprint_phase_high_water_bytes": 336692112,
+              "process_lifetime_high_water_bytes_at_end": 336692112,
+              "mlx_active_p95_bytes": 270013064,
+              "mlx_active_sampled_peak_bytes": 270013064,
+              "mlx_cache_sampled_peak_bytes": 3628,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 270013064,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              }
+            },
+            "prefill": {
+              "seconds": 0.5314867920096731,
+              "samples": 44,
+              "max_sample_gap_seconds": 0.014057874999707565,
+              "process_footprint_p95_bytes": 901104696,
+              "process_footprint_sampled_peak_bytes": 901104696,
+              "process_footprint_phase_high_water_bytes": 901104696,
+              "process_lifetime_high_water_bytes_at_end": 901104696,
+              "mlx_active_p95_bytes": 685120684,
+              "mlx_active_sampled_peak_bytes": 728636516,
+              "mlx_cache_sampled_peak_bytes": 309895794,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 735910984,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 1
+            },
+            "decode": {
+              "seconds": 0.5456339999946067,
+              "samples": 46,
+              "max_sample_gap_seconds": 0.012800957993022166,
+              "process_footprint_p95_bytes": 811238456,
+              "process_footprint_sampled_peak_bytes": 811254840,
+              "process_footprint_phase_high_water_bytes": null,
+              "process_lifetime_high_water_bytes_at_end": 901104696,
+              "mlx_active_p95_bytes": 442914292,
+              "mlx_active_sampled_peak_bytes": 442914568,
+              "mlx_cache_sampled_peak_bytes": 433482722,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 442914661,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 127,
+              "generated_tokens_per_second": 232.7567563627914
+            }
+          }
+        },
+        {
+          "phases": {
+            "startup": {
+              "seconds": 0.01889179200225044,
+              "samples": 3,
+              "max_sample_gap_seconds": 0.012653166995733045,
+              "process_footprint_p95_bytes": 228229960,
+              "process_footprint_sampled_peak_bytes": 336610192,
+              "process_footprint_phase_high_water_bytes": 336610192,
+              "process_lifetime_high_water_bytes_at_end": 336610192,
+              "mlx_active_p95_bytes": 270013064,
+              "mlx_active_sampled_peak_bytes": 270013064,
+              "mlx_cache_sampled_peak_bytes": 3628,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 270013064,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              }
+            },
+            "prefill": {
+              "seconds": 0.5263016249955399,
+              "samples": 44,
+              "max_sample_gap_seconds": 0.01351825000892859,
+              "process_footprint_p95_bytes": 901235816,
+              "process_footprint_sampled_peak_bytes": 901235816,
+              "process_footprint_phase_high_water_bytes": 901235816,
+              "process_lifetime_high_water_bytes_at_end": 901235816,
+              "mlx_active_p95_bytes": 712842320,
+              "mlx_active_sampled_peak_bytes": 728636516,
+              "mlx_cache_sampled_peak_bytes": 280208479,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 735910984,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 1
+            },
+            "decode": {
+              "seconds": 0.543559459008975,
+              "samples": 46,
+              "max_sample_gap_seconds": 0.01281991699943319,
+              "process_footprint_p95_bytes": 810468456,
+              "process_footprint_sampled_peak_bytes": 810468456,
+              "process_footprint_phase_high_water_bytes": null,
+              "process_lifetime_high_water_bytes_at_end": 901235816,
+              "mlx_active_p95_bytes": 442914361,
+              "mlx_active_sampled_peak_bytes": 442914421,
+              "mlx_cache_sampled_peak_bytes": 432696290,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 442914665,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 127,
+              "generated_tokens_per_second": 233.6450923539223
+            }
+          }
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "prompt": 12288,
+      "predicted": {
+        "mlx_active": {
+          "prefill": {
+            "resident_p95": 552145536,
+            "replay_p95": 1159227902,
+            "replay_peak": 1159227902
+          },
+          "decode": {
+            "resident_p95": 558043776,
+            "replay_p95": 558986744,
+            "replay_peak": 558986756
+          }
+        },
+        "process_footprint": {
+          "prefill": {
+            "resident_p95": 644633888,
+            "replay_p95": 1251716254,
+            "replay_peak": 1251716254
+          },
+          "decode": {
+            "resident_p95": 650532128,
+            "replay_p95": 651475096,
+            "replay_peak": 651475108
+          }
+        }
+      },
+      "observed": {
+        "process_footprint": {
+          "prefill": 1129915436.0,
+          "decode": 1120445484.0
+        },
+        "mlx_active": {
+          "prefill": 877960312.0,
+          "decode": 560956604.5
+        }
+      },
+      "telemetry": [
+        {
+          "phases": {
+            "startup": {
+              "seconds": 0.019191125000361353,
+              "samples": 3,
+              "max_sample_gap_seconds": 0.012664291993132792,
+              "process_footprint_p95_bytes": 227230512,
+              "process_footprint_sampled_peak_bytes": 336495480,
+              "process_footprint_phase_high_water_bytes": 336495480,
+              "process_lifetime_high_water_bytes_at_end": 336495480,
+              "mlx_active_p95_bytes": 270013064,
+              "mlx_active_sampled_peak_bytes": 270013064,
+              "mlx_cache_sampled_peak_bytes": 3628,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 270013064,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              }
+            },
+            "prefill": {
+              "seconds": 1.2458134170010453,
+              "samples": 102,
+              "max_sample_gap_seconds": 0.016301209005177952,
+              "process_footprint_p95_bytes": 1129940000,
+              "process_footprint_sampled_peak_bytes": 1154565152,
+              "process_footprint_phase_high_water_bytes": 1154565152,
+              "process_lifetime_high_water_bytes_at_end": 1154565152,
+              "mlx_active_p95_bytes": 875306156,
+              "mlx_active_sampled_peak_bytes": 928848964,
+              "mlx_cache_sampled_peak_bytes": 452196459,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 932191304,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 1
+            },
+            "decode": {
+              "seconds": 0.6920072919892846,
+              "samples": 59,
+              "max_sample_gap_seconds": 0.012789333006367087,
+              "process_footprint_p95_bytes": 1113654304,
+              "process_footprint_sampled_peak_bytes": 1113801760,
+              "process_footprint_phase_high_water_bytes": null,
+              "process_lifetime_high_water_bytes_at_end": 1154565152,
+              "mlx_active_p95_bytes": 560959430,
+              "mlx_active_sampled_peak_bytes": 560959541,
+              "mlx_cache_sampled_peak_bytes": 735876062,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 560960409,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 127,
+              "generated_tokens_per_second": 183.52407766530666
+            }
+          }
+        },
+        {
+          "phases": {
+            "startup": {
+              "seconds": 0.019102874997770414,
+              "samples": 3,
+              "max_sample_gap_seconds": 0.012659957996220328,
+              "process_footprint_p95_bytes": 223429424,
+              "process_footprint_sampled_peak_bytes": 336364408,
+              "process_footprint_phase_high_water_bytes": 336397176,
+              "process_lifetime_high_water_bytes_at_end": 336397176,
+              "mlx_active_p95_bytes": 270013064,
+              "mlx_active_sampled_peak_bytes": 270013064,
+              "mlx_cache_sampled_peak_bytes": 3628,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 270013064,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              }
+            },
+            "prefill": {
+              "seconds": 1.2523690829984844,
+              "samples": 103,
+              "max_sample_gap_seconds": 0.015077249991009012,
+              "process_footprint_p95_bytes": 1129890872,
+              "process_footprint_sampled_peak_bytes": 1154532408,
+              "process_footprint_phase_high_water_bytes": 1154532408,
+              "process_lifetime_high_water_bytes_at_end": 1154532408,
+              "mlx_active_p95_bytes": 880614468,
+              "mlx_active_sampled_peak_bytes": 928848964,
+              "mlx_cache_sampled_peak_bytes": 456625272,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 932191304,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 1
+            },
+            "decode": {
+              "seconds": 0.6834485419967677,
+              "samples": 57,
+              "max_sample_gap_seconds": 0.01266416699218098,
+              "process_footprint_p95_bytes": 1127236664,
+              "process_footprint_sampled_peak_bytes": 1127384120,
+              "process_footprint_phase_high_water_bytes": null,
+              "process_lifetime_high_water_bytes_at_end": 1154532408,
+              "mlx_active_p95_bytes": 560953779,
+              "mlx_active_sampled_peak_bytes": 560959460,
+              "mlx_cache_sampled_peak_bytes": 749540322,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 560959589,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 127,
+              "generated_tokens_per_second": 185.82232925533202
+            }
+          }
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "prompt": 2048,
+      "predicted": {
+        "mlx_active": {
+          "prefill": {
+            "resident_p95": 363401856,
+            "replay_p95": 1083730811,
+            "replay_peak": 1083730811
+          },
+          "decode": {
+            "resident_p95": 375198336,
+            "replay_p95": 377041142,
+            "replay_peak": 377041160
+          }
+        },
+        "process_footprint": {
+          "prefill": {
+            "resident_p95": 455890208,
+            "replay_p95": 1176219163,
+            "replay_peak": 1176219163
+          },
+          "decode": {
+            "resident_p95": 467686688,
+            "replay_p95": 469529494,
+            "replay_peak": 469529512
+          }
+        }
+      },
+      "observed": {
+        "process_footprint": {
+          "prefill": 861242532.0,
+          "decode": 640148644.0
+        },
+        "mlx_active": {
+          "prefill": 705045812.0,
+          "decode": 378453798.0
+        }
+      },
+      "telemetry": [
+        {
+          "phases": {
+            "startup": {
+              "seconds": 0.019168166996678337,
+              "samples": 3,
+              "max_sample_gap_seconds": 0.012657291998039,
+              "process_footprint_p95_bytes": 224772912,
+              "process_footprint_sampled_peak_bytes": 336724880,
+              "process_footprint_phase_high_water_bytes": 336724880,
+              "process_lifetime_high_water_bytes_at_end": 336724880,
+              "mlx_active_p95_bytes": 270013064,
+              "mlx_active_sampled_peak_bytes": 270013064,
+              "mlx_cache_sampled_peak_bytes": 3628,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 270013064,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              }
+            },
+            "prefill": {
+              "seconds": 0.1755733329919167,
+              "samples": 16,
+              "max_sample_gap_seconds": 0.012685374997090548,
+              "process_footprint_p95_bytes": 862127280,
+              "process_footprint_sampled_peak_bytes": 862127280,
+              "process_footprint_phase_high_water_bytes": 862127280,
+              "process_lifetime_high_water_bytes_at_end": 862127280,
+              "mlx_active_p95_bytes": 704259384,
+              "mlx_active_sampled_peak_bytes": 704259384,
+              "mlx_cache_sampled_peak_bytes": 323500126,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 739648828,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 2
+            },
+            "decode": {
+              "seconds": 0.5099496670009103,
+              "samples": 43,
+              "max_sample_gap_seconds": 0.012869750004028901,
+              "process_footprint_p95_bytes": 626312368,
+              "process_footprint_sampled_peak_bytes": 626459824,
+              "process_footprint_phase_high_water_bytes": null,
+              "process_lifetime_high_water_bytes_at_end": 862127280,
+              "mlx_active_p95_bytes": 378457876,
+              "mlx_active_sampled_peak_bytes": 378468496,
+              "mlx_cache_sampled_peak_bytes": 248911764,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 378491716,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 254,
+              "generated_tokens_per_second": 498.0883731012351
+            }
+          }
+        },
+        {
+          "phases": {
+            "startup": {
+              "seconds": 0.01942058299027849,
+              "samples": 3,
+              "max_sample_gap_seconds": 0.012647124996874481,
+              "process_footprint_p95_bytes": 223576904,
+              "process_footprint_sampled_peak_bytes": 336511888,
+              "process_footprint_phase_high_water_bytes": 336528272,
+              "process_lifetime_high_water_bytes_at_end": 336528272,
+              "mlx_active_p95_bytes": 270013064,
+              "mlx_active_sampled_peak_bytes": 270013064,
+              "mlx_cache_sampled_peak_bytes": 3628,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 270013064,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              }
+            },
+            "prefill": {
+              "seconds": 0.17017545900307596,
+              "samples": 15,
+              "max_sample_gap_seconds": 0.012594500003615394,
+              "process_footprint_p95_bytes": 860357784,
+              "process_footprint_sampled_peak_bytes": 860357784,
+              "process_footprint_phase_high_water_bytes": 860357784,
+              "process_lifetime_high_water_bytes_at_end": 860357784,
+              "mlx_active_p95_bytes": 705832240,
+              "mlx_active_sampled_peak_bytes": 705832240,
+              "mlx_cache_sampled_peak_bytes": 354170982,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 739648828,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 2
+            },
+            "decode": {
+              "seconds": 0.5096143330010818,
+              "samples": 43,
+              "max_sample_gap_seconds": 0.0128357909998158,
+              "process_footprint_p95_bytes": 653984920,
+              "process_footprint_sampled_peak_bytes": 654181528,
+              "process_footprint_phase_high_water_bytes": null,
+              "process_lifetime_high_water_bytes_at_end": 860357784,
+              "mlx_active_p95_bytes": 378449720,
+              "mlx_active_sampled_peak_bytes": 378468532,
+              "mlx_cache_sampled_peak_bytes": 276764564,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 378493772,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 254,
+              "generated_tokens_per_second": 498.4161228437443
+            }
+          }
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "prompt": 6144,
+      "predicted": {
+        "mlx_active": {
+          "prefill": {
+            "resident_p95": 552145536,
+            "replay_p95": 1467497339,
+            "replay_peak": 1467497339
+          },
+          "decode": {
+            "resident_p95": 563942016,
+            "replay_p95": 565797110,
+            "replay_peak": 565797128
+          }
+        },
+        "process_footprint": {
+          "prefill": {
+            "resident_p95": 644633888,
+            "replay_p95": 1559985691,
+            "replay_peak": 1559985691
+          },
+          "decode": {
+            "resident_p95": 656430368,
+            "replay_p95": 658285462,
+            "replay_peak": 658285480
+          }
+        }
+      },
+      "observed": {
+        "process_footprint": {
+          "prefill": 1252443312.0,
+          "decode": 1106257072.0
+        },
+        "mlx_active": {
+          "prefill": 1003890040.0,
+          "decode": 570496524.0
+        }
+      },
+      "telemetry": [
+        {
+          "phases": {
+            "startup": {
+              "seconds": 0.019529665994923562,
+              "samples": 3,
+              "max_sample_gap_seconds": 0.012662665991229005,
+              "process_footprint_p95_bytes": 215548696,
+              "process_footprint_sampled_peak_bytes": 336511864,
+              "process_footprint_phase_high_water_bytes": 336593784,
+              "process_lifetime_high_water_bytes_at_end": 336593784,
+              "mlx_active_p95_bytes": 270013064,
+              "mlx_active_sampled_peak_bytes": 270013064,
+              "mlx_cache_sampled_peak_bytes": 3628,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 270013064,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              }
+            },
+            "prefill": {
+              "seconds": 0.7410655830026371,
+              "samples": 60,
+              "max_sample_gap_seconds": 0.015340666999691166,
+              "process_footprint_p95_bytes": 1259144368,
+              "process_footprint_sampled_peak_bytes": 1259144368,
+              "process_footprint_phase_high_water_bytes": 1259144368,
+              "process_lifetime_high_water_bytes_at_end": 1259144368,
+              "mlx_active_p95_bytes": 1000088896,
+              "mlx_active_sampled_peak_bytes": 1025778992,
+              "mlx_cache_sampled_peak_bytes": 567720054,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 1025778992,
+              "host_paging_delta_pages": {
+                "pageins": 48,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 2
+            },
+            "decode": {
+              "seconds": 0.667960666003637,
+              "samples": 56,
+              "max_sample_gap_seconds": 0.01281783300510142,
+              "process_footprint_p95_bytes": 1111278768,
+              "process_footprint_sampled_peak_bytes": 1111475376,
+              "process_footprint_phase_high_water_bytes": null,
+              "process_lifetime_high_water_bytes_at_end": 1259144368,
+              "mlx_active_p95_bytes": 570496546,
+              "mlx_active_sampled_peak_bytes": 570496774,
+              "mlx_cache_sampled_peak_bytes": 733426961,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 570497911,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 254,
+              "generated_tokens_per_second": 380.26191200698185
+            }
+          }
+        },
+        {
+          "phases": {
+            "startup": {
+              "seconds": 0.019171749998349696,
+              "samples": 3,
+              "max_sample_gap_seconds": 0.012670790994889103,
+              "process_footprint_p95_bytes": 224068424,
+              "process_footprint_sampled_peak_bytes": 336708496,
+              "process_footprint_phase_high_water_bytes": 336741264,
+              "process_lifetime_high_water_bytes_at_end": 336741264,
+              "mlx_active_p95_bytes": 270013064,
+              "mlx_active_sampled_peak_bytes": 270013064,
+              "mlx_cache_sampled_peak_bytes": 3628,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 270013064,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              }
+            },
+            "prefill": {
+              "seconds": 0.7366404999920633,
+              "samples": 61,
+              "max_sample_gap_seconds": 0.015796708001289517,
+              "process_footprint_p95_bytes": 1245742256,
+              "process_footprint_sampled_peak_bytes": 1245742256,
+              "process_footprint_phase_high_water_bytes": 1245742256,
+              "process_lifetime_high_water_bytes_at_end": 1245742256,
+              "mlx_active_p95_bytes": 1007691184,
+              "mlx_active_sampled_peak_bytes": 1021060404,
+              "mlx_cache_sampled_peak_bytes": 491697260,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 1025778992,
+              "host_paging_delta_pages": {
+                "pageins": 55,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 2
+            },
+            "decode": {
+              "seconds": 0.6741148750006687,
+              "samples": 57,
+              "max_sample_gap_seconds": 0.012715916993329301,
+              "process_footprint_p95_bytes": 1101235376,
+              "process_footprint_sampled_peak_bytes": 1101415600,
+              "process_footprint_phase_high_water_bytes": null,
+              "process_lifetime_high_water_bytes_at_end": 1245742256,
+              "mlx_active_p95_bytes": 570496502,
+              "mlx_active_sampled_peak_bytes": 570496802,
+              "mlx_cache_sampled_peak_bytes": 723203341,
+              "host_warning_or_critical_sampled_seconds": 0,
+              "mlx_allocator_peak_bytes": 570497911,
+              "host_paging_delta_pages": {
+                "pageins": 0,
+                "pageouts": 0,
+                "swapins": 0,
+                "swapouts": 0
+              },
+              "generated_tokens": 254,
+              "generated_tokens_per_second": 376.79038012586216
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "scores": {
+    "process_footprint": {
+      "resident_p95": {
+        "prefill": {
+          "median_absolute_error_pct": 42.25,
+          "within_10_pct": 0,
+          "too_low": 6,
+          "cases": 6
+        },
+        "decode": {
+          "median_absolute_error_pct": 30.63,
+          "within_10_pct": 0,
+          "too_low": 6,
+          "cases": 6
+        }
+      },
+      "replay_p95": {
+        "prefill": {
+          "median_absolute_error_pct": 14.89,
+          "within_10_pct": 0,
+          "too_low": 0,
+          "cases": 6
+        },
+        "decode": {
+          "median_absolute_error_pct": 30.43,
+          "within_10_pct": 0,
+          "too_low": 6,
+          "cases": 6
+        }
+      },
+      "replay_peak": {
+        "prefill": {
+          "median_absolute_error_pct": 14.89,
+          "within_10_pct": 0,
+          "too_low": 0,
+          "cases": 6
+        },
+        "decode": {
+          "median_absolute_error_pct": 30.43,
+          "within_10_pct": 0,
+          "too_low": 6,
+          "cases": 6
+        }
+      }
+    },
+    "mlx_active": {
+      "resident_p95": {
+        "prefill": {
+          "median_absolute_error_pct": 38.86,
+          "within_10_pct": 0,
+          "too_low": 6,
+          "cases": 6
+        },
+        "decode": {
+          "median_absolute_error_pct": 0.58,
+          "within_10_pct": 6,
+          "too_low": 6,
+          "cases": 6
+        }
+      },
+      "replay_p95": {
+        "prefill": {
+          "median_absolute_error_pct": 34.26,
+          "within_10_pct": 0,
+          "too_low": 0,
+          "cases": 6
+        },
+        "decode": {
+          "median_absolute_error_pct": 0.36,
+          "within_10_pct": 6,
+          "too_low": 6,
+          "cases": 6
+        }
+      },
+      "replay_peak": {
+        "prefill": {
+          "median_absolute_error_pct": 34.26,
+          "within_10_pct": 0,
+          "too_low": 0,
+          "cases": 6
+        },
+        "decode": {
+          "median_absolute_error_pct": 0.36,
+          "within_10_pct": 6,
+          "too_low": 6,
+          "cases": 6
+        }
+      }
+    }
+  }
+}

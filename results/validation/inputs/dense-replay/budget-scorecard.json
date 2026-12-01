@@ -1,0 +1,66 @@
+{
+  "prefill": {
+    "Weights + KV": {
+      "median_absolute_error_pct": 52.3446389738788,
+      "false_fits": 97,
+      "false_rejects": 0,
+      "case_budget_pairs": 294
+    },
+    "Metadata replay, per layer": {
+      "median_absolute_error_pct": 47.95621975539823,
+      "false_fits": 89,
+      "false_rejects": 0,
+      "case_budget_pairs": 294
+    },
+    "Metadata replay, per forward": {
+      "median_absolute_error_pct": 22.290544068979408,
+      "false_fits": 37,
+      "false_rejects": 1,
+      "case_budget_pairs": 294
+    },
+    "Probed replay, per layer": {
+      "median_absolute_error_pct": 47.95621975539823,
+      "false_fits": 89,
+      "false_rejects": 0,
+      "case_budget_pairs": 294
+    },
+    "Probed replay, per forward": {
+      "median_absolute_error_pct": 22.290544068979408,
+      "false_fits": 37,
+      "false_rejects": 1,
+      "case_budget_pairs": 294
+    }
+  },
+  "decode": {
+    "Weights + KV": {
+      "median_absolute_error_pct": 3.2014369597796084,
+      "false_fits": 8,
+      "false_rejects": 0,
+      "case_budget_pairs": 294
+    },
+    "Metadata replay, per layer": {
+      "median_absolute_error_pct": 0.9430723125758146,
+      "false_fits": 7,
+      "false_rejects": 0,
+      "case_budget_pairs": 294
+    },
+    "Metadata replay, per forward": {
+      "median_absolute_error_pct": 28.03309425944968,
+      "false_fits": 1,
+      "false_rejects": 27,
+      "case_budget_pairs": 294
+    },
+    "Probed replay, per layer": {
+      "median_absolute_error_pct": 0.8910420659300887,
+      "false_fits": 7,
+      "false_rejects": 0,
+      "case_budget_pairs": 294
+    },
+    "Probed replay, per forward": {
+      "median_absolute_error_pct": 28.03309425944968,
+      "false_fits": 1,
+      "false_rejects": 27,
+      "case_budget_pairs": 294
+    }
+  }
+}

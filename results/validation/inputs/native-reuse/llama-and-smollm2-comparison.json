@@ -1,0 +1,48 @@
+{
+  "local": [
+    {
+      "case": "llama-fixture",
+      "ops_limit": 40,
+      "prompt": 5000,
+      "old_upper_mib": 755.5361328125,
+      "current_upper_mib": 585.5361328125,
+      "observed_peak_mib": 657.6846580505371,
+      "old_pct": 14.878175059154852,
+      "new_pct": -10.970078799145888
+    },
+    {
+      "case": "llama-fixture",
+      "ops_limit": 12,
+      "prompt": 5000,
+      "old_upper_mib": 356.0283203125,
+      "current_upper_mib": 285.5283203125,
+      "observed_peak_mib": 325.68,
+      "old_pct": 9.31844765183616,
+      "new_pct": -12.328567823477032
+    },
+    {
+      "case": "smollm2",
+      "ops_limit": 40,
+      "prompt": 6145,
+      "old_upper_mib": 1068.8170166015625,
+      "current_upper_mib": 1030.5670166015625,
+      "observed_peak_mib": 1030.7702331542969,
+      "old_pct": 3.691102267363444,
+      "new_pct": -0.01971501952597876
+    },
+    {
+      "case": "smollm2",
+      "ops_limit": 12,
+      "prompt": 6145,
+      "old_upper_mib": 708.8170166015625,
+      "current_upper_mib": 635.3170166015625,
+      "observed_peak_mib": 619.77,
+      "old_pct": 14.36775200502809,
+      "new_pct": 2.508513900569964
+    }
+  ],
+  "projected_weight_gib": {
+    "llama-3.1-8b": 6.077308654785156,
+    "qwen3-14b": 10.857782363891602
+  }
+}

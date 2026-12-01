@@ -1,0 +1,2107 @@
+{
+  "source_sha256": {
+    "frozen holdout comparison": "74834da1522a4327646593b59de5e9a12907f573ad00158a094527db9d8c954b",
+    "synchronized Omni comparison": "5f7b6d8d82d6688ad2af726a536d7e433d46e6c7ad51b63517e8debeef889b28",
+    "1 GiB repeat runs": "850c4d3684f78cec565d98b483e99069cd201e3044814d0b08633bbc54f1eab8"
+  },
+  "comparison": {
+    "plan_sha256": "659962a4521cbb3609f64ac809cfb631ba5c1e21cf8430f5ce6358e9a1d73d0c",
+    "rows": [
+      {
+        "context": 2048,
+        "input_tokens": 1920,
+        "max_output_tokens": 128,
+        "prompt_file": "smol-2048.txt",
+        "prompt_sha256": "17bb93dd7ef2b9c39e5e8a9704cef2f9c07c97ed4b2f45ab5ad65ff82df0c614",
+        "weights_plus_cache_bytes": 316215936,
+        "replay": {
+          "completed_on_submit_peak_bytes": {
+            "bytes": 387595776,
+            "chunk_end_tokens": 1919,
+            "command_buffers_in_chunk": 16
+          },
+          "scheduler_queue_peak_bytes": {
+            "bytes": 977112576,
+            "chunk_end_tokens": 1919,
+            "command_buffers_in_chunk": 16
+          },
+          "managed_immediate_peak_bytes": {
+            "bytes": 389214332,
+            "chunk_end_tokens": 1919,
+            "command_buffers_in_chunk": 16
+          },
+          "managed_queue_peak_bytes": {
+            "bytes": 979038332,
+            "chunk_end_tokens": 1919,
+            "command_buffers_in_chunk": 16
+          }
+        },
+        "footprint_forecasts": {
+          "floor_plus_loaded_residual": 475283384,
+          "active_plus_loaded_residual": 1136180024,
+          "managed_without_loaded_residual": 979038332,
+          "managed_plus_loaded_residual": 1138105780
+        },
+        "actual": {
+          "context": 2048,
+          "prompt_tokens": 1920,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 24187328,
+          "loaded_samples": 2,
+          "sampling_p95_span_ns": 34000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 13507,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 5,
+              "stable_samples": 5,
+              "footprint_peak": 294257744,
+              "footprint_p95": 294257744,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616245801708000,
+                "span_ns": 18000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 294257744,
+                "footprint_high": 294257744,
+                "active_high": 270021264,
+                "residual": 24236480,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 24236480
+            },
+            "prefill": {
+              "samples": 11,
+              "stable_samples": 11,
+              "footprint_peak": 1042400864,
+              "footprint_p95": 1042400864,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616246036752000,
+                "span_ns": 12000,
+                "active": 809717972,
+                "cache": 170311732,
+                "managed": 980029704,
+                "footprint": 1042400864,
+                "footprint_high": 1042400864,
+                "active_high": 978456812,
+                "residual": 62371160,
+                "stable": true
+              },
+              "managed_peak": 980029704,
+              "residual_p95": 62371160
+            },
+            "decode": {
+              "samples": 41,
+              "stable_samples": 21,
+              "footprint_peak": 444696160,
+              "footprint_p95": 382240352,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616246150293500,
+                "span_ns": 33000,
+                "active": 317212568,
+                "cache": 0,
+                "managed": 317212568,
+                "footprint": 444696160,
+                "footprint_high": 1042400864,
+                "active_high": 978456812,
+                "residual": 127483592,
+                "stable": true
+              },
+              "managed_peak": 317790880,
+              "residual_p95": 64449472
+            }
+          },
+          "lifetime_footprint_peak": 1042400864
+        }
+      },
+      {
+        "context": 3072,
+        "input_tokens": 2944,
+        "max_output_tokens": 128,
+        "prompt_file": "smol-3072.txt",
+        "prompt_sha256": "dd2321abb9c219a3b68036ee784c11f5fe3a6f0ebda2fb1ead8d1c4571c31743",
+        "weights_plus_cache_bytes": 339808896,
+        "replay": {
+          "completed_on_submit_peak_bytes": {
+            "bytes": 388567680,
+            "chunk_end_tokens": 2048,
+            "command_buffers_in_chunk": 16
+          },
+          "scheduler_queue_peak_bytes": {
+            "bytes": 1017713280,
+            "chunk_end_tokens": 2048,
+            "command_buffers_in_chunk": 16
+          },
+          "managed_immediate_peak_bytes": {
+            "bytes": 421601404,
+            "chunk_end_tokens": 2943,
+            "command_buffers_in_chunk": 16
+          },
+          "managed_queue_peak_bytes": {
+            "bytes": 1017721472,
+            "chunk_end_tokens": 2048,
+            "command_buffers_in_chunk": 16
+          }
+        },
+        "footprint_forecasts": {
+          "floor_plus_loaded_residual": 498876344,
+          "active_plus_loaded_residual": 1176780728,
+          "managed_without_loaded_residual": 1017721472,
+          "managed_plus_loaded_residual": 1176788920
+        },
+        "actual": {
+          "context": 3072,
+          "prompt_tokens": 2944,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 23638464,
+          "loaded_samples": 2,
+          "sampling_p95_span_ns": 292000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 255,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 5,
+              "stable_samples": 5,
+              "footprint_peak": 293667920,
+              "footprint_p95": 293667920,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616248217381500,
+                "span_ns": 19000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 293667920,
+                "footprint_high": 293667920,
+                "active_high": 270021264,
+                "residual": 23646656,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 23646656
+            },
+            "prefill": {
+              "samples": 11,
+              "stable_samples": 11,
+              "footprint_peak": 1050838624,
+              "footprint_p95": 1050838624,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616248391936000,
+                "span_ns": 26000,
+                "active": 516969108,
+                "cache": 471859204,
+                "managed": 988828312,
+                "footprint": 1050838624,
+                "footprint_high": 1050838624,
+                "active_high": 988041876,
+                "residual": 62010312,
+                "stable": true
+              },
+              "managed_peak": 988828312,
+              "residual_p95": 62571864
+            },
+            "decode": {
+              "samples": 42,
+              "stable_samples": 23,
+              "footprint_peak": 503055968,
+              "footprint_p95": 429491808,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616248581192000,
+                "span_ns": 12562000,
+                "active": 340800152,
+                "cache": 22609932,
+                "managed": 363410084,
+                "footprint": 503055968,
+                "footprint_high": 1050855008,
+                "active_high": 660488420,
+                "residual": 139645884,
+                "stable": true
+              },
+              "managed_peak": 363996072,
+              "residual_p95": 65512120
+            }
+          },
+          "lifetime_footprint_peak": 1050855008
+        }
+      },
+      {
+        "context": 4096,
+        "input_tokens": 3968,
+        "max_output_tokens": 128,
+        "prompt_file": "smol-4096.txt",
+        "prompt_sha256": "0cb3fd843217ebb23a6d14df129b01c196f716e8571cee115a6e15db33406830",
+        "weights_plus_cache_bytes": 363401856,
+        "replay": {
+          "completed_on_submit_peak_bytes": {
+            "bytes": 429282816,
+            "chunk_end_tokens": 3967,
+            "command_buffers_in_chunk": 17
+          },
+          "scheduler_queue_peak_bytes": {
+            "bytes": 1042262400,
+            "chunk_end_tokens": 3967,
+            "command_buffers_in_chunk": 17
+          },
+          "managed_immediate_peak_bytes": {
+            "bytes": 481472636,
+            "chunk_end_tokens": 3967,
+            "command_buffers_in_chunk": 17
+          },
+          "managed_queue_peak_bytes": {
+            "bytes": 1061367932,
+            "chunk_end_tokens": 3967,
+            "command_buffers_in_chunk": 17
+          }
+        },
+        "footprint_forecasts": {
+          "floor_plus_loaded_residual": 522469304,
+          "active_plus_loaded_residual": 1201329848,
+          "managed_without_loaded_residual": 1061367932,
+          "managed_plus_loaded_residual": 1220435380
+        },
+        "actual": {
+          "context": 4096,
+          "prompt_tokens": 3968,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 23556568,
+          "loaded_samples": 2,
+          "sampling_p95_span_ns": 45000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 257,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 5,
+              "stable_samples": 4,
+              "footprint_peak": 293586024,
+              "footprint_p95": 293586024,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616250660024500,
+                "span_ns": 23000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 293586024,
+                "footprint_high": 293586024,
+                "active_high": 270021264,
+                "residual": 23564760,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 23564760
+            },
+            "prefill": {
+              "samples": 18,
+              "stable_samples": 17,
+              "footprint_peak": 1091110496,
+              "footprint_p95": 1091110496,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616251021577500,
+                "span_ns": 25000,
+                "active": 955551960,
+                "cache": 73531440,
+                "managed": 1029083400,
+                "footprint": 1091110496,
+                "footprint_high": 1091110496,
+                "active_high": 1003573472,
+                "residual": 62027096,
+                "stable": true
+              },
+              "managed_peak": 1029083400,
+              "residual_p95": 62027096
+            },
+            "decode": {
+              "samples": 46,
+              "stable_samples": 25,
+              "footprint_peak": 1091110496,
+              "footprint_p95": 441402976,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616251213526000,
+                "span_ns": 24000,
+                "active": 376393876,
+                "cache": 652689524,
+                "managed": 1029083400,
+                "footprint": 1091110496,
+                "footprint_high": 1091110496,
+                "active_high": 1003573472,
+                "residual": 62027096,
+                "stable": true
+              },
+              "managed_peak": 1029083400,
+              "residual_p95": 64433084
+            }
+          },
+          "lifetime_footprint_peak": 1091110496
+        }
+      },
+      {
+        "context": 5120,
+        "input_tokens": 4992,
+        "max_output_tokens": 128,
+        "prompt_file": "smol-5120.txt",
+        "prompt_sha256": "9e74871d1a9f9d0ae8d1f9f39f2eb655770a2d03a52d8780dcaae69e6422d127",
+        "weights_plus_cache_bytes": 386994816,
+        "replay": {
+          "completed_on_submit_peak_bytes": {
+            "bytes": 431035008,
+            "chunk_end_tokens": 4096,
+            "command_buffers_in_chunk": 18
+          },
+          "scheduler_queue_peak_bytes": {
+            "bytes": 1038946944,
+            "chunk_end_tokens": 4096,
+            "command_buffers_in_chunk": 18
+          },
+          "managed_immediate_peak_bytes": {
+            "bytes": 515629180,
+            "chunk_end_tokens": 4991,
+            "command_buffers_in_chunk": 16
+          },
+          "managed_queue_peak_bytes": {
+            "bytes": 1064907392,
+            "chunk_end_tokens": 4096,
+            "command_buffers_in_chunk": 18
+          }
+        },
+        "footprint_forecasts": {
+          "floor_plus_loaded_residual": 546062264,
+          "active_plus_loaded_residual": 1198014392,
+          "managed_without_loaded_residual": 1064907392,
+          "managed_plus_loaded_residual": 1223974840
+        },
+        "actual": {
+          "context": 5120,
+          "prompt_tokens": 4992,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 23515560,
+          "loaded_samples": 1,
+          "sampling_p95_span_ns": 2231000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 291,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 4,
+              "stable_samples": 4,
+              "footprint_peak": 293536824,
+              "footprint_p95": 293536824,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616253391616500,
+                "span_ns": 23000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 293536824,
+                "footprint_high": 293536824,
+                "active_high": 270021264,
+                "residual": 23515560,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 23515560
+            },
+            "prefill": {
+              "samples": 28,
+              "stable_samples": 27,
+              "footprint_peak": 1111442968,
+              "footprint_p95": 1111426584,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616253972075000,
+                "span_ns": 18000,
+                "active": 402150040,
+                "cache": 646447220,
+                "managed": 1048597260,
+                "footprint": 1111442968,
+                "footprint_high": 1111442968,
+                "active_high": 1025790692,
+                "residual": 62845708,
+                "stable": true
+              },
+              "managed_peak": 1048597260,
+              "residual_p95": 63210768
+            },
+            "decode": {
+              "samples": 46,
+              "stable_samples": 31,
+              "footprint_peak": 838616600,
+              "footprint_p95": 454919704,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616255578218000,
+                "span_ns": 12000,
+                "active": 388127384,
+                "cache": 1745288,
+                "managed": 389872672,
+                "footprint": 454936088,
+                "footprint_high": 1111475736,
+                "active_high": 389755164,
+                "residual": 65063416,
+                "stable": true
+              },
+              "managed_peak": 389872672,
+              "residual_p95": 65072248
+            }
+          },
+          "lifetime_footprint_peak": 1111475736
+        }
+      },
+      {
+        "context": 6144,
+        "input_tokens": 6016,
+        "max_output_tokens": 128,
+        "prompt_file": "smol-6144.txt",
+        "prompt_sha256": "0e073a20f91df58386624e83a7aee8ea49daab5ff144526ad83eb297dfe484dc",
+        "weights_plus_cache_bytes": 410587776,
+        "replay": {
+          "completed_on_submit_peak_bytes": {
+            "bytes": 477403776,
+            "chunk_end_tokens": 6015,
+            "command_buffers_in_chunk": 18
+          },
+          "scheduler_queue_peak_bytes": {
+            "bytes": 1073985792,
+            "chunk_end_tokens": 6015,
+            "command_buffers_in_chunk": 18
+          },
+          "managed_immediate_peak_bytes": {
+            "bytes": 569307260,
+            "chunk_end_tokens": 6015,
+            "command_buffers_in_chunk": 18
+          },
+          "managed_queue_peak_bytes": {
+            "bytes": 1123299452,
+            "chunk_end_tokens": 6015,
+            "command_buffers_in_chunk": 18
+          }
+        },
+        "footprint_forecasts": {
+          "floor_plus_loaded_residual": 569655224,
+          "active_plus_loaded_residual": 1233053240,
+          "managed_without_loaded_residual": 1123299452,
+          "managed_plus_loaded_residual": 1282366900
+        },
+        "actual": {
+          "context": 6144,
+          "prompt_tokens": 6016,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 23155160,
+          "loaded_samples": 2,
+          "sampling_p95_span_ns": 39000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 841,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 5,
+              "stable_samples": 5,
+              "footprint_peak": 293176424,
+              "footprint_p95": 293176424,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616256489356000,
+                "span_ns": 32000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 293176424,
+                "footprint_high": 293176424,
+                "active_high": 270021264,
+                "residual": 23155160,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 23155160
+            },
+            "prefill": {
+              "samples": 39,
+              "stable_samples": 38,
+              "footprint_peak": 1176241736,
+              "footprint_p95": 1176241736,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616257363048000,
+                "span_ns": 30000,
+                "active": 1038717148,
+                "cache": 74465324,
+                "managed": 1113182472,
+                "footprint": 1176241736,
+                "footprint_high": 1176241736,
+                "active_high": 1058132192,
+                "residual": 63059264,
+                "stable": true
+              },
+              "managed_peak": 1113182472,
+              "residual_p95": 63059264
+            },
+            "decode": {
+              "samples": 43,
+              "stable_samples": 15,
+              "footprint_peak": 660571720,
+              "footprint_p95": 522651208,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616257701211500,
+                "span_ns": 29000,
+                "active": 411579032,
+                "cache": 43352076,
+                "managed": 454931108,
+                "footprint": 660571720,
+                "footprint_high": 1176241736,
+                "active_high": 1058132192,
+                "residual": 205640612,
+                "stable": true
+              },
+              "managed_peak": 456772392,
+              "residual_p95": 205640612
+            }
+          },
+          "lifetime_footprint_peak": 1176241736
+        }
+      },
+      {
+        "context": 7168,
+        "input_tokens": 7040,
+        "max_output_tokens": 128,
+        "prompt_file": "smol-7168.txt",
+        "prompt_sha256": "5d910f10e6ba903110a821c4dc6d1c5cc1468f04e6626ba5f5efe91de07471a3",
+        "weights_plus_cache_bytes": 434180736,
+        "replay": {
+          "completed_on_submit_peak_bytes": {
+            "bytes": 477434496,
+            "chunk_end_tokens": 6144,
+            "command_buffers_in_chunk": 19
+          },
+          "scheduler_queue_peak_bytes": {
+            "bytes": 1080627840,
+            "chunk_end_tokens": 6144,
+            "command_buffers_in_chunk": 19
+          },
+          "managed_immediate_peak_bytes": {
+            "bytes": 602087548,
+            "chunk_end_tokens": 7039,
+            "command_buffers_in_chunk": 16
+          },
+          "managed_queue_peak_bytes": {
+            "bytes": 1125462656,
+            "chunk_end_tokens": 6144,
+            "command_buffers_in_chunk": 19
+          }
+        },
+        "footprint_forecasts": {
+          "floor_plus_loaded_residual": 593248184,
+          "active_plus_loaded_residual": 1239695288,
+          "managed_without_loaded_residual": 1125462656,
+          "managed_plus_loaded_residual": 1284530104
+        },
+        "actual": {
+          "context": 7168,
+          "prompt_tokens": 7040,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 23597504,
+          "loaded_samples": 1,
+          "sampling_p95_span_ns": 48000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 601,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 4,
+              "stable_samples": 4,
+              "footprint_peak": 293618768,
+              "footprint_p95": 293618768,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616259747269000,
+                "span_ns": 24000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 293618768,
+                "footprint_high": 293618768,
+                "active_high": 270021264,
+                "residual": 23597504,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 23597504
+            },
+            "prefill": {
+              "samples": 52,
+              "stable_samples": 49,
+              "footprint_peak": 1182271072,
+              "footprint_p95": 1182271072,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616260643139500,
+                "span_ns": 25000,
+                "active": 1030509272,
+                "cache": 88866868,
+                "managed": 1119376140,
+                "footprint": 1182271072,
+                "footprint_high": 1182271072,
+                "active_high": 1080840928,
+                "residual": 62894932,
+                "stable": true
+              },
+              "managed_peak": 1119376140,
+              "residual_p95": 63210864
+            },
+            "decode": {
+              "samples": 39,
+              "stable_samples": 22,
+              "footprint_peak": 765314680,
+              "footprint_p95": 502613624,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616261307061000,
+                "span_ns": 506000,
+                "active": 435171984,
+                "cache": 0,
+                "managed": 435171984,
+                "footprint": 765314680,
+                "footprint_high": 1182271072,
+                "active_high": 817430752,
+                "residual": 330142696,
+                "stable": true
+              },
+              "managed_peak": 437065888,
+              "residual_p95": 65547736
+            }
+          },
+          "lifetime_footprint_peak": 1182271072
+        }
+      },
+      {
+        "context": 8192,
+        "input_tokens": 8064,
+        "max_output_tokens": 128,
+        "prompt_file": "smol-8192.txt",
+        "prompt_sha256": "5deaa14580b4ce10e60ca23a6a815585787c5e792ca663f7b1968d175d5bf2a5",
+        "weights_plus_cache_bytes": 457773696,
+        "replay": {
+          "completed_on_submit_peak_bytes": {
+            "bytes": 520465536,
+            "chunk_end_tokens": 8063,
+            "command_buffers_in_chunk": 19
+          },
+          "scheduler_queue_peak_bytes": {
+            "bytes": 1092742272,
+            "chunk_end_tokens": 8063,
+            "command_buffers_in_chunk": 19
+          },
+          "managed_immediate_peak_bytes": {
+            "bytes": 663679100,
+            "chunk_end_tokens": 8063,
+            "command_buffers_in_chunk": 19
+          },
+          "managed_queue_peak_bytes": {
+            "bytes": 1160704124,
+            "chunk_end_tokens": 8063,
+            "command_buffers_in_chunk": 19
+          }
+        },
+        "footprint_forecasts": {
+          "floor_plus_loaded_residual": 616841144,
+          "active_plus_loaded_residual": 1251809720,
+          "managed_without_loaded_residual": 1160704124,
+          "managed_plus_loaded_residual": 1319771572
+        },
+        "actual": {
+          "context": 8192,
+          "prompt_tokens": 8064,
+          "output_tokens": 128,
+          "done_reason": "length",
+          "loaded_residual_median": 23761320,
+          "loaded_samples": 1,
+          "sampling_p95_span_ns": 37000,
+          "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+          "paging": {
+            "pageins": 263,
+            "pageouts": 0,
+            "swapins": 0,
+            "swapouts": 0
+          },
+          "phases": {
+            "startup": {
+              "samples": 4,
+              "stable_samples": 4,
+              "footprint_peak": 293782584,
+              "footprint_p95": 293782584,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616263211112500,
+                "span_ns": 23000,
+                "active": 270021264,
+                "cache": 0,
+                "managed": 270021264,
+                "footprint": 293782584,
+                "footprint_high": 293782584,
+                "active_high": 270021264,
+                "residual": 23761320,
+                "stable": true
+              },
+              "managed_peak": 270021264,
+              "residual_p95": 23761320
+            },
+            "prefill": {
+              "samples": 65,
+              "stable_samples": 65,
+              "footprint_peak": 1222854192,
+              "footprint_p95": 1222854192,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616264748291500,
+                "span_ns": 27000,
+                "active": 1094013144,
+                "cache": 65470512,
+                "managed": 1159483656,
+                "footprint": 1222854192,
+                "footprint_high": 1222854192,
+                "active_high": 1094357212,
+                "residual": 63370536,
+                "stable": true
+              },
+              "managed_peak": 1159483656,
+              "residual_p95": 63370536
+            },
+            "decode": {
+              "samples": 39,
+              "stable_samples": 25,
+              "footprint_peak": 845366832,
+              "footprint_p95": 526009904,
+              "active_at_footprint_peak": {
+                "epoch_ns": 1796616265149290000,
+                "span_ns": 9096000,
+                "active": 458764944,
+                "cache": 0,
+                "managed": 458764944,
+                "footprint": 845366832,
+                "footprint_high": 1222854192,
+                "active_high": 1094357212,
+                "residual": 386601888,
+                "stable": true
+              },
+              "managed_peak": 460658848,
+              "residual_p95": 65351056
+            }
+          },
+          "lifetime_footprint_peak": 1222854192
+        }
+      }
+    ],
+    "scores": {
+      "floor_plus_loaded_residual": {
+        "median_absolute_error_pct": 51.569885120961224,
+        "signed_error_pct": [
+          -54.404931882328135,
+          -52.52662449128282,
+          -52.11582090765627,
+          -50.870518688497945,
+          -51.569885120961224,
+          -49.821305955120245,
+          -49.557261361540974
+        ],
+        "fit_calls": {
+          "false_fit": 12,
+          "false_exclusion": 0,
+          "correct_fit": 30,
+          "correct_exclusion": 0
+        },
+        "rows_by_budget": {
+          "768": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": false
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": false
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": false
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": false
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": false
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": false
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": false
+            }
+          ],
+          "1024": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": false
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": false
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": false
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": false
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": false
+            }
+          ],
+          "1280": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ],
+          "1536": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ],
+          "1792": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ],
+          "2048": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ]
+        }
+      },
+      "active_plus_loaded_residual": {
+        "median_absolute_error_pct": 7.785923992496402,
+        "signed_error_pct": [
+          8.996458391270101,
+          11.983167900552072,
+          10.101575633637761,
+          7.785923992496402,
+          4.829917376779758,
+          4.8571108064800805,
+          2.3678643119865894
+        ],
+        "fit_calls": {
+          "false_fit": 0,
+          "false_exclusion": 2,
+          "correct_fit": 28,
+          "correct_exclusion": 12
+        },
+        "rows_by_budget": {
+          "768": [
+            {
+              "context": 2048,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 3072,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 4096,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 5120,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 6144,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 7168,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 8192,
+              "forecast_fit": false,
+              "observed_fit": false
+            }
+          ],
+          "1024": [
+            {
+              "context": 2048,
+              "forecast_fit": false,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": false,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 5120,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 6144,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 7168,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 8192,
+              "forecast_fit": false,
+              "observed_fit": false
+            }
+          ],
+          "1280": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ],
+          "1536": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ],
+          "1792": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ],
+          "2048": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ]
+        }
+      },
+      "managed_without_loaded_residual": {
+        "median_absolute_error_pct": 4.500969688428058,
+        "signed_error_pct": [
+          -6.07851875303127,
+          -3.1530073842499062,
+          -2.725898440995289,
+          -4.189776033041537,
+          -4.500969688428058,
+          -4.805024612832609,
+          -5.082377638036506
+        ],
+        "fit_calls": {
+          "false_fit": 2,
+          "false_exclusion": 0,
+          "correct_fit": 30,
+          "correct_exclusion": 10
+        },
+        "rows_by_budget": {
+          "768": [
+            {
+              "context": 2048,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 3072,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 4096,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 5120,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 6144,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 7168,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 8192,
+              "forecast_fit": false,
+              "observed_fit": false
+            }
+          ],
+          "1024": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": false
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": false
+            },
+            {
+              "context": 6144,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 7168,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 8192,
+              "forecast_fit": false,
+              "observed_fit": false
+            }
+          ],
+          "1280": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ],
+          "1536": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ],
+          "1792": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ],
+          "2048": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ]
+        }
+      },
+      "managed_plus_loaded_residual": {
+        "median_absolute_error_pct": 9.181200755413045,
+        "signed_error_pct": [
+          9.181200755413045,
+          11.983947456241273,
+          11.852592791848648,
+          10.121597832163554,
+          9.022394015782487,
+          8.649372755692353,
+          7.925505807155142
+        ],
+        "fit_calls": {
+          "false_fit": 0,
+          "false_exclusion": 2,
+          "correct_fit": 28,
+          "correct_exclusion": 12
+        },
+        "rows_by_budget": {
+          "768": [
+            {
+              "context": 2048,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 3072,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 4096,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 5120,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 6144,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 7168,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 8192,
+              "forecast_fit": false,
+              "observed_fit": false
+            }
+          ],
+          "1024": [
+            {
+              "context": 2048,
+              "forecast_fit": false,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": false,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 5120,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 6144,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 7168,
+              "forecast_fit": false,
+              "observed_fit": false
+            },
+            {
+              "context": 8192,
+              "forecast_fit": false,
+              "observed_fit": false
+            }
+          ],
+          "1280": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ],
+          "1536": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ],
+          "1792": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ],
+          "2048": [
+            {
+              "context": 2048,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 3072,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 4096,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 5120,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 6144,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 7168,
+              "forecast_fit": true,
+              "observed_fit": true
+            },
+            {
+              "context": 8192,
+              "forecast_fit": true,
+              "observed_fit": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "paired_omni": [
+    {
+      "context": 16384,
+      "prompt_tokens": 15872,
+      "output_tokens": 512,
+      "done_reason": "length",
+      "loaded_residual_median": 154359872,
+      "loaded_samples": 4,
+      "sampling_p95_span_ns": 30000,
+      "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+      "paging": {
+        "pageins": 9125,
+        "pageouts": 27,
+        "swapins": 0,
+        "swapouts": 0
+      },
+      "phases": {
+        "startup": {
+          "samples": 27,
+          "stable_samples": 27,
+          "footprint_peak": 2583825048,
+          "footprint_p95": 2534541976,
+          "active_at_footprint_peak": {
+            "epoch_ns": 1796616143873854000,
+            "span_ns": 22000,
+            "active": 2501500220,
+            "cache": 73573798,
+            "managed": 2575074018,
+            "footprint": 2583825048,
+            "footprint_high": 2583825048,
+            "active_high": 2501500224,
+            "residual": 8751030,
+            "stable": true
+          },
+          "managed_peak": 2575074018,
+          "residual_p95": 154359872
+        },
+        "prefill": {
+          "samples": 651,
+          "stable_samples": 649,
+          "footprint_peak": 3819752112,
+          "footprint_p95": 3744697008,
+          "active_at_footprint_peak": {
+            "epoch_ns": 1796616162389200000,
+            "span_ns": 18000,
+            "active": 3230956097,
+            "cache": 450262212,
+            "managed": 3681218309,
+            "footprint": 3819752112,
+            "footprint_high": 3819752112,
+            "active_high": 3286710877,
+            "residual": 138533803,
+            "stable": true
+          },
+          "managed_peak": 3681218309,
+          "residual_p95": 142145591
+        },
+        "decode": {
+          "samples": 358,
+          "stable_samples": 282,
+          "footprint_peak": 3415722672,
+          "footprint_p95": 3055127216,
+          "active_at_footprint_peak": {
+            "epoch_ns": 1796616162787370500,
+            "span_ns": 5817000,
+            "active": 2596204036,
+            "cache": 107413504,
+            "managed": 2703617540,
+            "footprint": 3415722672,
+            "footprint_high": 3819752112,
+            "active_high": 3286710877,
+            "residual": 712105132,
+            "stable": true
+          },
+          "managed_peak": 2912086240,
+          "residual_p95": 143057380
+        }
+      },
+      "lifetime_footprint_peak": 3819752112
+    },
+    {
+      "context": 32768,
+      "prompt_tokens": 32256,
+      "output_tokens": 512,
+      "done_reason": "length",
+      "loaded_residual_median": 163775024,
+      "loaded_samples": 3,
+      "sampling_p95_span_ns": 35000,
+      "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+      "paging": {
+        "pageins": 8523,
+        "pageouts": 130,
+        "swapins": 0,
+        "swapouts": 0
+      },
+      "phases": {
+        "startup": {
+          "samples": 30,
+          "stable_samples": 26,
+          "footprint_peak": 2544552624,
+          "footprint_p95": 2542979760,
+          "active_at_footprint_peak": {
+            "epoch_ns": 1796616174757263500,
+            "span_ns": 23000,
+            "active": 2378902968,
+            "cache": 301768,
+            "managed": 2379204736,
+            "footprint": 2544552624,
+            "footprint_high": 2738506416,
+            "active_high": 2501500292,
+            "residual": 165347888,
+            "stable": true
+          },
+          "managed_peak": 2380707762,
+          "residual_p95": 163775024
+        },
+        "prefill": {
+          "samples": 1795,
+          "stable_samples": 1789,
+          "footprint_peak": 4254157512,
+          "footprint_p95": 4033628872,
+          "active_at_footprint_peak": {
+            "epoch_ns": 1796616226057947500,
+            "span_ns": 23000,
+            "active": 3484547653,
+            "cache": 594965696,
+            "managed": 4079513349,
+            "footprint": 4254157512,
+            "footprint_high": 4254157512,
+            "active_high": 3527686749,
+            "residual": 174644163,
+            "stable": true
+          },
+          "managed_peak": 4079513349,
+          "residual_p95": 175617975
+        },
+        "decode": {
+          "samples": 397,
+          "stable_samples": 288,
+          "footprint_peak": 3551267528,
+          "footprint_p95": 3515484872,
+          "active_at_footprint_peak": {
+            "epoch_ns": 1796616232116057500,
+            "span_ns": 33000,
+            "active": 2796041092,
+            "cache": 542719260,
+            "managed": 3338760352,
+            "footprint": 3516402376,
+            "footprint_high": 4254157512,
+            "active_high": 2796102580,
+            "residual": 177642024,
+            "stable": true
+          },
+          "managed_peak": 3338760352,
+          "residual_p95": 176724520
+        }
+      },
+      "lifetime_footprint_peak": 4254157512
+    }
+  ],
+  "boundary_repeats": [
+    {
+      "context": 3072,
+      "prompt_tokens": 2944,
+      "output_tokens": 128,
+      "done_reason": "length",
+      "loaded_residual_median": 23957928,
+      "loaded_samples": 3,
+      "sampling_p95_span_ns": 37000,
+      "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+      "paging": {
+        "pageins": 267,
+        "pageouts": 0,
+        "swapins": 0,
+        "swapouts": 0
+      },
+      "phases": {
+        "startup": {
+          "samples": 5,
+          "stable_samples": 5,
+          "footprint_peak": 293979192,
+          "footprint_p95": 293979192,
+          "active_at_footprint_peak": {
+            "epoch_ns": 1796616276478535500,
+            "span_ns": 39000,
+            "active": 270021264,
+            "cache": 0,
+            "managed": 270021264,
+            "footprint": 293979192,
+            "footprint_high": 293979192,
+            "active_high": 270021264,
+            "residual": 23957928,
+            "stable": true
+          },
+          "managed_peak": 270021264,
+          "residual_p95": 23957928
+        },
+        "prefill": {
+          "samples": 12,
+          "stable_samples": 12,
+          "footprint_peak": 1050560072,
+          "footprint_p95": 1050560072,
+          "active_at_footprint_peak": {
+            "epoch_ns": 1796616276711000500,
+            "span_ns": 15000,
+            "active": 516969108,
+            "cache": 471859204,
+            "managed": 988828312,
+            "footprint": 1050560072,
+            "footprint_high": 1050560072,
+            "active_high": 988041876,
+            "residual": 61731760,
+            "stable": true
+          },
+          "managed_peak": 988828312,
+          "residual_p95": 62276928
+        },
+        "decode": {
+          "samples": 44,
+          "stable_samples": 15,
+          "footprint_peak": 428000840,
+          "footprint_p95": 428000840,
+          "active_at_footprint_peak": {
+            "epoch_ns": 1796616278034893500,
+            "span_ns": 25000,
+            "active": 341050520,
+            "cache": 22944400,
+            "managed": 363994920,
+            "footprint": 428000840,
+            "footprint_high": 1050560072,
+            "active_high": 341178396,
+            "residual": 64005920,
+            "stable": true
+          },
+          "managed_peak": 363994920,
+          "residual_p95": 64005920
+        }
+      },
+      "lifetime_footprint_peak": 1050560072
+    },
+    {
+      "context": 4096,
+      "prompt_tokens": 3968,
+      "output_tokens": 128,
+      "done_reason": "length",
+      "loaded_residual_median": 23892440,
+      "loaded_samples": 2,
+      "sampling_p95_span_ns": 48000,
+      "phase_boundary": "Last prompt chunk ends prefill; the seed and snapshot attachment are in decode.",
+      "paging": {
+        "pageins": 258,
+        "pageouts": 0,
+        "swapins": 0,
+        "swapouts": 0
+      },
+      "phases": {
+        "startup": {
+          "samples": 5,
+          "stable_samples": 5,
+          "footprint_peak": 293913704,
+          "footprint_p95": 293913704,
+          "active_at_footprint_peak": {
+            "epoch_ns": 1796616278983650000,
+            "span_ns": 18000,
+            "active": 270021264,
+            "cache": 0,
+            "managed": 270021264,
+            "footprint": 293913704,
+            "footprint_high": 293913704,
+            "active_high": 270021264,
+            "residual": 23892440,
+            "stable": true
+          },
+          "managed_peak": 270021264,
+          "residual_p95": 23892440
+        },
+        "prefill": {
+          "samples": 19,
+          "stable_samples": 18,
+          "footprint_peak": 1091831416,
+          "footprint_p95": 1091831416,
+          "active_at_footprint_peak": {
+            "epoch_ns": 1796616279358971000,
+            "span_ns": 22000,
+            "active": 955551960,
+            "cache": 73531440,
+            "managed": 1029083400,
+            "footprint": 1091831416,
+            "footprint_high": 1091831416,
+            "active_high": 1003573472,
+            "residual": 62748016,
+            "stable": true
+          },
+          "managed_peak": 1029083400,
+          "residual_p95": 62748016
+        },
+        "decode": {
+          "samples": 44,
+          "stable_samples": 28,
+          "footprint_peak": 441992824,
+          "footprint_p95": 441992824,
+          "active_at_footprint_peak": {
+            "epoch_ns": 1796616280659016500,
+            "span_ns": 15000,
+            "active": 364545948,
+            "cache": 12426248,
+            "managed": 376972196,
+            "footprint": 441992824,
+            "footprint_high": 1091831416,
+            "active_high": 364545948,
+            "residual": 65020628,
+            "stable": true
+          },
+          "managed_peak": 376972196,
+          "residual_p95": 65020628
+        }
+      },
+      "lifetime_footprint_peak": 1091831416
+    }
+  ]
+}

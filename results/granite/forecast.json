@@ -1,0 +1,910 @@
+{
+  "frozen_at_utc": "2026-12-07T02:56:03.677306+00:00",
+  "scope": "Prediction frozen before searching for real-use reports. One cold MLX-LM 0.32.2 text request, MLX 0.32.5 Metal, BF16 activations; total context includes 512 output tokens. Per-layer release and one attention score are limited analytical scenarios. Process peak, paging, p95 timing and memory cannot be derived from this metadata.",
+  "config": {
+    "architectures": [
+      "GraniteForCausalLM"
+    ],
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_multiplier": 0.0078125,
+    "bos_token_id": 100283,
+    "dtype": "bfloat16",
+    "embedding_multiplier": 1.0,
+    "eos_token_id": 100257,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.1,
+    "intermediate_size": 12800,
+    "logits_scaling": 1.0,
+    "max_position_embeddings": 131072,
+    "mlp_bias": false,
+    "model_type": "granite",
+    "num_attention_heads": 32,
+    "num_hidden_layers": 40,
+    "num_key_value_heads": 8,
+    "pad_token_id": 100257,
+    "residual_multiplier": 1.0,
+    "rms_norm_eps": 1e-05,
+    "rope_parameters": {
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "rope_scaling": null,
+    "rope_theta": 10000000,
+    "tie_word_embeddings": false,
+    "transformers_version": "4.57.1",
+    "use_cache": true,
+    "vocab_size": 100352,
+    "torch_dtype": "bfloat16"
+  },
+  "kv_geometry": {
+    "layers": 40,
+    "query_heads": 32,
+    "kv_heads": 8,
+    "head_dim": 128
+  },
+  "output_tokens_reserved": 512,
+  "weights": {
+    "BF16": {
+      "repo": "ibm-granite/granite-4.2-8b",
+      "revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
+      "weights_bytes": 17583185920,
+      "metadata_bytes_read": 42112,
+      "headers": [
+        {
+          "name": "model-00001-of-00004.safetensors",
+          "payload_bytes": 5335310336,
+          "header_bytes_read": 9872,
+          "header_sha256": "0316cb8c448eeae3d297413f8b5f15a590f34bf1f32f808ac3b93403879496e8"
+        },
+        {
+          "name": "model-00002-of-00004.safetensors",
+          "payload_bytes": 5285036032,
+          "header_bytes_read": 13736,
+          "header_sha256": "5f359bb560d74af8bf57385398caecc97598a6bfbfb13ff297962535fd3405ac"
+        },
+        {
+          "name": "model-00003-of-00004.safetensors",
+          "payload_bytes": 5360541696,
+          "header_bytes_read": 14176,
+          "header_sha256": "150152d4d5828998e4ae0a20be2bfe6bf69f26dcc4af25e0b59863cb5824e341"
+        },
+        {
+          "name": "model-00004-of-00004.safetensors",
+          "payload_bytes": 1602297856,
+          "header_bytes_read": 4328,
+          "header_sha256": "7e93f9b2c8167f2e15418ab2459d975d0c94470d687ae40df919d7eef4fae0d5"
+        }
+      ]
+    },
+    "Q4 MLX": {
+      "repo": "ibm-granite/granite-4.2-8b-q4-mlx",
+      "revision": "9047f073e46c527f70dade07bb55b1700d728e36",
+      "weights_bytes": 4945747968,
+      "metadata_bytes_read": 106002,
+      "headers": [
+        {
+          "name": "model.safetensors",
+          "payload_bytes": 4945747968,
+          "header_bytes_read": 106002,
+          "header_sha256": "a6ef20bd69b158044cc12dc00feff3f4419a441a508ba623e7a64778e298ca34"
+        }
+      ]
+    },
+    "Q8 MLX": {
+      "repo": "ibm-granite/granite-4.2-8b-q8-mlx",
+      "revision": "a60999a162a4799c52a7bd6ec65c780d6138cfcf",
+      "weights_bytes": 9341378560,
+      "metadata_bytes_read": 106150,
+      "headers": [
+        {
+          "name": "model-00001-of-00002.safetensors",
+          "payload_bytes": 5350342656,
+          "header_bytes_read": 62244,
+          "header_sha256": "2f3539eab0135239503c2dcf6cd0de06df1a08a52e139216f562489572d1327e"
+        },
+        {
+          "name": "model-00002-of-00002.safetensors",
+          "payload_bytes": 3991035904,
+          "header_bytes_read": 43906,
+          "header_sha256": "35cb81313cba3d6301feb8abe3ac1971dde90fae29c08b7e88294c395f0f06b0"
+        }
+      ]
+    },
+    "NVFP4": {
+      "repo": "ibm-granite/granite-4.2-8b-nvfp4",
+      "revision": "fd3b6082de9225a8e866d7f80d96cdc22f1ae89e",
+      "weights_bytes": 6127495360,
+      "metadata_bytes_read": 137744,
+      "headers": [
+        {
+          "name": "model-00001-of-00002.safetensors",
+          "payload_bytes": 4992747576,
+          "header_bytes_read": 129168,
+          "header_sha256": "3836af5a11212acc59aa72203a6a1de85f227ac03bfaf6d504f83648798065d9"
+        },
+        {
+          "name": "model-00002-of-00002.safetensors",
+          "payload_bytes": 1134747784,
+          "header_bytes_read": 8576,
+          "header_sha256": "a2b5ccb3ba148816bab6134198d82d2ba135ec17f0323ee0cc426bd574be137d"
+        }
+      ]
+    }
+  },
+  "gguf_revision": "40810e10af3567962da08f06a982d795f4238bd5",
+  "gguf_file_bytes": {
+    "Q2_K": 3412312192,
+    "Q3_K_L": 4699897984,
+    "Q3_K_M": 4347052160,
+    "Q3_K_S": 3942957184,
+    "Q4_0": 5055955072,
+    "Q4_1": 5579718784,
+    "Q4_K_M": 5347917952,
+    "Q4_K_S": 5090820224,
+    "Q5_0": 6103482496,
+    "Q5_1": 6627246208,
+    "Q5_K_M": 6253887616,
+    "Q5_K_S": 6103482496,
+    "Q6_K": 7216480384,
+    "Q8_0": 9345613952,
+    "bf16": 17587421312
+  },
+  "cases": {
+    "1024": {
+      "bf16-step2048": {
+        "decoding_end_kv_bytes": 167772160,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 120510464,
+        "prefill_single_score_floor_increment_bytes": 83886080,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "bf16-step512": {
+        "decoding_end_kv_bytes": 167772160,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 120510464,
+        "prefill_single_score_floor_increment_bytes": 83886080,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "4-step2048": {
+        "decoding_end_kv_bytes": 167772160,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 120510464,
+        "prefill_single_score_floor_increment_bytes": 83886080,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "4-step512": {
+        "decoding_end_kv_bytes": 167772160,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 120510464,
+        "prefill_single_score_floor_increment_bytes": 83886080,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "8-step2048": {
+        "decoding_end_kv_bytes": 167772160,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 120510464,
+        "prefill_single_score_floor_increment_bytes": 83886080,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "8-step512": {
+        "decoding_end_kv_bytes": 167772160,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 120510464,
+        "prefill_single_score_floor_increment_bytes": 83886080,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      }
+    },
+    "2048": {
+      "bf16-step2048": {
+        "decoding_end_kv_bytes": 335544320,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 361682944,
+        "prefill_single_score_floor_increment_bytes": 251658240,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "bf16-step512": {
+        "decoding_end_kv_bytes": 335544320,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 288282624,
+        "prefill_single_score_floor_increment_bytes": 251658240,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "4-step2048": {
+        "decoding_end_kv_bytes": 335544320,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 361682944,
+        "prefill_single_score_floor_increment_bytes": 251658240,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "4-step512": {
+        "decoding_end_kv_bytes": 335544320,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 288282624,
+        "prefill_single_score_floor_increment_bytes": 251658240,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "8-step2048": {
+        "decoding_end_kv_bytes": 335544320,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 361682944,
+        "prefill_single_score_floor_increment_bytes": 251658240,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "8-step512": {
+        "decoding_end_kv_bytes": 335544320,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 288282624,
+        "prefill_single_score_floor_increment_bytes": 251658240,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      }
+    },
+    "4096": {
+      "bf16-step2048": {
+        "decoding_end_kv_bytes": 671088640,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 697227264,
+        "prefill_single_score_floor_increment_bytes": 587202560,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "bf16-step512": {
+        "decoding_end_kv_bytes": 671088640,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 623826944,
+        "prefill_single_score_floor_increment_bytes": 587202560,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "4-step2048": {
+        "decoding_end_kv_bytes": 671088640,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 697227264,
+        "prefill_single_score_floor_increment_bytes": 587202560,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "4-step512": {
+        "decoding_end_kv_bytes": 671088640,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 623826944,
+        "prefill_single_score_floor_increment_bytes": 587202560,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "8-step2048": {
+        "decoding_end_kv_bytes": 671088640,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 697227264,
+        "prefill_single_score_floor_increment_bytes": 587202560,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "8-step512": {
+        "decoding_end_kv_bytes": 671088640,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 623826944,
+        "prefill_single_score_floor_increment_bytes": 587202560,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      }
+    },
+    "8192": {
+      "bf16-step2048": {
+        "decoding_end_kv_bytes": 1342177280,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 1368315904,
+        "prefill_single_score_floor_increment_bytes": 1258291200,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "bf16-step512": {
+        "decoding_end_kv_bytes": 1342177280,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 1296027648,
+        "prefill_single_score_floor_increment_bytes": 1258291200,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "4-step2048": {
+        "decoding_end_kv_bytes": 377487360,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 1153433600,
+        "prefill_single_score_floor_increment_bytes": 1106509888,
+        "largest_score_bytes": 754384960,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 6144,
+          "phase": "prefill",
+          "plain_cache_bytes": 1006632960,
+          "quantized_cache_bytes": 283115520
+        }
+      },
+      "4-step512": {
+        "decoding_end_kv_bytes": 377487360,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 875560960,
+        "prefill_single_score_floor_increment_bytes": 838860800,
+        "largest_score_bytes": 251134016,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 5120,
+          "phase": "prefill",
+          "plain_cache_bytes": 838860800,
+          "quantized_cache_bytes": 235929600
+        }
+      },
+      "8-step2048": {
+        "decoding_end_kv_bytes": 713031680,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 1457233984,
+        "prefill_single_score_floor_increment_bytes": 1419509824,
+        "largest_score_bytes": 754384960,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 6144,
+          "phase": "prefill",
+          "plain_cache_bytes": 1006632960,
+          "quantized_cache_bytes": 534773760
+        }
+      },
+      "8-step512": {
+        "decoding_end_kv_bytes": 713031680,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 931045440,
+        "prefill_single_score_floor_increment_bytes": 918487104,
+        "largest_score_bytes": 251134016,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 5120,
+          "phase": "prefill",
+          "plain_cache_bytes": 838860800,
+          "quantized_cache_bytes": 445644800
+        }
+      }
+    },
+    "16384": {
+      "bf16-step2048": {
+        "decoding_end_kv_bytes": 2684354560,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 2710493184,
+        "prefill_single_score_floor_increment_bytes": 2600468480,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "bf16-step512": {
+        "decoding_end_kv_bytes": 2684354560,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 2671759360,
+        "prefill_single_score_floor_increment_bytes": 2600468480,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "4-step2048": {
+        "decoding_end_kv_bytes": 754974720,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 2587623424,
+        "prefill_single_score_floor_increment_bytes": 2537291776,
+        "largest_score_bytes": 1879048192,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 6144,
+          "phase": "prefill",
+          "plain_cache_bytes": 1006632960,
+          "quantized_cache_bytes": 283115520
+        }
+      },
+      "4-step512": {
+        "decoding_end_kv_bytes": 754974720,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 1262395456,
+        "prefill_single_score_floor_increment_bytes": 1249837120,
+        "largest_score_bytes": 519045184,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 5120,
+          "phase": "prefill",
+          "plain_cache_bytes": 838860800,
+          "quantized_cache_bytes": 235929600
+        }
+      },
+      "8-step2048": {
+        "decoding_end_kv_bytes": 1426063360,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 3172728832,
+        "prefill_single_score_floor_increment_bytes": 3122397184,
+        "largest_score_bytes": 1879048192,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 6144,
+          "phase": "prefill",
+          "plain_cache_bytes": 1006632960,
+          "quantized_cache_bytes": 534773760
+        }
+      },
+      "8-step512": {
+        "decoding_end_kv_bytes": 1426063360,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 1911988288,
+        "prefill_single_score_floor_increment_bytes": 1899429952,
+        "largest_score_bytes": 519045184,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 5120,
+          "phase": "prefill",
+          "plain_cache_bytes": 838860800,
+          "quantized_cache_bytes": 445644800
+        }
+      }
+    },
+    "32768": {
+      "bf16-step2048": {
+        "decoding_end_kv_bytes": 5368709120,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 5435805696,
+        "prefill_single_score_floor_increment_bytes": 5284823040,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "bf16-step512": {
+        "decoding_end_kv_bytes": 5368709120,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 5423222784,
+        "prefill_single_score_floor_increment_bytes": 5284823040,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "4-step2048": {
+        "decoding_end_kv_bytes": 1509949440,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 5490081792,
+        "prefill_single_score_floor_increment_bytes": 5439750144,
+        "largest_score_bytes": 4026531840,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 6144,
+          "phase": "prefill",
+          "plain_cache_bytes": 1006632960,
+          "quantized_cache_bytes": 283115520
+        }
+      },
+      "4-step512": {
+        "decoding_end_kv_bytes": 1509949440,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 2553192512,
+        "prefill_single_score_floor_increment_bytes": 2540634176,
+        "largest_score_bytes": 1054867520,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 5120,
+          "phase": "prefill",
+          "plain_cache_bytes": 838860800,
+          "quantized_cache_bytes": 235929600
+        }
+      },
+      "8-step2048": {
+        "decoding_end_kv_bytes": 2852126720,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 6746275840,
+        "prefill_single_score_floor_increment_bytes": 6695944192,
+        "largest_score_bytes": 4026531840,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 6144,
+          "phase": "prefill",
+          "plain_cache_bytes": 1006632960,
+          "quantized_cache_bytes": 534773760
+        }
+      },
+      "8-step512": {
+        "decoding_end_kv_bytes": 2852126720,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 3873873984,
+        "prefill_single_score_floor_increment_bytes": 3861315648,
+        "largest_score_bytes": 1054867520,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 5120,
+          "phase": "prefill",
+          "plain_cache_bytes": 838860800,
+          "quantized_cache_bytes": 445644800
+        }
+      }
+    },
+    "65536": {
+      "bf16-step2048": {
+        "decoding_end_kv_bytes": 10737418240,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 10938732544,
+        "prefill_single_score_floor_increment_bytes": 10653532160,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "bf16-step512": {
+        "decoding_end_kv_bytes": 10737418240,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 10926149632,
+        "prefill_single_score_floor_increment_bytes": 10653532160,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "4-step2048": {
+        "decoding_end_kv_bytes": 3019898880,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 11294998528,
+        "prefill_single_score_floor_increment_bytes": 11244666880,
+        "largest_score_bytes": 8321499136,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 6144,
+          "phase": "prefill",
+          "plain_cache_bytes": 1006632960,
+          "quantized_cache_bytes": 283115520
+        }
+      },
+      "4-step512": {
+        "decoding_end_kv_bytes": 3019898880,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 5134786624,
+        "prefill_single_score_floor_increment_bytes": 5122228288,
+        "largest_score_bytes": 2126512192,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 5120,
+          "phase": "prefill",
+          "plain_cache_bytes": 838860800,
+          "quantized_cache_bytes": 235929600
+        }
+      },
+      "8-step2048": {
+        "decoding_end_kv_bytes": 5704253440,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 13893369856,
+        "prefill_single_score_floor_increment_bytes": 13843038208,
+        "largest_score_bytes": 8321499136,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 6144,
+          "phase": "prefill",
+          "plain_cache_bytes": 1006632960,
+          "quantized_cache_bytes": 534773760
+        }
+      },
+      "8-step512": {
+        "decoding_end_kv_bytes": 5704253440,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 7797645376,
+        "prefill_single_score_floor_increment_bytes": 7785087040,
+        "largest_score_bytes": 2126512192,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 5120,
+          "phase": "prefill",
+          "plain_cache_bytes": 838860800,
+          "quantized_cache_bytes": 445644800
+        }
+      }
+    },
+    "131072": {
+      "bf16-step2048": {
+        "decoding_end_kv_bytes": 21474836480,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 21944586240,
+        "prefill_single_score_floor_increment_bytes": 21390950400,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "bf16-step512": {
+        "decoding_end_kv_bytes": 21474836480,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 163840,
+        "prefill_increment_scenario_bytes": 21932003328,
+        "prefill_single_score_floor_increment_bytes": 21390950400,
+        "largest_score_bytes": 0,
+        "attention_paths": [
+          "fused"
+        ],
+        "cache_conversion": null
+      },
+      "4-step2048": {
+        "decoding_end_kv_bytes": 6039797760,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 22904832000,
+        "prefill_single_score_floor_increment_bytes": 22854500352,
+        "largest_score_bytes": 16911433728,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 6144,
+          "phase": "prefill",
+          "plain_cache_bytes": 1006632960,
+          "quantized_cache_bytes": 283115520
+        }
+      },
+      "4-step512": {
+        "decoding_end_kv_bytes": 6039797760,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 46080,
+        "prefill_increment_scenario_bytes": 10297974848,
+        "prefill_single_score_floor_increment_bytes": 10285416512,
+        "largest_score_bytes": 4269801536,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 5120,
+          "phase": "prefill",
+          "plain_cache_bytes": 838860800,
+          "quantized_cache_bytes": 235929600
+        }
+      },
+      "8-step2048": {
+        "decoding_end_kv_bytes": 11408506880,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 28187557888,
+        "prefill_single_score_floor_increment_bytes": 28137226240,
+        "largest_score_bytes": 16911433728,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 6144,
+          "phase": "prefill",
+          "plain_cache_bytes": 1006632960,
+          "quantized_cache_bytes": 534773760
+        }
+      },
+      "8-step512": {
+        "decoding_end_kv_bytes": 11408506880,
+        "bf16_per_token_bytes": 163840,
+        "packed_per_token_bytes": 87040,
+        "prefill_increment_scenario_bytes": 15645188160,
+        "prefill_single_score_floor_increment_bytes": 15632629824,
+        "largest_score_bytes": 4269801536,
+        "attention_paths": [
+          "fused",
+          "materialized"
+        ],
+        "cache_conversion": {
+          "after_tokens": 5120,
+          "phase": "prefill",
+          "plain_cache_bytes": 838860800,
+          "quantized_cache_bytes": 445644800
+        }
+      }
+    }
+  },
+  "q4_mlx_prompt_storage_ceilings": {
+    "2": {
+      "bf16-step2048": 0,
+      "4-step2048": 0,
+      "8-step2048": 0
+    },
+    "6": {
+      "bf16-step2048": 8448,
+      "4-step2048": 31744,
+      "8-step2048": 16640
+    },
+    "8": {
+      "bf16-step2048": 21504,
+      "4-step2048": 78336,
+      "8-step2048": 41216
+    },
+    "12": {
+      "bf16-step2048": 47872,
+      "4-step2048": 130560,
+      "8-step2048": 90624
+    },
+    "16": {
+      "bf16-step2048": 73984,
+      "4-step2048": 130560,
+      "8-step2048": 130560
+    },
+    "20": {
+      "bf16-step2048": 100352,
+      "4-step2048": 130560,
+      "8-step2048": 130560
+    },
+    "24": {
+      "bf16-step2048": 126464,
+      "4-step2048": 130560,
+      "8-step2048": 130560
+    },
+    "28": {
+      "bf16-step2048": 130560,
+      "4-step2048": 130560,
+      "8-step2048": 130560
+    }
+  }
+}
