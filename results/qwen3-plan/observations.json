@@ -1,0 +1,1904 @@
+[
+  {
+    "prompt": 2049,
+    "ordinary_runs": [
+      {
+        "tokens": 2049,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.106801959,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:37.096+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 2049,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.106343292,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:42.973+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 2049,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.105922875,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:48.803+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      }
+    ],
+    "diagnostic_chunks": [
+      {
+        "offset": 0,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 418023188,
+        "signatures": [
+          "fd355c7d522bca90178a1e721659c5ca290723c214793721797c18adef514156",
+          "b751b6f8113f5b249944edf533bc416f776dfee18c6b1310e4fd9c0a563984a7",
+          "cb438837e88b974217d11d822b34a560fc0fbf29c81ddba54a75cfe680c301ca"
+        ]
+      }
+    ]
+  },
+  {
+    "prompt": 2817,
+    "ordinary_runs": [
+      {
+        "tokens": 2817,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.152307291,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:37.516+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:37.563+05:30",
+            "processed": 2816,
+            "active": {
+              "value": 81.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 173.13,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 2817,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.15371925,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:43.341+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:43.390+05:30",
+            "processed": 2816,
+            "active": {
+              "value": 81.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 173.13,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 2817,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.154026874,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:49.181+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:49.229+05:30",
+            "processed": 2816,
+            "active": {
+              "value": 81.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 173.13,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      }
+    ],
+    "diagnostic_chunks": [
+      {
+        "offset": 0,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 418023188,
+        "signatures": [
+          "fd355c7d522bca90178a1e721659c5ca290723c214793721797c18adef514156",
+          "b751b6f8113f5b249944edf533bc416f776dfee18c6b1310e4fd9c0a563984a7",
+          "cb438837e88b974217d11d822b34a560fc0fbf29c81ddba54a75cfe680c301ca"
+        ]
+      },
+      {
+        "offset": 2048,
+        "queries": 768,
+        "active_peak_bytes_through_chunk": 418023188,
+        "signatures": [
+          "7ca80e7fd26c0ecac4268ba46581eeee6a0e5e352f07eca273837511b13bd368",
+          "8a3acd56f4ed7c5fde9643308d5e871fec21d54064edb20c8f3af1826a40b043",
+          "409884b15b87402077d676d9b8f26606752a441553c48f19bd8c6a3224ac456a"
+        ]
+      }
+    ]
+  },
+  {
+    "prompt": 4097,
+    "ordinary_runs": [
+      {
+        "tokens": 4097,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.236650125,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:37.919+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:38.049+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 4097,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.23635025,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:43.752+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:43.883+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 4097,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.238948959,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:49.589+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:49.719+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      }
+    ],
+    "diagnostic_chunks": [
+      {
+        "offset": 0,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 418023188,
+        "signatures": [
+          "fd355c7d522bca90178a1e721659c5ca290723c214793721797c18adef514156",
+          "b751b6f8113f5b249944edf533bc416f776dfee18c6b1310e4fd9c0a563984a7",
+          "cb438837e88b974217d11d822b34a560fc0fbf29c81ddba54a75cfe680c301ca"
+        ]
+      },
+      {
+        "offset": 2048,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 431654704,
+        "signatures": [
+          "d28ad224ff2f67265947dd8256707c52157cdc143f12a47de89b6f4daa245be6",
+          "517139d03e2f665572b0318730a575fb47de6f0ccd16165a1d989fbca58bc710",
+          "c383afeaf68c04bb20c2f707d0e173707e94a64832c6a615c557acbb4d1d199a"
+        ]
+      }
+    ]
+  },
+  {
+    "prompt": 5120,
+    "ordinary_runs": [
+      {
+        "tokens": 5120,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.314591417,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:38.413+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:38.542+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:38.622+05:30",
+            "processed": 5119,
+            "active": {
+              "value": 99.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 241.5,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 5120,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.317131875,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:44.241+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:44.371+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:44.452+05:30",
+            "processed": 5119,
+            "active": {
+              "value": 99.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 241.5,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 5120,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.3162145,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:50.079+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:50.209+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:50.289+05:30",
+            "processed": 5119,
+            "active": {
+              "value": 99.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 241.5,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      }
+    ],
+    "diagnostic_chunks": []
+  },
+  {
+    "prompt": 5121,
+    "ordinary_runs": [
+      {
+        "tokens": 5121,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.307384749,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:38.968+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:39.098+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:39.179+05:30",
+            "processed": 5120,
+            "active": {
+              "value": 99.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 241.5,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 5121,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.315530709,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:44.809+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:44.938+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:45.019+05:30",
+            "processed": 5120,
+            "active": {
+              "value": 99.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 241.5,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 5121,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.31571025,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:50.646+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:50.775+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:50.856+05:30",
+            "processed": 5120,
+            "active": {
+              "value": 99.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 241.5,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      }
+    ],
+    "diagnostic_chunks": [
+      {
+        "offset": 0,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 418023188,
+        "signatures": [
+          "fd355c7d522bca90178a1e721659c5ca290723c214793721797c18adef514156",
+          "b751b6f8113f5b249944edf533bc416f776dfee18c6b1310e4fd9c0a563984a7",
+          "cb438837e88b974217d11d822b34a560fc0fbf29c81ddba54a75cfe680c301ca"
+        ]
+      },
+      {
+        "offset": 2048,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 485132084,
+        "signatures": [
+          "d28ad224ff2f67265947dd8256707c52157cdc143f12a47de89b6f4daa245be6",
+          "517139d03e2f665572b0318730a575fb47de6f0ccd16165a1d989fbca58bc710",
+          "c383afeaf68c04bb20c2f707d0e173707e94a64832c6a615c557acbb4d1d199a"
+        ]
+      },
+      {
+        "offset": 4096,
+        "queries": 1024,
+        "active_peak_bytes_through_chunk": 485132084,
+        "signatures": [
+          "7ca80e7fd26c0ecac4268ba46581eeee6a0e5e352f07eca273837511b13bd368",
+          "8a3acd56f4ed7c5fde9643308d5e871fec21d54064edb20c8f3af1826a40b043",
+          "3be8f70b8b2c109756b136fffaeaf3712b588bb4d33f658d6cc6cfa6eb64014b"
+        ]
+      }
+    ]
+  },
+  {
+    "prompt": 5377,
+    "ordinary_runs": [
+      {
+        "tokens": 5377,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.33454275,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:39.553+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:39.683+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:39.782+05:30",
+            "processed": 5376,
+            "active": {
+              "value": 101.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 253.88,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 5377,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.335356958,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:45.379+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:45.509+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:45.608+05:30",
+            "processed": 5376,
+            "active": {
+              "value": 101.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 253.88,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 5377,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.336601167,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:51.214+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:51.343+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:51.445+05:30",
+            "processed": 5376,
+            "active": {
+              "value": 101.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 253.88,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      }
+    ],
+    "diagnostic_chunks": []
+  },
+  {
+    "prompt": 5889,
+    "ordinary_runs": [
+      {
+        "tokens": 5889,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.37707875,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:40.139+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:40.269+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:40.410+05:30",
+            "processed": 5888,
+            "active": {
+              "value": 105.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 342.63,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 5889,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.375764708,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:45.967+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:46.095+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:46.237+05:30",
+            "processed": 5888,
+            "active": {
+              "value": 105.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 342.63,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 5889,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.376858084,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:51.803+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:51.933+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:52.075+05:30",
+            "processed": 5888,
+            "active": {
+              "value": 105.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 342.63,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      }
+    ],
+    "diagnostic_chunks": [
+      {
+        "offset": 0,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 418023188,
+        "signatures": [
+          "fd355c7d522bca90178a1e721659c5ca290723c214793721797c18adef514156",
+          "b751b6f8113f5b249944edf533bc416f776dfee18c6b1310e4fd9c0a563984a7",
+          "cb438837e88b974217d11d822b34a560fc0fbf29c81ddba54a75cfe680c301ca"
+        ]
+      },
+      {
+        "offset": 2048,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 431654704,
+        "signatures": [
+          "d28ad224ff2f67265947dd8256707c52157cdc143f12a47de89b6f4daa245be6",
+          "517139d03e2f665572b0318730a575fb47de6f0ccd16165a1d989fbca58bc710",
+          "c383afeaf68c04bb20c2f707d0e173707e94a64832c6a615c557acbb4d1d199a"
+        ]
+      },
+      {
+        "offset": 4096,
+        "queries": 1792,
+        "active_peak_bytes_through_chunk": 431654704,
+        "signatures": [
+          "d28ad224ff2f67265947dd8256707c52157cdc143f12a47de89b6f4daa245be6",
+          "517139d03e2f665572b0318730a575fb47de6f0ccd16165a1d989fbca58bc710",
+          "16fd4512262f2f93721348d0fa343d920a3f8bd068dc672bac94e2fe32792cb1"
+        ]
+      }
+    ]
+  },
+  {
+    "prompt": 6145,
+    "ordinary_runs": [
+      {
+        "tokens": 6145,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.390590042,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:40.758+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:40.889+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:41.053+05:30",
+            "processed": 6144,
+            "active": {
+              "value": 107.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 387.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 494.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 6145,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.401080083,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:46.596+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:46.727+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:46.891+05:30",
+            "processed": 6144,
+            "active": {
+              "value": 107.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 387.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 494.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 6145,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.399142624,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:52.435+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:52.563+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:52.728+05:30",
+            "processed": 6144,
+            "active": {
+              "value": 107.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 387.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 494.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      }
+    ],
+    "diagnostic_chunks": [
+      {
+        "offset": 0,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 418023188,
+        "signatures": [
+          "fd355c7d522bca90178a1e721659c5ca290723c214793721797c18adef514156",
+          "b751b6f8113f5b249944edf533bc416f776dfee18c6b1310e4fd9c0a563984a7",
+          "cb438837e88b974217d11d822b34a560fc0fbf29c81ddba54a75cfe680c301ca"
+        ]
+      },
+      {
+        "offset": 2048,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 431654704,
+        "signatures": [
+          "d28ad224ff2f67265947dd8256707c52157cdc143f12a47de89b6f4daa245be6",
+          "517139d03e2f665572b0318730a575fb47de6f0ccd16165a1d989fbca58bc710",
+          "c383afeaf68c04bb20c2f707d0e173707e94a64832c6a615c557acbb4d1d199a"
+        ]
+      },
+      {
+        "offset": 4096,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 463111984,
+        "signatures": [
+          "d28ad224ff2f67265947dd8256707c52157cdc143f12a47de89b6f4daa245be6",
+          "517139d03e2f665572b0318730a575fb47de6f0ccd16165a1d989fbca58bc710",
+          "16fd4512262f2f93721348d0fa343d920a3f8bd068dc672bac94e2fe32792cb1"
+        ]
+      }
+    ]
+  },
+  {
+    "prompt": 6913,
+    "ordinary_runs": [
+      {
+        "tokens": 6913,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.475389916,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:41.412+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:41.543+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:41.707+05:30",
+            "processed": 6144,
+            "active": {
+              "value": 107.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 387.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 494.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:41.782+05:30",
+            "processed": 6912,
+            "active": {
+              "value": 113.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 205.13,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 494.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 6913,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.4742775,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:47.253+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:47.382+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:47.546+05:30",
+            "processed": 6144,
+            "active": {
+              "value": 107.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 387.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 494.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:47.621+05:30",
+            "processed": 6912,
+            "active": {
+              "value": 113.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 205.13,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 494.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 6913,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.478694834,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:53.089+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:53.220+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:53.387+05:30",
+            "processed": 6144,
+            "active": {
+              "value": 107.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 387.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 494.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:53.462+05:30",
+            "processed": 6912,
+            "active": {
+              "value": 113.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 205.13,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 494.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      }
+    ],
+    "diagnostic_chunks": [
+      {
+        "offset": 0,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 418023188,
+        "signatures": [
+          "fd355c7d522bca90178a1e721659c5ca290723c214793721797c18adef514156",
+          "b751b6f8113f5b249944edf533bc416f776dfee18c6b1310e4fd9c0a563984a7",
+          "cb438837e88b974217d11d822b34a560fc0fbf29c81ddba54a75cfe680c301ca"
+        ]
+      },
+      {
+        "offset": 2048,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 431654704,
+        "signatures": [
+          "d28ad224ff2f67265947dd8256707c52157cdc143f12a47de89b6f4daa245be6",
+          "517139d03e2f665572b0318730a575fb47de6f0ccd16165a1d989fbca58bc710",
+          "c383afeaf68c04bb20c2f707d0e173707e94a64832c6a615c557acbb4d1d199a"
+        ]
+      },
+      {
+        "offset": 4096,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 465209140,
+        "signatures": [
+          "d28ad224ff2f67265947dd8256707c52157cdc143f12a47de89b6f4daa245be6",
+          "517139d03e2f665572b0318730a575fb47de6f0ccd16165a1d989fbca58bc710",
+          "16fd4512262f2f93721348d0fa343d920a3f8bd068dc672bac94e2fe32792cb1"
+        ]
+      },
+      {
+        "offset": 6144,
+        "queries": 768,
+        "active_peak_bytes_through_chunk": 465209140,
+        "signatures": [
+          "7ca80e7fd26c0ecac4268ba46581eeee6a0e5e352f07eca273837511b13bd368",
+          "8a3acd56f4ed7c5fde9643308d5e871fec21d54064edb20c8f3af1826a40b043",
+          "3be8f70b8b2c109756b136fffaeaf3712b588bb4d33f658d6cc6cfa6eb64014b"
+        ]
+      }
+    ]
+  },
+  {
+    "prompt": 7937,
+    "ordinary_runs": [
+      {
+        "tokens": 7937,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.575728625,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:42.140+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:42.269+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:42.435+05:30",
+            "processed": 6144,
+            "active": {
+              "value": 107.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 387.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 494.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:42.607+05:30",
+            "processed": 7936,
+            "active": {
+              "value": 121.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 358.63,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 494.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 7937,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.56529725,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:47.975+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:48.104+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:48.268+05:30",
+            "processed": 6144,
+            "active": {
+              "value": 107.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 387.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 494.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:48.442+05:30",
+            "processed": 7936,
+            "active": {
+              "value": 121.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 358.63,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 494.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      },
+      {
+        "tokens": 7937,
+        "context": 8192,
+        "runtime": "Ollama 0.40.19 / MLX 0.32.5",
+        "tracing": false,
+        "prefill_seconds": 0.570893875,
+        "prefill": [
+          {
+            "timestamp": "2026-12-07T18:19:53.824+05:30",
+            "processed": 2048,
+            "active": {
+              "value": 75.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 323.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 398.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:53.953+05:30",
+            "processed": 4096,
+            "active": {
+              "value": 91.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 371.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 462.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:54.117+05:30",
+            "processed": 6144,
+            "active": {
+              "value": 107.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 387.01,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 494.66,
+              "unit": "MiB"
+            }
+          },
+          {
+            "timestamp": "2026-12-07T18:19:54.289+05:30",
+            "processed": 7936,
+            "active": {
+              "value": 121.65,
+              "unit": "MiB"
+            },
+            "cache": {
+              "value": 358.63,
+              "unit": "MiB"
+            },
+            "peak": {
+              "value": 494.66,
+              "unit": "MiB"
+            }
+          }
+        ]
+      }
+    ],
+    "diagnostic_chunks": [
+      {
+        "offset": 0,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 418023188,
+        "signatures": [
+          "fd355c7d522bca90178a1e721659c5ca290723c214793721797c18adef514156",
+          "b751b6f8113f5b249944edf533bc416f776dfee18c6b1310e4fd9c0a563984a7",
+          "cb438837e88b974217d11d822b34a560fc0fbf29c81ddba54a75cfe680c301ca"
+        ]
+      },
+      {
+        "offset": 2048,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 431654704,
+        "signatures": [
+          "d28ad224ff2f67265947dd8256707c52157cdc143f12a47de89b6f4daa245be6",
+          "517139d03e2f665572b0318730a575fb47de6f0ccd16165a1d989fbca58bc710",
+          "c383afeaf68c04bb20c2f707d0e173707e94a64832c6a615c557acbb4d1d199a"
+        ]
+      },
+      {
+        "offset": 4096,
+        "queries": 2048,
+        "active_peak_bytes_through_chunk": 490374964,
+        "signatures": [
+          "d28ad224ff2f67265947dd8256707c52157cdc143f12a47de89b6f4daa245be6",
+          "517139d03e2f665572b0318730a575fb47de6f0ccd16165a1d989fbca58bc710",
+          "16fd4512262f2f93721348d0fa343d920a3f8bd068dc672bac94e2fe32792cb1"
+        ]
+      },
+      {
+        "offset": 6144,
+        "queries": 1792,
+        "active_peak_bytes_through_chunk": 490374964,
+        "signatures": [
+          "d28ad224ff2f67265947dd8256707c52157cdc143f12a47de89b6f4daa245be6",
+          "517139d03e2f665572b0318730a575fb47de6f0ccd16165a1d989fbca58bc710",
+          "16fd4512262f2f93721348d0fa343d920a3f8bd068dc672bac94e2fe32792cb1"
+        ]
+      }
+    ]
+  }
+]

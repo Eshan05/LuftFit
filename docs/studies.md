@@ -74,6 +74,17 @@ threshold. Median absolute error of the scheduler-queue scenario improved from
 14.4% to 2.5%. Seven estimates got closer. Underestimates greater than 1% rose
 from one to three, including synthetic Llama cases.
 
+The [native Qwen3 plan experiment](../results/qwen3-plan/report.md) then
+generated allocation schedules from runtime traces. It matched all ten
+accepted workloads on a second held-out geometry at the log's display
+precision. Two tail shapes remained unsupported.
+
+The [ten-architecture sweep](../results/architecture-sweep/report.md) ran
+20 held-out single-chunk workloads, with forecasts for ten. Median absolute
+error was 6.72% where it issued a forecast. The largest underestimate was 35.0%,
+and paired native runs showed that the observer could lower the measured MoE
+peak substantially.
+
 ## SmolLM2 decode cache
 
 In a [phase-p95 experiment](../results/validation/phase-p95.json), prefill and

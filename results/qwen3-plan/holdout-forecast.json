@@ -1,0 +1,316 @@
+{
+  "frozen_at": "2026-12-07T12:49:22.769678+00:00",
+  "scope": "Synthetic Qwen3 NVFP4 with MXFP8 K/V and down projections. One cold text request. Ollama 0.40.19 / MLX 0.32.5, Apple M5 10-core GPU. Default 40 operation / 40 Mi elements limits. Context 8192, one output token. Active prefill peak through last chunk.",
+  "plan_sha256": "c9befab0d030c82c05ef697d2089c4b89f43af9ad07b6066532927a3d61f030a",
+  "holdout": {
+    "config": {
+      "hidden_size": 896,
+      "num_hidden_layers": 8,
+      "intermediate_size": 2304,
+      "num_attention_heads": 8,
+      "num_key_value_heads": 2,
+      "rms_norm_eps": 1e-05,
+      "head_dim": 128,
+      "vocab_size": 8192,
+      "max_position_embeddings": 8192,
+      "tie_word_embeddings": true,
+      "rope_theta": 10000.0,
+      "torch_dtype": "bfloat16",
+      "model_type": "qwen3",
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "eos_token_id": 256,
+      "bos_token_id": 257
+    },
+    "weight_bytes": 62367488,
+    "aligned_weight_bytes": 62539520,
+    "projections": {
+      "down_proj": "mxfp8",
+      "gate_proj": "nvfp4",
+      "up_proj": "nvfp4",
+      "k_proj": "mxfp8",
+      "o_proj": "nvfp4",
+      "q_proj": "nvfp4",
+      "v_proj": "mxfp8"
+    },
+    "manifest_sha256": "41cae4bbcc26a735a6d5ad40f3ea4df5139b9ffb93e13a18b3ce1b27e32a4b91"
+  },
+  "source_sha256": {
+    "manual_replay": "efaf2c9d0a7da9ff53762b0a7af031b98d13a77f9848a2e08efda2d319b2a903",
+    "storage_floor": "07c6aab758c3224c2e0c982a3298875ff66596a85eaed32280520f7c05d4072e",
+    "generated_replay": "11e154830fca4e7eebc89a0fba6d646c4595a867f36d69754042da251b76ac56"
+  },
+  "runs_per_prompt": 3,
+  "budget_grid_mib": [
+    384,
+    400,
+    416,
+    432,
+    448,
+    464,
+    480,
+    496,
+    512
+  ],
+  "score_rule": "Compare each predicted peak to the maximum of three tracing-off trials. Exclude abstentions from paired error but report their coverage. Record >1% underestimates and false fit calls on the fixed budget grid. An unexpected allocated-buffer or kernel dispatch signature on a supported chunk is a failed eligibility call even if the peak is close.",
+  "promotion_rule": "Keep current default until an exporter-derived plan covers the same workloads, passes signature checks, and is no worse on paired peak error and false fit calls.",
+  "rows": [
+    {
+      "prompt": 2049,
+      "storage_floor_bytes": 79144704,
+      "manual_peak_bytes": 434620160,
+      "generated": {
+        "peak_bytes": 418023196,
+        "lower_schedule_peak_bytes": 398092048,
+        "chunks": [
+          {
+            "offset": 0,
+            "queries": 2048,
+            "mode": "first",
+            "lower_observed_schedule": 398092048,
+            "upper_observed_schedule": 418023196
+          }
+        ]
+      }
+    },
+    {
+      "prompt": 2817,
+      "storage_floor_bytes": 85436160,
+      "manual_peak_bytes": 434620160,
+      "generated": {
+        "peak_bytes": 418023196,
+        "lower_schedule_peak_bytes": 398092048,
+        "chunks": [
+          {
+            "offset": 0,
+            "queries": 2048,
+            "mode": "first",
+            "lower_observed_schedule": 398092048,
+            "upper_observed_schedule": 418023196
+          },
+          {
+            "offset": 2048,
+            "queries": 768,
+            "mode": "short",
+            "lower_observed_schedule": 189622032,
+            "upper_observed_schedule": 242579252
+          }
+        ]
+      }
+    },
+    {
+      "prompt": 4097,
+      "storage_floor_bytes": 95921920,
+      "manual_peak_bytes": 484951808,
+      "generated": {
+        "peak_bytes": 485132084,
+        "lower_schedule_peak_bytes": 420636432,
+        "chunks": [
+          {
+            "offset": 0,
+            "queries": 2048,
+            "mode": "first",
+            "lower_observed_schedule": 398092048,
+            "upper_observed_schedule": 418023196
+          },
+          {
+            "offset": 2048,
+            "queries": 2048,
+            "mode": "long",
+            "lower_observed_schedule": 420636432,
+            "upper_observed_schedule": 485132084
+          }
+        ]
+      }
+    },
+    {
+      "prompt": 5120,
+      "storage_floor_bytes": 104310528,
+      "manual_peak_bytes": 484951808,
+      "generated": null,
+      "unsupported": "Unobserved alignment for an allocation rule: 1023 queries"
+    },
+    {
+      "prompt": 5121,
+      "storage_floor_bytes": 104310528,
+      "manual_peak_bytes": 484951808,
+      "generated": {
+        "peak_bytes": 485132084,
+        "lower_schedule_peak_bytes": 420636432,
+        "chunks": [
+          {
+            "offset": 0,
+            "queries": 2048,
+            "mode": "first",
+            "lower_observed_schedule": 398092048,
+            "upper_observed_schedule": 418023196
+          },
+          {
+            "offset": 2048,
+            "queries": 2048,
+            "mode": "long",
+            "lower_observed_schedule": 420636432,
+            "upper_observed_schedule": 485132084
+          },
+          {
+            "offset": 4096,
+            "queries": 1024,
+            "mode": "short",
+            "lower_observed_schedule": 243164944,
+            "upper_observed_schedule": 314472244
+          }
+        ]
+      }
+    },
+    {
+      "prompt": 5377,
+      "storage_floor_bytes": 106407680,
+      "manual_peak_bytes": 484951808,
+      "generated": null,
+      "unsupported": "Unobserved prefill shape: offset 4096, queries 1280"
+    },
+    {
+      "prompt": 5889,
+      "storage_floor_bytes": 110601984,
+      "manual_peak_bytes": 484951808,
+      "generated": {
+        "peak_bytes": 485132084,
+        "lower_schedule_peak_bytes": 420636432,
+        "chunks": [
+          {
+            "offset": 0,
+            "queries": 2048,
+            "mode": "first",
+            "lower_observed_schedule": 398092048,
+            "upper_observed_schedule": 418023196
+          },
+          {
+            "offset": 2048,
+            "queries": 2048,
+            "mode": "long",
+            "lower_observed_schedule": 420636432,
+            "upper_observed_schedule": 485132084
+          },
+          {
+            "offset": 4096,
+            "queries": 1792,
+            "mode": "long",
+            "lower_observed_schedule": 408905488,
+            "upper_observed_schedule": 470058804
+          }
+        ]
+      }
+    },
+    {
+      "prompt": 6145,
+      "storage_floor_bytes": 112699136,
+      "manual_peak_bytes": 518506240,
+      "generated": {
+        "peak_bytes": 518686516,
+        "lower_schedule_peak_bytes": 449996560,
+        "chunks": [
+          {
+            "offset": 0,
+            "queries": 2048,
+            "mode": "first",
+            "lower_observed_schedule": 398092048,
+            "upper_observed_schedule": 418023196
+          },
+          {
+            "offset": 2048,
+            "queries": 2048,
+            "mode": "long",
+            "lower_observed_schedule": 420636432,
+            "upper_observed_schedule": 485132084
+          },
+          {
+            "offset": 4096,
+            "queries": 2048,
+            "mode": "long",
+            "lower_observed_schedule": 449996560,
+            "upper_observed_schedule": 518686516
+          }
+        ]
+      }
+    },
+    {
+      "prompt": 6913,
+      "storage_floor_bytes": 118990592,
+      "manual_peak_bytes": 518506240,
+      "generated": {
+        "peak_bytes": 518686516,
+        "lower_schedule_peak_bytes": 449996560,
+        "chunks": [
+          {
+            "offset": 0,
+            "queries": 2048,
+            "mode": "first",
+            "lower_observed_schedule": 398092048,
+            "upper_observed_schedule": 418023196
+          },
+          {
+            "offset": 2048,
+            "queries": 2048,
+            "mode": "long",
+            "lower_observed_schedule": 420636432,
+            "upper_observed_schedule": 485132084
+          },
+          {
+            "offset": 4096,
+            "queries": 2048,
+            "mode": "long",
+            "lower_observed_schedule": 449996560,
+            "upper_observed_schedule": 518686516
+          },
+          {
+            "offset": 6144,
+            "queries": 768,
+            "mode": "short",
+            "lower_observed_schedule": 239953680,
+            "upper_observed_schedule": 303396660
+          }
+        ]
+      }
+    },
+    {
+      "prompt": 7937,
+      "storage_floor_bytes": 127379200,
+      "manual_peak_bytes": 518506240,
+      "generated": {
+        "peak_bytes": 518686516,
+        "lower_schedule_peak_bytes": 449996560,
+        "chunks": [
+          {
+            "offset": 0,
+            "queries": 2048,
+            "mode": "first",
+            "lower_observed_schedule": 398092048,
+            "upper_observed_schedule": 418023196
+          },
+          {
+            "offset": 2048,
+            "queries": 2048,
+            "mode": "long",
+            "lower_observed_schedule": 420636432,
+            "upper_observed_schedule": 485132084
+          },
+          {
+            "offset": 4096,
+            "queries": 2048,
+            "mode": "long",
+            "lower_observed_schedule": 449996560,
+            "upper_observed_schedule": 518686516
+          },
+          {
+            "offset": 6144,
+            "queries": 1792,
+            "mode": "long",
+            "lower_observed_schedule": 438265616,
+            "upper_observed_schedule": 503613236
+          }
+        ]
+      }
+    }
+  ]
+}

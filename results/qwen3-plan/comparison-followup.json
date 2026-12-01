@@ -1,0 +1,143 @@
+{
+  "total_workloads": 12,
+  "paired_workloads": 10,
+  "unexpected_workloads": 0,
+  "scores": {
+    "generated_peak_bytes": {
+      "median_absolute_error_pct": 0.0005727735962191005,
+      "maximum_absolute_error_mib": 0.0027839660644985997,
+      "underestimates_over_1_pct": 0,
+      "false_fits": 0,
+      "false_exclusions": 0,
+      "budget_comparisons": 90
+    },
+    "manual_peak_bytes": {
+      "median_absolute_error_pct": 0.01390353358707852,
+      "maximum_absolute_error_mib": 15.932421874999989,
+      "underestimates_over_1_pct": 0,
+      "false_fits": 0,
+      "false_exclusions": 4,
+      "budget_comparisons": 90
+    },
+    "storage_floor_bytes": {
+      "median_absolute_error_pct": 78.20220942559769,
+      "maximum_absolute_error_mib": 402.07539062499995,
+      "underestimates_over_1_pct": 10,
+      "false_fits": 60,
+      "false_exclusions": 0,
+      "budget_comparisons": 90
+    }
+  },
+  "rows": [
+    {
+      "prompt": 2049,
+      "observed_min_bytes": 442551500.8,
+      "observed_max_bytes": 442551500.8,
+      "manual_peak_bytes": 459257856,
+      "storage_floor_bytes": 88053760,
+      "generated_peak_bytes": 442554396,
+      "unexpected_chunks": []
+    },
+    {
+      "prompt": 2561,
+      "observed_min_bytes": 442551500.8,
+      "observed_max_bytes": 442551500.8,
+      "manual_peak_bytes": 459257856,
+      "storage_floor_bytes": 92248064,
+      "generated_peak_bytes": 442554396,
+      "unexpected_chunks": []
+    },
+    {
+      "prompt": 2817,
+      "observed_min_bytes": 442551500.8,
+      "observed_max_bytes": 442551500.8,
+      "manual_peak_bytes": 459257856,
+      "storage_floor_bytes": 94345216,
+      "generated_peak_bytes": 442554396,
+      "unexpected_chunks": []
+    },
+    {
+      "prompt": 3073,
+      "observed_min_bytes": 442551500.8,
+      "observed_max_bytes": 442551500.8,
+      "manual_peak_bytes": 459257856,
+      "storage_floor_bytes": 96442368,
+      "generated_peak_bytes": 442554396,
+      "unexpected_chunks": []
+    },
+    {
+      "prompt": 4097,
+      "observed_min_bytes": 509660364.8,
+      "observed_max_bytes": 509660364.8,
+      "manual_peak_bytes": 509589504,
+      "storage_floor_bytes": 104830976,
+      "generated_peak_bytes": 509663284,
+      "unexpected_chunks": []
+    },
+    {
+      "prompt": 4865,
+      "observed_min_bytes": 509660364.8,
+      "observed_max_bytes": 509660364.8,
+      "manual_peak_bytes": 509589504,
+      "storage_floor_bytes": 111122432,
+      "generated_peak_bytes": 509663284,
+      "unexpected_chunks": []
+    },
+    {
+      "prompt": 5120,
+      "observed_min_bytes": 509660364.8,
+      "observed_max_bytes": 509660364.8,
+      "manual_peak_bytes": 509589504,
+      "storage_floor_bytes": 113219584,
+      "unsupported": "Unobserved alignment for an allocation rule: 1023 queries"
+    },
+    {
+      "prompt": 5377,
+      "observed_min_bytes": 509660364.8,
+      "observed_max_bytes": 509660364.8,
+      "manual_peak_bytes": 509589504,
+      "storage_floor_bytes": 115316736,
+      "unsupported": "Unobserved prefill shape: offset 4096, queries 1280"
+    },
+    {
+      "prompt": 5889,
+      "observed_min_bytes": 509660364.8,
+      "observed_max_bytes": 509660364.8,
+      "manual_peak_bytes": 509589504,
+      "storage_floor_bytes": 119511040,
+      "generated_peak_bytes": 509663284,
+      "unexpected_chunks": []
+    },
+    {
+      "prompt": 6145,
+      "observed_min_bytes": 543214796.8,
+      "observed_max_bytes": 543214796.8,
+      "manual_peak_bytes": 543143936,
+      "storage_floor_bytes": 121608192,
+      "generated_peak_bytes": 543217716,
+      "unexpected_chunks": []
+    },
+    {
+      "prompt": 6913,
+      "observed_min_bytes": 543214796.8,
+      "observed_max_bytes": 543214796.8,
+      "manual_peak_bytes": 543143936,
+      "storage_floor_bytes": 127899648,
+      "generated_peak_bytes": 543217716,
+      "unexpected_chunks": []
+    },
+    {
+      "prompt": 7937,
+      "observed_min_bytes": 543214796.8,
+      "observed_max_bytes": 543214796.8,
+      "manual_peak_bytes": 543143936,
+      "storage_floor_bytes": 136288256,
+      "generated_peak_bytes": 543217716,
+      "unexpected_chunks": []
+    }
+  ],
+  "allocator_check": {
+    "events": 2052,
+    "prefill_peak_bytes": 442250804
+  }
+}
