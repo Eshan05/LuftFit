@@ -5,11 +5,16 @@ from dataclasses import dataclass
 from itertools import chain, repeat
 import json
 from pathlib import Path
-from typing import Iterator
+from typing import Iterator, NamedTuple
 
 from .mlx_allocator import MetalBufferPool
 from .mlx_kv import CACHE_STEP, KVLayout, cache_capacity_after_update
 from .mlx_prefill import ATTENTION_PATHS
+
+try:
+    from ._mlx_replay import replay as _native_replay
+except ImportError:
+    _native_replay = None
 
 
 @dataclass(frozen=True)
@@ -58,77 +63,106 @@ def _layout(config: dict) -> tuple[dict, KVLayout]:
     return config, layout
 
 
-def _run_schedule(config, layout, weights, batch, forwards, attention, probes, page_size, deferred, prompt_seed):
-    pool = MetalBufferPool(page_size)
-    cache = [None] * layout.layers
-    weight_phase = {"active_peak_bytes": weights, "managed_peak_bytes": weights}
-    phases = {"startup": weight_phase}
-    phase = "prefill"
+class StorageStep(NamedTuple):
+    # The native replay consumes this tuple in field order.
+    decode: bool
+    clear_before: bool
+    grows: bool
+    copy_on_deferred_release: bool
+    hidden: int
+    query: int
+    kv_projection: int
+    intermediate: int
+    mask: int
+    scratch: int
+    cache: int
+    split: int
+    padding: int
+    logits: int
+
+
+def _storage_steps(config, layout, batch, forwards, attention, probes, prompt_seed):
+    """Resolve model dimensions and cache rules before either replay loop."""
     old_capacity = 0
     kv_row = 2 * batch * layout.kv_heads * layout.head_dim
-
-    def finish_phase():
-        phases[phase] = {
-            "active_peak_bytes": weights + pool.peak_live_bytes,
-            "managed_peak_bytes": weights + pool.peak_managed_bytes,
-            "reusable_bytes_at_end": pool.reusable_bytes,
-        }
-
     for forward in forwards:
-        if forward.phase != phase:
-            finish_phase()
-        if forward.clear_before:
-            pool.clear()
-        if forward.phase != phase:
-            pool.reset_peaks()
-            phase = forward.phase
-
         tokens = batch * forward.queries
-        hidden = 2 * tokens * config["hidden_size"]
         query = 2 * tokens * layout.query_heads * layout.head_dim
-        kv_projection = kv_row * forward.queries
-        intermediate = 2 * tokens * config["intermediate_size"]
         generating = forward.offset >= prompt_seed
-        mask = [] if layout.layers == 1 and not generating else [pool.allocate(tokens * forward.keys)]
-        residual = pool.allocate(hidden)
         grows = forward.capacity > old_capacity
-        # A batched slice write can lose donation while a prior reader keeps a view.
-        copies = deferred and forward.queries == 1 and old_capacity and not grows
         scratch = probes.get((forward.queries, forward.keys))
         if scratch is None:
             score = 2 * tokens * layout.query_heads * forward.keys if attention == "materialized" else 0
             scratch = query + score
+        padding_rows = ((forward.queries + CACHE_STEP - 1) // CACHE_STEP) * CACHE_STEP
+        yield StorageStep(
+            decode=forward.phase == "decode", clear_before=forward.clear_before, grows=grows,
+            # A batched slice write can lose donation while a prior reader keeps a view.
+            copy_on_deferred_release=forward.queries == 1 and old_capacity > 0 and not grows,
+            hidden=2 * tokens * config["hidden_size"], query=query, kv_projection=kv_row * forward.queries,
+            intermediate=2 * tokens * config["intermediate_size"],
+            mask=tokens * forward.keys if layout.layers != 1 or generating else 0,
+            scratch=scratch, cache=forward.capacity * kv_row,
+            split=old_capacity * kv_row if forward.split else 0,
+            padding=padding_rows * kv_row if grows and old_capacity else 0,
+            logits=2 * tokens * config["vocab_size"] if generating else 0,
+        )
+        old_capacity = forward.capacity
+
+
+def _run_schedule(layers, steps, page_size, deferred):
+    pool = MetalBufferPool(page_size)
+    cache = [None] * layers
+    peaks = [None, None]
+    decode = False
+
+    def finish_phase():
+        peaks[decode] = pool.peak_live_bytes, pool.peak_managed_bytes, pool.reusable_bytes
+
+    for step in steps:
+        if step.decode != decode:
+            finish_phase()
+        if step.clear_before:
+            pool.clear()
+        if step.decode != decode:
+            pool.reset_peaks()
+            decode = step.decode
+
+        mask = [pool.allocate(step.mask)] if step.mask else []
+        residual = pool.allocate(step.hidden)
+        replace_cache = step.grows or (deferred and step.copy_on_deferred_release)
         retired = []
         for layer, source in enumerate(cache):
             # Prefill evaluates the cache, so the last layer only needs to
             # reach its K/V write. Priming and decode also need the logits.
-            cache_only = not generating and layer == layout.layers - 1
-            projection_sizes = (hidden, kv_projection, kv_projection)
+            cache_only = not step.logits and layer == layers - 1
+            projection_sizes = (step.hidden, step.kv_projection, step.kv_projection)
             if not cache_only:
-                projection_sizes += (query,)
+                projection_sizes += (step.query,)
             projections = [pool.allocate(size) for size in projection_sizes]
             old = []
-            if forward.split:
+            if step.split:
                 old.extend(source)
-                source = [pool.allocate(old_capacity * kv_row) for _ in range(2)]
-            if grows or copies:
+                source = [pool.allocate(step.split) for _ in range(2)]
+            if replace_cache:
                 if source is not None:
                     old.extend(source)
-                padding = [pool.allocate(kv_row * ((forward.queries + CACHE_STEP - 1) // CACHE_STEP)
-                                         * CACHE_STEP) for _ in range(2)] if grows and source is not None else []
-                cache[layer] = [pool.allocate(forward.capacity * kv_row) for _ in range(2)]
+                padding = [pool.allocate(step.padding) for _ in range(2)] if step.padding else []
+                cache[layer] = [pool.allocate(step.cache) for _ in range(2)]
                 for item in padding:
                     pool.recycle(item)
             else:
                 cache[layer] = source
             if not cache_only:
                 # Scratch includes the attention output and excludes its inputs.
-                projections.extend((pool.allocate(scratch), residual))
-                residual = pool.allocate(hidden)
+                projections.extend((pool.allocate(step.scratch), residual))
+                residual = pool.allocate(step.hidden)
             for item in projections:
                 pool.recycle(item)
             if not cache_only:
-                mlp = [pool.allocate(size) for size in (hidden, intermediate, intermediate, intermediate, hidden)]
+                mlp = [pool.allocate(size) for size in (
+                    step.hidden, step.intermediate, step.intermediate, step.intermediate, step.hidden,
+                )]
                 for item in mlp:
                     pool.recycle(item)
             if deferred:
@@ -136,16 +170,37 @@ def _run_schedule(config, layout, weights, batch, forwards, attention, probes, p
             else:
                 for item in old:
                     pool.recycle(item)
-        if generating:
-            logits = pool.allocate(2 * tokens * config["vocab_size"])
-            logprobs = pool.allocate(2 * tokens * config["vocab_size"])
+        if step.logits:
+            logits = pool.allocate(step.logits)
+            logprobs = pool.allocate(step.logits)
             pool.recycle(logits)
             pool.recycle(logprobs)
         for item in (*mask, residual, *retired):
             pool.recycle(item)
-        old_capacity = forward.capacity
     finish_phase()
-    return phases
+    return peaks
+
+
+def _scenarios(weights, layers, steps, page_size):
+    peaks = NotImplemented
+    if _native_replay is not None:
+        try:
+            peaks = _native_replay(layers, page_size, steps)
+        except OverflowError:
+            # The reference can replay sizes outside the native integer range.
+            pass
+    if peaks is NotImplemented:
+        peaks = [_run_schedule(layers, steps, page_size, deferred) for deferred in (False, True)]
+
+    scenarios = {}
+    phases_to_report = ("prefill", "decode") if steps[-1].decode else ("prefill",)
+    for name, phase_peaks in zip(("per_layer_release", "per_forward_release"), peaks, strict=True):
+        phases = {"startup": {"active_peak_bytes": weights, "managed_peak_bytes": weights}}
+        for phase, (live, managed, reusable) in zip(phases_to_report, phase_peaks):
+            phases[phase] = {"active_peak_bytes": weights + live, "managed_peak_bytes": weights + managed,
+                             "reusable_bytes_at_end": reusable}
+        scenarios[name] = phases
+    return scenarios
 
 
 def estimate(config: dict, weights: int, *, prompt: int, output: int, batch: int = 1,
@@ -158,6 +213,10 @@ def estimate(config: dict, weights: int, *, prompt: int, output: int, batch: int
     probes = attention_probes or {}
     if any(size < 1 for size in probes.values()):
         raise ValueError("Attention probe bytes must be positive")
+    if page_size < 1:
+        raise ValueError("Page size must be positive")
+    steps = tuple(_storage_steps(config, layout, batch, schedule(prompt, output, prefill_step, clear_after_prefill),
+                                 attention, probes, prompt - 1))
     row = 4 * batch * layout.layers * layout.kv_heads * layout.head_dim
     return {
         "runtime": "MLX-LM 0.32.2 dense BF16 BatchGenerator",
@@ -168,12 +227,7 @@ def estimate(config: dict, weights: int, *, prompt: int, output: int, batch: int
             "startup": weights, "prefill": weights + (prompt + 1) * row,
             **({"decode": weights + (prompt + output) * row} if output > 1 else {}),
         },
-        "scenarios": {
-            name: _run_schedule(config, layout, weights, batch,
-                                schedule(prompt, output, prefill_step, clear_after_prefill),
-                                attention, probes, page_size, deferred, prompt - 1)
-            for name, deferred in (("per_layer_release", False), ("per_forward_release", True))
-        },
+        "scenarios": _scenarios(weights, layout.layers, steps, page_size),
     }
 
 

@@ -9,4 +9,7 @@ results/raw/
 .mypy_cache/
 .ruff_cache/
 *.egg-info/
+*.so
+*.pyd
+build/
 results/*.log

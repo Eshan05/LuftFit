@@ -1,5 +1,6 @@
 import pytest
 
+from luftfit import mlx_peak
 from luftfit.mlx_peak import estimate, schedule
 from luftfit.mlx_peak_probe import load_probes, signature
 
@@ -43,3 +44,34 @@ def test_probe_geometry_and_config_must_match():
         load_probes(data, CONFIG, 2)
     with pytest.raises(ValueError, match="unquantized"):
         estimate(CONFIG | {"quantization": {"bits": 4}}, 1024, prompt=512, output=4)
+
+
+@pytest.mark.parametrize(("layers", "settings"), [
+    (1, {"prompt": 1, "output": 1}),
+    (1, {"prompt": 17, "output": 2, "prefill_step": 8, "attention": "materialized", "page_size": 1000}),
+    (4, {"prompt": 512, "output": 520, "prefill_step": 256, "clear_after_prefill": True}),
+    (2, {"prompt": 1026, "output": 3, "batch": 2, "attention": "fused",
+         "attention_probes": {(512, 1024): 128 << 20}}),
+])
+def test_native_replay_matches_python(monkeypatch, layers, settings):
+    native = pytest.importorskip("luftfit._mlx_replay").replay
+    config = CONFIG | {"num_hidden_layers": layers}
+
+    def require_native(*args):
+        result = native(*args)
+        assert result is not NotImplemented
+        return result
+
+    monkeypatch.setattr(mlx_peak, "_native_replay", require_native)
+    observed = estimate(config, 1 << 20, **settings)
+    monkeypatch.setattr(mlx_peak, "_native_replay", None)
+    assert observed == estimate(config, 1 << 20, **settings)
+
+
+@pytest.mark.parametrize("scratch", [1 << 60, 1 << 70])
+def test_native_replay_falls_back_for_large_integers(monkeypatch, scratch):
+    pytest.importorskip("luftfit._mlx_replay")
+    settings = {"prompt": 513, "output": 2, "attention_probes": {(512, 512): scratch}}
+    observed = estimate(CONFIG, 1 << 20, **settings)
+    monkeypatch.setattr(mlx_peak, "_native_replay", None)
+    assert observed == estimate(CONFIG, 1 << 20, **settings)

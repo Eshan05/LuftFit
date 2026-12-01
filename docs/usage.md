@@ -153,6 +153,19 @@ require local verification. The traffic figures are relative work proxies
 for first response and decode throughput. Candidates with unknown quality
 are compared within their own weight and KV format.
 
+The dense BF16 peak estimator and optimizer use the optional CPU-only C++
+replay when the extension is installed. With a C++ compiler available, install
+from the checkout and check that the extension imports.
+
+```bash
+uv run --no-project --python 3.12 --with-editable . python -c 'from luftfit import _mlx_replay'
+```
+
+Run either planner in the same environment. The Python replay runs when the
+extension is unavailable or a forecast needs larger integers than the native
+replay supports. Both paths use the same schedule and tensor sizes and produce
+the same forecast JSON.
+
 Set local `checkpoint` paths and add `--verify --trials 3` to run only the
 shortlist. Use `--freeze` to save the selection before starting any measurements.
 The verified frontier covers measured budget fits among those candidates.
