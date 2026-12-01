@@ -76,6 +76,7 @@ The studies below ran locally. Each row links the setup, comparison, and limits.
 | [SmolLM2 4-bit weights](docs/studies.md#weight-quantization) | Under illustrative peak and p95 limits, the largest passing prompt rose from 2,050 to 6,146 tokens on the test grid. The BF16 forecast minus weight savings gave the same limit. |
 | [Quantized KV](docs/studies.md#quantized-kv) | Five synthetic MLX-LM cases matched predicted cache capacity, conversion sizes, and largest attention-score tensors. |
 | [Synthetic Qwen2-MoE](docs/studies.md#moe-routing) | Routing four experts instead of two raised process peaks by 21–47 MiB at fixed weight and KV sizes. Replay had 5.3% median peak error on eight cases. |
+| [First-response range pilots](docs/studies.md#first-response-range-pilots) | The ranges covered the slowest run in **6/6** Qwen2-MoE cases, **1/2** Gemma-style hybrid cases, **8/8** dense retests, and **1/3** separate dense cases. |
 | [Runner footprint](docs/studies.md#runner-footprint-and-initialization) | On SmolLM2, active-plus-reusable replay had 0.9% median error against sampled allocator memory and 4.5% against process peak, with two false fits. |
 
 ![SmolLM2 runner footprint exceeds 1 GiB at 4,096 tokens while the allocator forecast still comes in below the budget](results/validation/smollm2-budget.png)

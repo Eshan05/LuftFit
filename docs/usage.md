@@ -129,6 +129,67 @@ control and `kv_bits` on the quantized case. The quantized case uses stock
 MLX-LM single-request generation. Batched cases use equal-length requests
 under `BatchGenerator`. [Measured SmolLM2 sweep](../results/configurations/report.md).
 
+### Check operational fit from saved trials
+
+Apply new memory and speed limits to a saved `mlx_configurations --measure`
+or `mlx_optimize --verify` report. Optimizer archives can include the measured
+complement as well as the shortlist. From the repository root, score the
+saved SmolLM2 sweep with a 900 MiB budget, a 300 ms first-response limit, and a
+minimum decode speed of 200 tokens/s.
+
+```bash
+PYTHONPATH=src python3 -m luftfit.operational_fit results/configurations/measurements.json \
+  --budget-mib 900 --max-first-response-seconds 0.3 --min-decode-tokens-per-second 200
+```
+
+Every saved trial must generate the requested output and meet all three limits.
+The evaluator uses the largest peak process footprint, the slowest first
+response, and the lowest decode speed. First-response time begins after
+model loading. In a batch it measures the first response in the batch, and
+decode throughput is aggregate tokens/s. A case with insufficient evidence,
+such as a one-token response with no decode phase, stays unverified.
+
+`longest_passing_contexts` lists the largest **tested** prompt plus output
+for each batch size and output length with a passing trial set. For the example
+above, `shorter-context` passes at 3,200 total tokens. The 6,272-token
+`affine4-weights` case meets the memory limit and misses the response-time limit.
+The command reads saved profiles without loading checkpoints.
+
+### Forecast responsiveness before downloading weights
+
+The experimental `mlx_operational_forecast` command accepts a checkpoint
+`config.json` and forecasts time to first token and aggregate decode speed
+for unquantized BF16 or FP16 dense Llama and Qwen2/3 models. It times synthetic
+layers using the same MLX-LM `BatchGenerator` path as the profiler. For deeper
+models it measures two and four layers, then extrapolates to the configured
+depth. Use calibration from the same chip, macOS version, dtype and runtime.
+
+For example, calibrate on the Qwen3 fixture config at two prompt lengths.
+An existing checkpoint file is unnecessary for either command.
+
+```bash
+PYTHONPATH=src python3 -m luftfit.mlx_operational_forecast calibrate \
+  --config results/optimizer/heldout-qwen3/config.json \
+  --prompt 1537 --prompt 6145 --output 64 > calibration.json
+
+PYTHONPATH=src python3 -m luftfit.mlx_operational_forecast forecast \
+  --config results/configurations/metadata/bf16.json --calibration calibration.json \
+  --prompt 2049 --prompt 4609 --prompt 6657 --output 64 \
+  --max-first-response-seconds 0.3 --min-decode-tokens-per-second 200
+```
+
+Each range contains the low, central and high estimate. A case meets the
+forecast limits when its slowest estimated first token and lowest estimated
+decode speed both pass. A range that straddles a limit leaves the decision
+uncertain. The report gives the largest forecast passing prompt on the
+supplied grid for each chunk size. `--probe-budget-mib` caps the planned size
+of the synthetic test.
+
+The timing starts after model loading and assumes the workload completes.
+These empirical ranges cover responsiveness under calibration-like conditions.
+Cold model load, memory pressure, sustained request scheduling, tail latency
+and completion reliability still require separate evidence.
+
 ### Time synthetic operators by precision
 
 `mlx_latency_probe` times one hidden-to-intermediate projection and one causal

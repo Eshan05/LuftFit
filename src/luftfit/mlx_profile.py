@@ -112,12 +112,15 @@ def sample_phase(mx, memory: MacMemory, interval: float, result: dict, keep_samp
 def run(checkpoint: Path, prompt: int, output: int, batch: int, prefill_step: int,
         interval: float, keep_samples: bool, *, clear_cache_after_prefill: bool = False,
         single_request: bool = False, kv_bits: int | None = None, kv_group_size: int = 64,
-        quantized_kv_start: int = 5000) -> dict:
+        quantized_kv_start: int = 5000, model_loader=None) -> dict:
     import mlx.core as mx
     import numpy as np
     from mlx_lm.generate import BatchGenerator, generate_step as stream_tokens
     from mlx_lm.models.cache import QuantizedKVCache, make_prompt_cache
     from mlx_lm.utils import load_model
+
+    if model_loader is None:
+        model_loader = load_model
 
     single_request = single_request or kv_bits is not None
     if single_request and batch != 1:
@@ -149,7 +152,7 @@ def run(checkpoint: Path, prompt: int, output: int, batch: int, prefill_step: in
     try:
         phases[phase] = {}
         with sample_phase(mx, memory, interval, phases[phase], keep_samples):
-            model, config = load_model(checkpoint, lazy=False, strict=True)
+            model, config = model_loader(checkpoint, lazy=False, strict=True)
             mx.synchronize()
 
         text_config = config.get("text_config", config)

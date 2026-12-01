@@ -166,6 +166,50 @@ peak budgets it made five false exclusions and zero false fits. At decode p95
 budgets it made six false fits. Trained routing distributions, quantized expert
 kernels, and expert offload remain open.
 
+## First-response range pilots
+
+The pilots ran on Apple M5 with MLX-LM 0.32.2 and MLX 0.32.5. First-response
+time starts after model loading. A traffic-only baseline overpredicted one
+SmolLM2 first response by more than 2× after calibration on Qwen3. We then
+timed one- and two-layer synthetic fixtures and extrapolated to the target
+depth. For the six-layer Gemma-style fixture, we timed one and two complete
+blocks of alternating sliding-window and full-attention layers.
+
+On the same eight archived dense cases, successive range methods covered
+**0/8**, **5/8**, and **8/8** slowest runs. The final method kept the cold
+timing projection as its upper bound. We applied that range rule to a
+separate dense archive, the 12-layer Qwen2-MoE fixture, and the Gemma-style
+fixture. The dense and MoE comparisons used archived timings. The hybrid
+forecasts were frozen before three new cold runs per case.
+
+| Test set | Model | Prompt tokens | Prefill chunk | Predicted range (ms) | Slowest measured (ms) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Dense retest | SmolLM2 | 5,377 | 512 | 211.6–512.5 | 362.0 |
+| Dense retest | SmolLM2 | 5,377 | 1,024 | 160.7–389.3 | 318.5 |
+| Dense retest | SmolLM2 | 5,377 | 2,048 | 129.4–313.2 | 306.1 |
+| Dense retest | SmolLM2 | 3,072 | 1,024 | 81.9–198.3 | 161.3 |
+| Dense retest | SmolLM2 | 6,144 | 1,024 | 176.8–428.2 | 373.5 |
+| Dense retest | Synthetic Qwen3 | 3,472 | 512 | 25.7–62.3 | 57.4 |
+| Dense retest | Synthetic Qwen3 | 3,472 | 1,024 | 27.6–66.7 | 38.6 |
+| Dense retest | Synthetic Qwen3 | 3,472 | 2,048 | 23.5–56.9 | 36.9 |
+| Separate dense cases | Synthetic Llama | 3,072 | 512 | 156.5–379.0 | **124.9** |
+| Separate dense cases | Synthetic Qwen3 | 6,145 | 2,048 | 70.5–170.7 | **186.1** |
+| Separate dense cases | SmolLM2 | 6,145 | 512 | 242.6–587.5 | 510.2 |
+| MoE | Qwen2-MoE, 2 experts per token | 1,026 | 512 | 25.7–62.2 | 41.3 |
+| MoE | Qwen2-MoE, 4 experts per token | 1,026 | 512 | 21.5–52.0 | 42.5 |
+| MoE | Qwen2-MoE, 2 experts per token | 4,098 | 512 | 79.7–193.1 | 105.4 |
+| MoE | Qwen2-MoE, 4 experts per token | 4,098 | 512 | 87.6–212.1 | 110.1 |
+| MoE | Qwen2-MoE, 2 experts per token | 8,066 | 512 | 237.4–574.9 | 250.1 |
+| MoE | Qwen2-MoE, 4 experts per token | 8,066 | 512 | 176.2–426.7 | 247.8 |
+| Hybrid | Gemma-style fixture | 3,073 | 512 | 38.2–92.5 | 88.8 |
+| Hybrid | Gemma-style fixture | 6,145 | 2,048 | 122.7–297.1 | **300.2** |
+
+Bold measurements fell outside the predicted range. Qwen2-MoE covered
+**all 6 cases**, with 32 correct deadline calls and 10 undecided. The separate
+dense archive covered **1 of 3**. Its Qwen3 forecast would have incorrectly
+passed a 180 ms deadline. The hybrid covered **1 of 2**, with the longer
+prompt narrowly missing a 300 ms deadline.
+
 ## Runner footprint and initialization
 
 At Omni's 32K paired footprint peak, the sampler found 3,323 MiB active in MLX,
