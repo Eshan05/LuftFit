@@ -11,6 +11,7 @@ from struct import Struct
 ALLOCATOR = Struct("<10Q")
 DISPATCH = Struct("<13Q128s")
 HEADER = Struct("<II")
+BUFFER_HEADER = Struct("<8sQQ")
 MIN_BLOCK = 16384
 
 
@@ -31,8 +32,19 @@ def wall_ns(value):
 
 
 def load_events(prefix):
-    path = max(prefix.parent.glob(prefix.name + ".*.allocator"), key=lambda p: p.stat().st_size)
-    return [Event(*row[:7], row[7:]) for row in ALLOCATOR.iter_unpack(path.read_bytes())], path
+    def raw_events(path):
+        data = path.read_bytes()
+        if data.startswith(b"LFALOC01"):
+            _, used, overflow = BUFFER_HEADER.unpack_from(data)
+            end = BUFFER_HEADER.size + used * ALLOCATOR.size
+            if overflow or not 0 < used <= 32768 or end > len(data):
+                raise ValueError(f"Incomplete allocator trace: {path.name}")
+            return data[BUFFER_HEADER.size:end]
+        return data
+
+    data, path = max(((raw_events(path), path) for path in prefix.parent.glob(prefix.name + ".*.allocator")),
+                     key=lambda capture: len(capture[0]))
+    return [Event(*row[:7], row[7:]) for row in ALLOCATOR.iter_unpack(data)], path
 
 
 def reconcile(events):
@@ -45,7 +57,7 @@ def reconcile(events):
             assert event.address not in generations
             generations[event.address] = event
             active += event.size
-        else:
+        elif event.kind != 5:
             assert event.kind in (2, 4)
             assert generations.pop(event.address).size == event.size
             active -= event.size
@@ -60,10 +72,10 @@ def load_dispatches(allocator_path):
             for index in range(used)]
 
 
-def prefill(prefix):
+def prefill(prefix, *, require_dispatch=True, use_boundary=False):
     events, allocator_path = load_events(prefix)
     reconcile(events)
-    dispatches = load_dispatches(allocator_path)
+    dispatches = load_dispatches(allocator_path) if require_dispatch else []
     log = prefix.with_suffix(".log").read_text().splitlines()
     miss, = [line for line in log if 'msg="cache miss"' in line]
     begin = wall_ns(miss.split()[0].removeprefix("time="))
@@ -77,7 +89,13 @@ def prefill(prefix):
         queries = phase["processed"] - previous
         ids = next(e for e in events if begin <= e.time <= end and e.kind == 1
                    and e.requested == queries * 4 and not any(e.site))
-        chunk = [e for e in events if ids.time <= e.time <= end]
+        if use_boundary:
+            # The marker must follow the start of this chunk and coincide with
+            # the prefill log or its immediate successor millisecond.
+            marker = next(e for e in events if e.kind == 5 and ids.time <= e.time)
+            assert end - 999999 <= marker.time <= end + 1000000, (prefix.name, queries, marker.time, end)
+            end = marker.time
+        chunk = [e for e in events if ids.time <= e.time <= end and e.kind != 5]
         ops = [e for e in dispatches if ids.time <= e[0] <= end]
         seen_peak = max(seen_peak, max(e.active for e in chunk))
         observed = phase["peak"]["value"] * {"MiB": 1 << 20, "GiB": 1 << 30}[phase["peak"]["unit"]]

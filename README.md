@@ -80,6 +80,25 @@ The studies below ran locally. Each row links the setup, comparison, and limits.
 
 ![SmolLM2 runner footprint exceeds 1 GiB at 4,096 tokens while the allocator forecast still comes in below the budget](results/validation/smollm2-budget.png)
 
+### Cache-aware replay across ten Ollama architectures
+
+Replay selects a schedule by how much of the KV cache the prompt fills. A
+lighter observer marks the end of prefill. We calibrated ten synthetic decoders
+individually and measured 40 held-out workloads in three cold runs each on
+native Ollama MLX on Apple M5.
+
+| Method | Forecasts issued | Median absolute peak error | Worst absolute peak error | False fits |
+| --- | ---: | ---: | ---: | ---: |
+| Cache-aware allocation replay | **25/40** | **0.0064%** | **0.162%** | **0/200** |
+| Same-cache peak interpolation, same 25 workloads | 25/40 | 0.029% | 0.919% | 0/200 |
+| Same-cache peak interpolation, all workloads | 40/40 | 0.430% | 2.705% | 0/320 |
+
+All 25 forecasts matched allocation order and sizes, including all ten
+architectures at **1,537 input tokens**. Fit checks use hypothetical active
+prefill budgets. [Full study and reproduction commands](results/architecture-sweep/boundary-study/report.md).
+
+![Cache-aware forecast and measured active prefill peak at 1,537 tokens across ten Ollama architectures](results/architecture-sweep/boundary-study/1537-token-prefill.png)
+
 ## Comparison with other estimators
 
 On Gemma 4 12B at 128K, LuftFit's retrospective prefill estimate was

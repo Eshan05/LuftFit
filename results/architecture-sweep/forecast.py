@@ -31,8 +31,13 @@ def hash_file(path):
         return file_digest(source, "sha256").hexdigest()
 
 
-def trace_row(prefix):
-    (offset, queries, initial, events, dispatches, peak), = prefill(prefix)
+def trace_row(prefix, *, coarse_window=False):
+    result = json.loads(prefix.with_suffix(".json").read_bytes())
+    full_trace = result.get("observer_mode", "full") == "full"
+    (offset, queries, initial, events, dispatches, peak), = prefill(
+        prefix, require_dispatch=full_trace,
+        use_boundary=result.get("observer_mode") == "buffered-boundary" and not coarse_window,
+    )
     if offset != 0:
         raise ValueError("Expected one cold prefill chunk")
     allocations, releases, external, residual = transcript(events, 0)
@@ -40,7 +45,9 @@ def trace_row(prefix):
         raise ValueError("Unexpected release of a pre-existing allocation")
     source_files = [prefix.with_suffix(ext) for ext in (".json", ".log")]
     _, allocator = load_events(prefix)
-    source_files += [allocator, allocator.with_suffix(".dispatch")]
+    source_files.append(allocator)
+    if full_trace:
+        source_files.append(allocator.with_suffix(".dispatch"))
     return {
         "queries": queries, "entry_bytes": initial, "exact_peak_bytes": peak,
         "requests": [allocation.requested for allocation in allocations],
@@ -87,16 +94,17 @@ def infer_size(queries, sizes, query):
     raise ValueError("A large allocation has no consistent size rule")
 
 
-def predict(trace_group, query):
+def predict(trace_group, query, *, infer=infer_size, include_requests=False):
     if len(trace_group) < 3:
         raise ValueError("Fewer than three traces share this allocation sequence")
     queries = [row["queries"] for row in trace_group]
-    sizes = [aligned(infer_size(queries, amounts, query))
-             for amounts in zip(*(row["requests"] for row in trace_group), strict=True)]
+    requests = [infer(queries, amounts, query)
+                for amounts in zip(*(row["requests"] for row in trace_group), strict=True)]
+    sizes = list(map(aligned, requests))
     entry, = {row["entry_bytes"] for row in trace_group}
     schedules = {tuple(row["releases"]) for row in trace_group}
     lows = [timeline_peak(entry, sizes, schedule, (), 0) for schedule in schedules]
-    return {
+    prediction = {
         "lower_bytes": min(lows),
         "upper_bytes": max(lows) + max(row["small_bytes"] for row in trace_group),
         "allocation_signature": trace_group[0]["signatures"][0],
@@ -105,9 +113,12 @@ def predict(trace_group, query):
         "train_queries": queries,
         "release_schedules": len(schedules),
     }
+    if include_requests:
+        prediction["requests"] = requests
+    return prediction
 
 
-def freeze(measurements, calibration_hash):
+def freeze(measurements, calibration_hash, prompts=HOLDOUT):
     workloads = []
     for name, model in sorted(measurements.items()):
         groups = defaultdict(list)
@@ -115,7 +126,7 @@ def freeze(measurements, calibration_hash):
         for trace in traces:
             if "trace_error" not in trace:
                 groups[trace["signatures"][0]].append(trace)
-        for prompt in HOLDOUT:
+        for prompt in prompts:
             query = prompt - 1
             before = max((row for row in traces if row["queries"] < query), key=lambda row: row["queries"])
             after = min((row for row in traces if row["queries"] > query), key=lambda row: row["queries"])

@@ -12,16 +12,16 @@ MIB = 1 << 20
 UNITS = {"B": 1, "KiB": 1 << 10, "MiB": MIB, "GiB": 1 << 30}
 
 
-def archive(frozen, directory):
+def archive(frozen, directory, *, holdout_dir="holdout", diagnostic_dir="diagnostic"):
     results = []
     for spec in frozen["workloads"]:
         name, prompt = spec["model"], spec["prompt"]
         ordinary = []
         for repeat in range(1, frozen["runs_per_prompt"] + 1):
-            path = directory / "holdout" / name / f"{prompt}-{repeat}.json"
+            path = directory / holdout_dir / name / f"{prompt}-{repeat}.json"
             result = json.loads(path.read_bytes())
             ordinary.append(result | {"result_sha256": hash_file(path), "log_sha256": hash_file(path.with_suffix(".log"))})
-        diagnostic = directory / "diagnostic" / name / f"{prompt}-1"
+        diagnostic = directory / diagnostic_dir / name / f"{prompt}-1"
         probe = json.loads(diagnostic.with_suffix(".json").read_bytes())
         try:
             trace = trace_row(diagnostic)
@@ -45,8 +45,8 @@ def error_stats(rows, key, budgets):
     errors = [row[key] / row["observed_max_bytes"] - 1 for row in rows]
     return {
         "cases": len(rows),
-        "median_absolute_error_pct": 100 * median(map(abs, errors)),
-        "max_absolute_error_pct": 100 * max(map(abs, errors)),
+        "median_absolute_error_pct": 100 * median(map(abs, errors)) if errors else None,
+        "max_absolute_error_pct": 100 * max(map(abs, errors)) if errors else None,
         "underestimates_over_1_pct": sum(error < -0.01 for error in errors),
         "false_fits": sum(row[key] <= budget * MIB < row["observed_max_bytes"]
                           for row in rows for budget in budgets),

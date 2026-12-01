@@ -21,6 +21,7 @@ OLLAMA = shutil.which("ollama")
 MLX_SHA = "bc505cec419a6ff5445e8dad6dbd59ba9ff89e0c438c39c7aeb387bf1ed3171f"
 OLLAMA_SHA = "f88caf391454e235e14192c9ac08641ffa2044fc96fd37197ff72fac753f630b"
 MLXC_SHA = "835b51254eddc2909921572eea1189cdc8c77db80dac29c3091276c74761c111"
+OBSERVER_MODES = ("full", "allocator", "buffered", "buffered-sites", "buffered-caller", "buffered-boundary")
 
 
 def homebrew_library(formula, file):
@@ -36,7 +37,7 @@ def api(base, path, data=None, timeout=5):
 
 
 @contextmanager
-def server(store, log_path, observer=None):
+def server(store, log_path, observer=None, *, observer_mode="full"):
     if not OLLAMA:
         raise RuntimeError("Install the pinned Ollama executable before collecting data")
     with socket.socket() as sock:
@@ -45,27 +46,34 @@ def server(store, log_path, observer=None):
     base = "http://" + address
     env = os.environ.copy()
     for key in ("MLX_MAX_OPS_PER_BUFFER", "MLX_MAX_MB_PER_BUFFER", "DYLD_INSERT_LIBRARIES",
-                "LUFTFIT_TRACE_PREFIX", "LUFTFIT_TRACE_BINDINGS", "LUFTFIT_MLXC_PATH"):
+                "LUFTFIT_TRACE_PREFIX", "LUFTFIT_TRACE_BINDINGS", "LUFTFIT_MLXC_PATH",
+                "LUFTFIT_ALLOCATOR_TRACE_MODE"):
         env.pop(key, None)
     env.update(OLLAMA_HOST=address, OLLAMA_MODELS=str(store.resolve()), OLLAMA_DEBUG="2",
                OLLAMA_NO_CLOUD="1", OLLAMA_NOPRUNE="1", OLLAMA_NUM_PARALLEL="1",
                OLLAMA_MAX_LOADED_MODELS="1", OLLAMA_KV_CACHE_TYPE="f16")
     if observer:
+        if observer_mode not in OBSERVER_MODES:
+            raise ValueError(f"Unknown observer mode: {observer_mode}")
         mlx = homebrew_library("mlx", "libmlx.dylib")
         mlxc = homebrew_library("mlx-c", "libmlxc.dylib")
         for file, expected in ((mlx, MLX_SHA), (mlxc, MLXC_SHA), (Path(OLLAMA), OLLAMA_SHA)):
             with file.open("rb") as source:
                 if file_digest(source, "sha256").hexdigest() != expected:
                     raise RuntimeError(f"Binary does not match the pinned observer ABI: {file.name}")
-        libraries = [observer / name for name in ("trace-allocator.dylib", "trace-bindings.dylib")]
+        libraries = [observer / "trace-allocator.dylib"]
+        if observer_mode == "full":
+            libraries.append(observer / "trace-bindings.dylib")
         if not all(path.is_file() for path in libraries):
-            raise RuntimeError("Build both observer libraries before tracing")
+            raise RuntimeError("Build the observer libraries before tracing")
         env.update(
             DYLD_INSERT_LIBRARIES=":".join(str(path.resolve()) for path in libraries),
             LUFTFIT_TRACE_PREFIX=str(log_path.with_suffix("").resolve()),
-            LUFTFIT_TRACE_BINDINGS="1",
+            LUFTFIT_ALLOCATOR_TRACE_MODE=observer_mode,
             LUFTFIT_MLXC_PATH=str(mlxc),
         )
+        if observer_mode == "full":
+            env["LUFTFIT_TRACE_BINDINGS"] = "1"
     with log_path.open("x") as log:
         process = subprocess.Popen([str(OLLAMA), "serve"], stdout=log, stderr=subprocess.STDOUT,
                                    env=env, start_new_session=True)
@@ -94,9 +102,9 @@ def server(store, log_path, observer=None):
                 process.wait(timeout=3)
 
 
-def run(prefix, store, model, tokens, context, observer):
+def run(prefix, store, model, tokens, context, observer, *, observer_mode="full"):
     log_path = prefix.with_suffix(".log")
-    with server(store, log_path, observer) as (base, _):
+    with server(store, log_path, observer, observer_mode=observer_mode) as (base, _):
         assert api(base, "/api/ps")["models"] == []
         assert model in {entry["name"] for entry in api(base, "/api/tags")["models"]}
         result = api(base, "/api/generate", {
@@ -122,6 +130,8 @@ def run(prefix, store, model, tokens, context, observer):
             **{kind: {"value": float(amount), "unit": unit} for kind, amount, unit in re.findall(pick, line)},
         } for line in forwards],
     }
+    if observer and observer_mode != "full":
+        output["observer_mode"] = observer_mode
     prefix.with_suffix(".json").write_text(json.dumps(output, indent=2) + "\n")
     print(prefix.name, tokens, output["prefill"][-1]["peak"], flush=True)
 
@@ -134,8 +144,10 @@ def main():
     parser.add_argument("--store", type=Path, required=True)
     parser.add_argument("--model", required=True)
     parser.add_argument("--observer-dir", type=Path, help="Optional directory containing the pinned trace libraries")
+    parser.add_argument("--observer-mode", choices=OBSERVER_MODES, default="full")
     args = parser.parse_args()
-    run(args.prefix, args.store, args.model, args.tokens, args.context, args.observer_dir)
+    run(args.prefix, args.store, args.model, args.tokens, args.context, args.observer_dir,
+        observer_mode=args.observer_mode)
 
 
 if __name__ == "__main__":

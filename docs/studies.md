@@ -85,6 +85,12 @@ error was 6.72% where it issued a forecast. The largest underestimate was 35.0%,
 and paired native runs showed that the observer could lower the measured MoE
 peak substantially.
 
+The [cache-boundary follow-up](../results/architecture-sweep/boundary-study/report.md)
+tested a lower-overhead observer and a marker that separates prefill from decode.
+Cache-aware replay forecast 25 of 40 fresh workloads across all ten architectures.
+All 25 matched the diagnostic allocation sites and request sizes. Median absolute
+peak error was 0.0064% and same-cache interpolation reached 0.430% across all 40.
+
 ## SmolLM2 decode cache
 
 In a [phase-p95 experiment](../results/validation/phase-p95.json), prefill and
