@@ -43,6 +43,8 @@ class HostPaging:
     pageouts: int
     swapins: int
     swapouts: int
+    compressions: int
+    decompressions: int
 
 
 class MacMemory:
@@ -80,7 +82,8 @@ class MacMemory:
         result = self._host_stats(self._host, 4, c.byref(stats), c.byref(count))
         if result or count.value < required:
             raise RuntimeError(f"Unable to read host VM statistics (result {result}, words {count.value})")
-        return HostPaging(stats.pageins, stats.pageouts, stats.swapins, stats.swapouts)
+        return HostPaging(stats.pageins, stats.pageouts, stats.swapins, stats.swapouts,
+                          stats.compressions, stats.decompressions)
 
     def pressure(self) -> int | None:
         level = c.c_int()

@@ -87,10 +87,14 @@ it does not advance during a phase, the phase high-water field is null and
 the sampled maximum is available. A phase with only boundary samples has no p95.
 
 Sampling defaults to 10 ms. The report includes the sample count and largest
-sample gap for each phase. Paging deltas and time at warning or critical
-memory pressure describe the whole host. Page-ins can include reading mapped
-model weights, so use the separate swap counters and generation rate when
-judging the effect on responsiveness.
+sample gap for each phase. Two host counter readings bracket each phase.
+`host_paging_delta_pages` contains the changes and
+`host_paging_average_pages_per_second` reports average swap-in, swap-out,
+compression, and decompression rates over `host_paging_interval_seconds`.
+The rates and time at warning or critical pressure describe the whole host.
+Page-ins can include reading mapped model weights. Compare the swap and
+compression rates with an idle baseline and generation speed to investigate
+memory contention.
 
 ### Compare configurations against a working memory budget
 
@@ -124,6 +128,36 @@ For a KV precision comparison, set `single_request` on the floating-point
 control and `kv_bits` on the quantized case. The quantized case uses stock
 MLX-LM single-request generation. Batched cases use equal-length requests
 under `BatchGenerator`. [Measured SmolLM2 sweep](../results/configurations/report.md).
+
+### Time synthetic operators by precision
+
+`mlx_latency_probe` times one hidden-to-intermediate projection and one causal
+attention call on MLX. It reads dimensions, floating-point dtype, and the default
+native weight quantization from a local `config.json`. The same command accepts
+both SmolLM2 configurations below. Install the pinned `mlx` extra first.
+
+```bash
+for variant in bf16 affine4; do
+  PYTHONPATH=src python3 -m luftfit.mlx_latency_probe \
+    "results/configurations/metadata/$variant.json" --query-tokens 512 --key-tokens 2048
+done
+```
+
+Use `--dtype float16` to change the synthetic floating-point operands or
+`--kv-bits 4 --kv-group-size 64` to time stock affine KV attention independently
+of the weight format. The probe creates synthetic operands, warms each operator,
+and reports individual synchronized timings and their median. These are component
+timings for the selected shapes. The projection uses the default weight format
+in the config, and the attention call starts with an already prepared KV cache.
+
+Repeat `--shape QUERYxKEY` to time several shapes for the same checkpoint
+metadata and precision in one MLX process. The resulting JSON contains a
+`probes` list in the order the shapes were supplied.
+
+```bash
+PYTHONPATH=src python3 -m luftfit.mlx_latency_probe results/configurations/metadata/affine4.json \
+  --shape 512x512 --shape 512x2048 --shape 1x2048
+```
 
 ### Search inference settings before profiling
 

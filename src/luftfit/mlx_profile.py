@@ -78,6 +78,7 @@ def sample_phase(mx, memory: MacMemory, interval: float, result: dict, keep_samp
             samples.append(sample())
 
     mx.reset_peak_memory()
+    paging_started = monotonic()
     paging_before = asdict(memory.paging())
     samples = [sample()]
     stop = Event()
@@ -90,12 +91,19 @@ def sample_phase(mx, memory: MacMemory, interval: float, result: dict, keep_samp
             sampler.result()
             samples.append(sample())
             peak = mx.get_peak_memory()
+            paging_seconds = monotonic() - paging_started
             paging_after = asdict(memory.paging())
             result.update(summarize(samples))
             result["mlx_allocator_peak_bytes"] = max(peak, result["mlx_active_sampled_peak_bytes"])
-            result["host_paging_delta_pages"] = {
+            paging_deltas = {
                 metric: paging_after[metric] - before for metric, before in paging_before.items()
             }
+            result["host_paging_delta_pages"] = paging_deltas
+            result["host_paging_interval_seconds"] = paging_seconds
+            result["host_paging_average_pages_per_second"] = {
+                metric: paging_deltas[metric] / paging_seconds
+                for metric in ("swapins", "swapouts", "compressions", "decompressions")
+            } if paging_seconds > 0 else None
             if keep_samples:
                 start = samples[0].seconds
                 result["trace"] = [asdict(item) | {"seconds": item.seconds - start} for item in samples]
