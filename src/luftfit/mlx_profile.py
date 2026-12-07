@@ -15,6 +15,7 @@ from threading import Event
 from time import monotonic
 
 from .macos_memory import MacMemory
+from .mlx_kv import AFFINE_BITS, GROUP_SIZES
 
 
 @dataclass(frozen=True)
@@ -101,12 +102,18 @@ def sample_phase(mx, memory: MacMemory, interval: float, result: dict, keep_samp
 
 
 def run(checkpoint: Path, prompt: int, output: int, batch: int, prefill_step: int,
-        interval: float, keep_samples: bool, *, clear_cache_after_prefill: bool = False) -> dict:
+        interval: float, keep_samples: bool, *, clear_cache_after_prefill: bool = False,
+        single_request: bool = False, kv_bits: int | None = None, kv_group_size: int = 64,
+        quantized_kv_start: int = 5000) -> dict:
     import mlx.core as mx
     import numpy as np
-    from mlx_lm.generate import BatchGenerator
+    from mlx_lm.generate import BatchGenerator, generate_step as stream_tokens
+    from mlx_lm.models.cache import QuantizedKVCache, make_prompt_cache
     from mlx_lm.utils import load_model
 
+    single_request = single_request or kv_bits is not None
+    if single_request and batch != 1:
+        raise ValueError("The stock MLX-LM single-request path requires --batch 1")
     memory = MacMemory()
     mx.set_default_device(mx.gpu)
     info = mx.device_info()
@@ -121,12 +128,15 @@ def run(checkpoint: Path, prompt: int, output: int, batch: int, prefill_step: in
         "prompt_tokens_per_request": prompt,
         "requested_output_tokens_per_request": output,
         "prefill_step": prefill_step,
+        "generation_path": "single" if single_request else "batch",
+        "kv_bits": kv_bits,
         "sample_interval_seconds": interval,
         "prompt_source": "random token IDs",
         "status": "completed",
         "phases": phases,
     }
     generator = None
+    tokens = None
     phase = "startup"
     try:
         phases[phase] = {}
@@ -140,7 +150,7 @@ def run(checkpoint: Path, prompt: int, output: int, batch: int, prefill_step: in
         vocab = text_config["vocab_size"]
         ids = np.random.default_rng(0).integers(1, vocab, (batch, prompt)).tolist()
 
-        def generate_step():
+        def advance_batch():
             prompt_updates, responses = generator.next()
             if not prompt_updates and not responses:
                 raise RuntimeError("Generation stopped with requests still active")
@@ -153,18 +163,32 @@ def run(checkpoint: Path, prompt: int, output: int, batch: int, prefill_step: in
         phase = "prefill"
         phases[phase] = {}
         with sample_phase(mx, memory, interval, phases[phase], keep_samples):
-            generator = BatchGenerator(model, max_tokens=output, prefill_batch_size=batch,
-                                       completion_batch_size=batch, prefill_step_size=prefill_step)
-            live = set(generator.insert(ids))
-            generated = dict.fromkeys(live, 0)
-            # Keep first-token latency in prefill, including generation priming.
-            while not generate_step():
-                pass
-            mx.synchronize(generator.stream)
-        first_tokens = sum(generated.values())
+            if single_request:
+                cache = make_prompt_cache(model)
+                if kv_bits is not None and not any(hasattr(layer, "to_quantized") for layer in cache):
+                    raise ValueError("This checkpoint has no cache supported by stock KV quantization")
+                stream = mx.new_stream(mx.gpu)
+                tokens = stream_tokens(mx.array(ids[0]), model, stream=stream, max_tokens=output,
+                                       prompt_cache=cache, prefill_step_size=prefill_step, kv_bits=kv_bits,
+                                       kv_group_size=kv_group_size, quantized_kv_start=quantized_kv_start)
+                next(tokens)
+                first_tokens = 1
+            else:
+                generator = BatchGenerator(model, max_tokens=output, prefill_batch_size=batch,
+                                           completion_batch_size=batch, prefill_step_size=prefill_step)
+                live = set(generator.insert(ids))
+                generated = dict.fromkeys(live, 0)
+                # Keep first-token latency in prefill, including generation priming.
+                while not advance_batch():
+                    pass
+                stream = generator.stream
+                first_tokens = sum(generated.values())
+            mx.synchronize(stream)
         phases[phase]["generated_tokens"] = first_tokens
 
-        if live:
+        completed_tokens = first_tokens
+        needs_decode = first_tokens < output if single_request else bool(live)
+        if needs_decode:
             before = mx.get_cache_memory()
             if clear_cache_after_prefill:
                 mx.clear_cache()
@@ -177,21 +201,31 @@ def run(checkpoint: Path, prompt: int, output: int, batch: int, prefill_step: in
             phase = "decode"
             phases[phase] = {}
             with sample_phase(mx, memory, interval, phases[phase], keep_samples):
-                while live:
-                    generate_step()
-                mx.synchronize(generator.stream)
-            decoded = sum(generated.values()) - first_tokens
+                if tokens is not None:
+                    completed_tokens += sum(1 for _ in tokens)
+                else:
+                    while live:
+                        advance_batch()
+                    completed_tokens = sum(generated.values())
+                mx.synchronize(stream)
+            decoded = completed_tokens - first_tokens
             phases[phase]["generated_tokens"] = decoded
             duration = phases[phase]["seconds"]
             phases[phase]["generated_tokens_per_second"] = decoded / duration if duration > 0 else None
-        result["generated_tokens"] = sum(generated.values())
+        result["generated_tokens"] = completed_tokens
+        if kv_bits is not None:
+            result["quantized_kv_layers"] = sum(isinstance(layer, QuantizedKVCache) for layer in cache)
+            result["kv_group_size"] = kv_group_size
+            result["quantized_kv_start"] = quantized_kv_start
         if result["generated_tokens"] != batch * output:
             raise RuntimeError("Generation ended before reaching the requested token count")
-    except (RuntimeError, MemoryError, OSError) as error:
+    except (RuntimeError, MemoryError, OSError, ValueError, StopIteration) as error:
         result.update(status="failed", failed_phase=phase, error=str(error))
     finally:
         if generator is not None:
             generator.close()
+        if tokens is not None:
+            tokens.close()
     result["process_lifetime_high_water_bytes_at_benchmark_end"] = memory.process()[1]
     return result
 
@@ -207,11 +241,20 @@ def main() -> None:
     parser.add_argument("--trace", action="store_true", help="Include individual memory samples")
     parser.add_argument("--clear-cache-after-prefill", action="store_true",
                         help="Release reusable MLX buffers after the first generated token")
+    parser.add_argument("--single-request", action="store_true",
+                        help="Use the stock single-request generator used for quantized KV")
+    parser.add_argument("--kv-bits", type=int, choices=AFFINE_BITS)
+    parser.add_argument("--kv-group-size", type=int, choices=GROUP_SIZES, default=64)
+    parser.add_argument("--quantized-kv-start", type=int, default=5000)
     args = parser.parse_args()
     if sys.platform != "darwin" or platform.machine() != "arm64":
         parser.error("This benchmark requires Apple silicon macOS")
     if min(args.prompt, args.output, args.batch, args.prefill_step) < 1:
         parser.error("Prompt, output, batch and prefill step must be positive")
+    if (args.single_request or args.kv_bits is not None) and args.batch != 1:
+        parser.error("The stock single-request generator requires --batch 1")
+    if args.quantized_kv_start < 0:
+        parser.error("Quantized KV start must be nonnegative")
     if not math.isfinite(args.sample_ms) or args.sample_ms <= 0:
         parser.error("Sampling interval must be positive and finite")
     checkpoint = args.checkpoint.resolve()
@@ -220,7 +263,8 @@ def main() -> None:
     try:
         result = run(checkpoint, args.prompt, args.output, args.batch, args.prefill_step,
                      args.sample_ms / 1000, args.trace,
-                     clear_cache_after_prefill=args.clear_cache_after_prefill)
+                     clear_cache_after_prefill=args.clear_cache_after_prefill, single_request=args.single_request,
+                     kv_bits=args.kv_bits, kv_group_size=args.kv_group_size, quantized_kv_start=args.quantized_kv_start)
     except ImportError as error:
         parser.exit(1, f"This benchmark needs MLX LM and NumPy. {error}\n")
     print(json.dumps(result, indent=2))

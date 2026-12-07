@@ -206,3 +206,6 @@ uv run --no-project --python 3.12 --with-editable . \
 
 See the [usage guide](docs/usage.md) for quantized KV, profiling a local checkpoint,
 the synthetic prefill benchmark, and the tests.
+
+Use the [configuration comparison](docs/usage.md#compare-configurations-against-a-working-memory-budget)
+to compare inference settings from metadata and verify budget fits on local MLX checkpoints.

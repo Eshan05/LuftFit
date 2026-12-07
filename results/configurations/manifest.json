@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "bf16": {
+      "config": "metadata/bf16.json",
+      "weight_bytes": 269030016,
+      "kv_dtype": "bfloat16",
+      "checkpoint": "checkpoints/bf16"
+    },
+    "affine4": {
+      "config": "metadata/affine4.json",
+      "weight_bytes": 75715200,
+      "kv_dtype": "bfloat16",
+      "checkpoint": "checkpoints/affine4"
+    }
+  },
+  "defaults": {
+    "variant": "bf16",
+    "prompt": 6144,
+    "output": 128,
+    "prefill_step": 1024
+  },
+  "cases": [
+    {
+      "name": "batch-step-512",
+      "prefill_step": 512
+    },
+    {
+      "name": "batch-step-1024",
+      "prefill_step": 1024
+    },
+    {
+      "name": "batch-step-2048",
+      "prefill_step": 2048
+    },
+    {
+      "name": "batch-clear",
+      "prefill_step": 512,
+      "clear_cache_after_prefill": true
+    },
+    {
+      "name": "shorter-context",
+      "prompt": 3072
+    },
+    {
+      "name": "smaller-output-reserve",
+      "output": 64
+    },
+    {
+      "name": "two-requests",
+      "prompt": 3072,
+      "batch": 2
+    },
+    {
+      "name": "affine4-weights",
+      "variant": "affine4"
+    },
+    {
+      "name": "single-float-kv",
+      "single_request": true
+    },
+    {
+      "name": "single-affine4-kv",
+      "kv_bits": 4,
+      "kv_group_size": 64,
+      "quantized_kv_start": 512
+    }
+  ]
+}

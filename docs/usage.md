@@ -92,6 +92,39 @@ memory pressure describe the whole host. Page-ins can include reading mapped
 model weights, so use the separate swap counters and generation rate when
 judging the effect on responsiveness.
 
+### Compare configurations against a working memory budget
+
+Use a manifest to compare checkpoint variants, prompt length, output reserve,
+batch size, prefill step, KV precision, and the optional post-prefill clear.
+The [example manifest](../results/configurations/manifest.json) includes all
+seven choices. Paths are relative to the manifest. Each variant supplies a
+config, stored tensor payload bytes, and the full-precision KV dtype.
+
+```bash
+python -m luftfit.mlx_configurations results/configurations/manifest.json \
+  --budget-mib 768 --decode-p95-budget-mib 640
+```
+
+This command reads metadata without opening weight files or running inference.
+It reports weight and cache costs and, where supported, dense BF16 allocator
+scenarios. A process-memory fit is unverified at this stage. Quantized weights
+and quantized KV can change the execution path, so their component estimates
+leave peak prediction open.
+
+To measure, set each variant's optional `checkpoint` field to a local MLX
+checkpoint and add `--measure --trials 3`. Use `--freeze` to save the metadata
+estimates before profiling. Every trial starts a fresh process. The largest
+observed footprint and, when requested, the largest decode p95 must both fit.
+Among passing settings for the same workload and precision, the command reports
+the fastest first response and the Pareto-optimal tradeoffs in memory, latency,
+and decode throughput. Varying the prompt, output, batch, or precision produces
+its own group. The profiles use synthetic input tokens.
+
+For a KV precision comparison, set `single_request` on the floating-point
+control and `kv_bits` on the quantized case. The quantized case uses stock
+MLX-LM single-request generation. Batched cases use equal-length requests
+under `BatchGenerator`. [Measured SmolLM2 sweep](../results/configurations/report.md).
+
 ### Replay reusable KV buffers at the decode boundary
 
 ```bash

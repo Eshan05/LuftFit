@@ -1,0 +1,505 @@
+{
+  "runtime": "MLX-LM",
+  "process_budget_bytes": 805306368,
+  "decode_p95_budget_bytes": 671088640,
+  "estimates": {
+    "batch-step-512": {
+      "settings": {
+        "name": "batch-step-512",
+        "variant": "bf16",
+        "prompt": 6144,
+        "output": 128,
+        "batch": 1,
+        "prefill_step": 512,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 5000
+      },
+      "process_budget_status": "unverified",
+      "weights_bytes": 269030016,
+      "weight_and_kv": {
+        "weights_bytes": 269030016,
+        "full_attention_kv_bytes_per_token": 23040,
+        "prefill_live_full_attention_kv_bytes": 141557760,
+        "requested_end_live_full_attention_kv_bytes": 144506880
+      },
+      "mlx_allocator_scenarios": {
+        "per_layer_release": {
+          "startup": {
+            "active_peak_bytes": 269030016,
+            "managed_peak_bytes": 269030016
+          },
+          "prefill": {
+            "active_peak_bytes": 424153728,
+            "managed_peak_bytes": 562987009,
+            "reusable_bytes_at_end": 146500993
+          },
+          "decode": {
+            "active_peak_bytes": 416690048,
+            "managed_peak_bytes": 563775552,
+            "reusable_bytes_at_end": 147289536
+          }
+        },
+        "per_forward_release": {
+          "startup": {
+            "active_peak_bytes": 269030016,
+            "managed_peak_bytes": 269030016
+          },
+          "prefill": {
+            "active_peak_bytes": 693907200,
+            "managed_peak_bytes": 841383937,
+            "reusable_bytes_at_end": 424897921
+          },
+          "decode": {
+            "active_peak_bytes": 564146048,
+            "managed_peak_bytes": 989628480,
+            "reusable_bytes_at_end": 573142464
+          }
+        }
+      }
+    },
+    "batch-step-1024": {
+      "settings": {
+        "name": "batch-step-1024",
+        "variant": "bf16",
+        "prompt": 6144,
+        "output": 128,
+        "batch": 1,
+        "prefill_step": 1024,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 5000
+      },
+      "process_budget_status": "unverified",
+      "weights_bytes": 269030016,
+      "weight_and_kv": {
+        "weights_bytes": 269030016,
+        "full_attention_kv_bytes_per_token": 23040,
+        "prefill_live_full_attention_kv_bytes": 141557760,
+        "requested_end_live_full_attention_kv_bytes": 144506880
+      },
+      "mlx_allocator_scenarios": {
+        "per_layer_release": {
+          "startup": {
+            "active_peak_bytes": 269030016,
+            "managed_peak_bytes": 269030016
+          },
+          "prefill": {
+            "active_peak_bytes": 433001088,
+            "managed_peak_bytes": 562987009,
+            "reusable_bytes_at_end": 146500993
+          },
+          "decode": {
+            "active_peak_bytes": 416690048,
+            "managed_peak_bytes": 563775552,
+            "reusable_bytes_at_end": 147289536
+          }
+        },
+        "per_forward_release": {
+          "startup": {
+            "active_peak_bytes": 269030016,
+            "managed_peak_bytes": 269030016
+          },
+          "prefill": {
+            "active_peak_bytes": 693907200,
+            "managed_peak_bytes": 841383937,
+            "reusable_bytes_at_end": 424897921
+          },
+          "decode": {
+            "active_peak_bytes": 564146048,
+            "managed_peak_bytes": 989628480,
+            "reusable_bytes_at_end": 573142464
+          }
+        }
+      }
+    },
+    "batch-step-2048": {
+      "settings": {
+        "name": "batch-step-2048",
+        "variant": "bf16",
+        "prompt": 6144,
+        "output": 128,
+        "batch": 1,
+        "prefill_step": 2048,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 5000
+      },
+      "process_budget_status": "unverified",
+      "weights_bytes": 269030016,
+      "weight_and_kv": {
+        "weights_bytes": 269030016,
+        "full_attention_kv_bytes_per_token": 23040,
+        "prefill_live_full_attention_kv_bytes": 141557760,
+        "requested_end_live_full_attention_kv_bytes": 144506880
+      },
+      "mlx_allocator_scenarios": {
+        "per_layer_release": {
+          "startup": {
+            "active_peak_bytes": 269030016,
+            "managed_peak_bytes": 269030016
+          },
+          "prefill": {
+            "active_peak_bytes": 450695808,
+            "managed_peak_bytes": 562987009,
+            "reusable_bytes_at_end": 146500993
+          },
+          "decode": {
+            "active_peak_bytes": 416690048,
+            "managed_peak_bytes": 563775552,
+            "reusable_bytes_at_end": 147289536
+          }
+        },
+        "per_forward_release": {
+          "startup": {
+            "active_peak_bytes": 269030016,
+            "managed_peak_bytes": 269030016
+          },
+          "prefill": {
+            "active_peak_bytes": 693907200,
+            "managed_peak_bytes": 841383937,
+            "reusable_bytes_at_end": 424897921
+          },
+          "decode": {
+            "active_peak_bytes": 564146048,
+            "managed_peak_bytes": 989628480,
+            "reusable_bytes_at_end": 573142464
+          }
+        }
+      }
+    },
+    "batch-clear": {
+      "settings": {
+        "name": "batch-clear",
+        "variant": "bf16",
+        "prompt": 6144,
+        "output": 128,
+        "batch": 1,
+        "prefill_step": 512,
+        "clear_cache_after_prefill": true,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 5000
+      },
+      "process_budget_status": "unverified",
+      "weights_bytes": 269030016,
+      "weight_and_kv": {
+        "weights_bytes": 269030016,
+        "full_attention_kv_bytes_per_token": 23040,
+        "prefill_live_full_attention_kv_bytes": 141557760,
+        "requested_end_live_full_attention_kv_bytes": 144506880
+      },
+      "mlx_allocator_scenarios": {
+        "per_layer_release": {
+          "startup": {
+            "active_peak_bytes": 269030016,
+            "managed_peak_bytes": 269030016
+          },
+          "prefill": {
+            "active_peak_bytes": 424153728,
+            "managed_peak_bytes": 562987009,
+            "reusable_bytes_at_end": 146500993
+          },
+          "decode": {
+            "active_peak_bytes": 416690048,
+            "managed_peak_bytes": 417486911,
+            "reusable_bytes_at_end": 1000895
+          }
+        },
+        "per_forward_release": {
+          "startup": {
+            "active_peak_bytes": 269030016,
+            "managed_peak_bytes": 269030016
+          },
+          "prefill": {
+            "active_peak_bytes": 693907200,
+            "managed_peak_bytes": 841383937,
+            "reusable_bytes_at_end": 424897921
+          },
+          "decode": {
+            "active_peak_bytes": 564146048,
+            "managed_peak_bytes": 564942911,
+            "reusable_bytes_at_end": 148456895
+          }
+        }
+      }
+    },
+    "shorter-context": {
+      "settings": {
+        "name": "shorter-context",
+        "variant": "bf16",
+        "prompt": 3072,
+        "output": 128,
+        "batch": 1,
+        "prefill_step": 1024,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 5000
+      },
+      "process_budget_status": "unverified",
+      "weights_bytes": 269030016,
+      "weight_and_kv": {
+        "weights_bytes": 269030016,
+        "full_attention_kv_bytes_per_token": 23040,
+        "prefill_live_full_attention_kv_bytes": 70778880,
+        "requested_end_live_full_attention_kv_bytes": 73728000
+      },
+      "mlx_allocator_scenarios": {
+        "per_layer_release": {
+          "startup": {
+            "active_peak_bytes": 269030016,
+            "managed_peak_bytes": 269030016
+          },
+          "prefill": {
+            "active_peak_bytes": 356717184,
+            "managed_peak_bytes": 419063809,
+            "reusable_bytes_at_end": 73356673
+          },
+          "decode": {
+            "active_peak_bytes": 345908096,
+            "managed_peak_bytes": 419462208,
+            "reusable_bytes_at_end": 73755072
+          }
+        },
+        "per_forward_release": {
+          "startup": {
+            "active_peak_bytes": 269030016,
+            "managed_peak_bytes": 269030016
+          },
+          "prefill": {
+            "active_peak_bytes": 481567488,
+            "managed_peak_bytes": 558262273,
+            "reusable_bytes_at_end": 212555137
+          },
+          "decode": {
+            "active_peak_bytes": 422585216,
+            "managed_peak_bytes": 635337792,
+            "reusable_bytes_at_end": 289630656
+          }
+        }
+      }
+    },
+    "smaller-output-reserve": {
+      "settings": {
+        "name": "smaller-output-reserve",
+        "variant": "bf16",
+        "prompt": 6144,
+        "output": 64,
+        "batch": 1,
+        "prefill_step": 1024,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 5000
+      },
+      "process_budget_status": "unverified",
+      "weights_bytes": 269030016,
+      "weight_and_kv": {
+        "weights_bytes": 269030016,
+        "full_attention_kv_bytes_per_token": 23040,
+        "prefill_live_full_attention_kv_bytes": 141557760,
+        "requested_end_live_full_attention_kv_bytes": 143032320
+      },
+      "mlx_allocator_scenarios": {
+        "per_layer_release": {
+          "startup": {
+            "active_peak_bytes": 269030016,
+            "managed_peak_bytes": 269030016
+          },
+          "prefill": {
+            "active_peak_bytes": 433001088,
+            "managed_peak_bytes": 562987009,
+            "reusable_bytes_at_end": 146500993
+          },
+          "decode": {
+            "active_peak_bytes": 416689984,
+            "managed_peak_bytes": 563376160,
+            "reusable_bytes_at_end": 146890144
+          }
+        },
+        "per_forward_release": {
+          "startup": {
+            "active_peak_bytes": 269030016,
+            "managed_peak_bytes": 269030016
+          },
+          "prefill": {
+            "active_peak_bytes": 693907200,
+            "managed_peak_bytes": 841383937,
+            "reusable_bytes_at_end": 424897921
+          },
+          "decode": {
+            "active_peak_bytes": 564145984,
+            "managed_peak_bytes": 989229088,
+            "reusable_bytes_at_end": 572743072
+          }
+        }
+      }
+    },
+    "two-requests": {
+      "settings": {
+        "name": "two-requests",
+        "variant": "bf16",
+        "prompt": 3072,
+        "output": 128,
+        "batch": 2,
+        "prefill_step": 1024,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 5000
+      },
+      "process_budget_status": "unverified",
+      "weights_bytes": 269030016,
+      "weight_and_kv": {
+        "weights_bytes": 269030016,
+        "full_attention_kv_bytes_per_token": 46080,
+        "prefill_live_full_attention_kv_bytes": 141557760,
+        "requested_end_live_full_attention_kv_bytes": 147456000
+      },
+      "mlx_allocator_scenarios": {
+        "per_layer_release": {
+          "startup": {
+            "active_peak_bytes": 269030016,
+            "managed_peak_bytes": 269030016
+          },
+          "prefill": {
+            "active_peak_bytes": 444404352,
+            "managed_peak_bytes": 569097602,
+            "reusable_bytes_at_end": 146713346
+          },
+          "decode": {
+            "active_peak_bytes": 422786176,
+            "managed_peak_bytes": 569894400,
+            "reusable_bytes_at_end": 147510144
+          }
+        },
+        "per_forward_release": {
+          "startup": {
+            "active_peak_bytes": 269030016,
+            "managed_peak_bytes": 269030016
+          },
+          "prefill": {
+            "active_peak_bytes": 694104960,
+            "managed_peak_bytes": 847494530,
+            "reusable_bytes_at_end": 425110274
+          },
+          "decode": {
+            "active_peak_bytes": 576140416,
+            "managed_peak_bytes": 1001645568,
+            "reusable_bytes_at_end": 579261312
+          }
+        }
+      }
+    },
+    "affine4-weights": {
+      "settings": {
+        "name": "affine4-weights",
+        "variant": "affine4",
+        "prompt": 6144,
+        "output": 128,
+        "batch": 1,
+        "prefill_step": 1024,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 5000
+      },
+      "process_budget_status": "unverified",
+      "weights_bytes": 75715200,
+      "weight_and_kv": {
+        "weights_bytes": 75715200,
+        "full_attention_kv_bytes_per_token": 23040,
+        "prefill_live_full_attention_kv_bytes": 141557760,
+        "requested_end_live_full_attention_kv_bytes": 144506880
+      },
+      "peak_estimate_unavailable": "The replay currently requires an unquantized checkpoint"
+    },
+    "single-float-kv": {
+      "settings": {
+        "name": "single-float-kv",
+        "variant": "bf16",
+        "prompt": 6144,
+        "output": 128,
+        "batch": 1,
+        "prefill_step": 1024,
+        "clear_cache_after_prefill": false,
+        "single_request": true,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 5000
+      },
+      "process_budget_status": "unverified",
+      "weights_bytes": 269030016,
+      "weight_and_kv": {
+        "weights_bytes": 269030016,
+        "full_attention_kv_bytes_per_token": 23040,
+        "prefill_live_full_attention_kv_bytes": 141557760,
+        "requested_end_live_full_attention_kv_bytes": 144506880
+      },
+      "peak_estimate_unavailable": "Dense BF16 peak replay requires BatchGenerator with floating-point KV"
+    },
+    "single-affine4-kv": {
+      "settings": {
+        "name": "single-affine4-kv",
+        "variant": "bf16",
+        "prompt": 6144,
+        "output": 128,
+        "batch": 1,
+        "prefill_step": 1024,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": 4,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "process_budget_status": "unverified",
+      "weights_bytes": 269030016,
+      "weight_and_kv": {
+        "weights_bytes": 269030016,
+        "conversion": {
+          "after_tokens": 1024,
+          "phase": "prefill",
+          "plain_cache_bytes": 23592960,
+          "quantized_cache_bytes": 6635520
+        },
+        "full_attention_cache": {
+          "prefill": {
+            "cache_tokens_reserved": 6144,
+            "full_attention_kv_bytes": 39813120,
+            "unquantized_full_attention_kv_bytes": 141557760,
+            "peak_cache_storage_bytes": 39813120,
+            "largest_quantized_score": {
+              "query_tokens": 1023,
+              "key_tokens": 6143,
+              "bytes": 113117202
+            }
+          },
+          "decode": {
+            "cache_tokens_reserved": 6400,
+            "full_attention_kv_bytes": 41472000,
+            "unquantized_full_attention_kv_bytes": 147456000,
+            "peak_cache_storage_bytes": 41472000,
+            "largest_quantized_score": {
+              "query_tokens": 1,
+              "key_tokens": 6272,
+              "bytes": 112896
+            }
+          }
+        }
+      },
+      "peak_estimate_unavailable": "Dense BF16 peak replay requires BatchGenerator with floating-point KV"
+    }
+  }
+}
