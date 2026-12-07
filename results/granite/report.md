@@ -18,9 +18,9 @@ uv run --no-project --with matplotlib==3.10.8 python results/granite/plot.py
 
 To recreate the forecast on Apple silicon, use the archived
 [checkpoint metadata and tensor headers](metadata/) and the pinned MLX
-version. The files record the upstream repository IDs and revisions. The
-script reads the archived headers locally and checks the attention path
-with the installed MLX build.
+version. Each checkpoint's metadata records its repository ID, revision, and
+verbatim UTF-8 shard headers, including padding. The script reads those headers
+locally and checks the attention path with the installed MLX build.
 
 ```bash
 run_dir="$(mktemp -d)"

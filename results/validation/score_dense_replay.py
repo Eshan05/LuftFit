@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-INPUTS = Path(__file__).resolve().parent / "inputs/dense-replay"
+HERE = Path(__file__).resolve().parent
 METHODS = (
     ("Weights + KV", "weights_plus_kv", None),
     ("Metadata replay, per layer", "metadata_replay", "per_layer_release"),
@@ -44,6 +44,6 @@ def score(cases, budgets):
 
 
 if __name__ == "__main__":
-    cases = json.loads((INPUTS / "paired-comparison.json").read_text())["cases"]
-    budgets = json.loads((INPUTS / "budget-grid.json").read_text())["budgets_bytes"]
+    cases = json.loads((HERE / "dense-replay.json").read_text())["comparison"]["cases"]
+    budgets = json.loads((HERE / "inputs/dense-replay/budget-grid.json").read_text())["budgets_bytes"]
     print(json.dumps(score(cases, budgets), indent=2))

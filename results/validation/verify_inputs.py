@@ -18,8 +18,12 @@ def main():
         key = (row["study"], row["input"])
         if expected.pop(key, None) != row["original_sha256"]:
             raise SystemExit(f"Unexpected source digest for {key}")
-        source = root / row["path"]
-        if sha256(source.read_bytes()).hexdigest() != row["published_sha256"]:
+        raw = (root / row["path"]).read_bytes()
+        if "json_key" in row:
+            value = json.loads(raw)[row["json_key"]]
+            text = json.dumps(value, indent=2)
+            raw = (text + ("\n" if row.get("trailing_newline", True) else "")).encode()
+        if sha256(raw).hexdigest() != row["published_sha256"]:
             raise SystemExit(f"Archived input digest differs for {row['path']}")
     if expected:
         raise SystemExit(f"Missing archived inputs: {sorted(expected)}")

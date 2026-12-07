@@ -2,11 +2,11 @@
 
 The validation summaries include hashes of their original comparison inputs.
 The [input manifest](../results/validation/inputs/manifest.json) maps them to
-the archived files and records the published hashes where local paths were
-removed. Run `python3 results/validation/verify_inputs.py` from the repository
-root to verify the archived inputs. They let readers check the reported
-comparisons. The [Omni study](../results/omni/report.md) includes the collection
-and scoring commands, and the [Granite study](../results/granite/report.md)
+archived files or to a `json_key` within a study summary. It records the
+published hashes for inputs that were sanitized. Run
+`python3 results/validation/verify_inputs.py` from the repository root to check
+both forms of archived input. The [Omni study](../results/omni/report.md) includes
+collection and scoring commands. The [Granite study](../results/granite/report.md)
 includes a forecast script that uses archived checkpoint headers.
 
 [README](../README.md) · [Usage guide](usage.md)
@@ -20,6 +20,19 @@ The linked JSON files contain saved forecasts, measurements, or scored summaries
 Where we extracted fields from larger files, the archive records the source
 SHA-256 hashes. The [usage guide](usage.md) covers the packaged experiments
 and profilers for collecting new data.
+
+## Rebuild derived results
+
+From the repository root, regenerate the derived scorecards, allocation plans,
+Omni summary, and 128K optimizer forecast. The rebuild checks every output
+against its [published SHA-256](../results/rebuild.sha256). It uses the saved
+measurements and needs no model weights or accelerator.
+
+```bash
+mkdir -p "$HOME/Dump/Scratch"
+work="$(mktemp -d "$HOME/Dump/Scratch/luftfit-rebuild-XXXXXX")"
+uv run --no-project --python 3.12 --with numpy python results/rebuild.py "$work"
+```
 
 ## LFM3 Omni context sweep
 
@@ -61,12 +74,12 @@ Isolated attention probes left the modeled prefill maximum unchanged on these
 workloads. The phase results favor different release schedules.
 
 The [score generator](../results/validation/score_dense_replay.py) uses the
-archived paired readings and 49 budget thresholds. From the repository root,
-rebuild the [scorecard](../results/validation/inputs/dense-replay/budget-scorecard.json).
+archived paired readings and 49 budget thresholds. The scorecard is included in
+the [rebuild](#rebuild-derived-results). To print it on its own, run from the
+repository root.
 
 ```bash
-cmp results/validation/inputs/dense-replay/budget-scorecard.json \
-  <(python3 results/validation/score_dense_replay.py)
+python3 results/validation/score_dense_replay.py
 ```
 
 ## Native Metal buffer reuse

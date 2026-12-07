@@ -27,9 +27,9 @@ def read_metadata(name):
     return json.loads((METADATA / f"{name}.metadata.json").read_bytes())
 
 
-def shard(checkpoint_name, entry):
+def shard(headers, entry):
     name = entry["name"]
-    raw = (METADATA / f"{checkpoint_name}--{name}.header.json").read_bytes()
+    raw = headers[name].encode("utf-8")
     size = len(raw)
     if not 0 < size <= 8 << 20:
         raise ValueError(f"Unexpected header size for {name}")
@@ -46,7 +46,7 @@ def checkpoint(item):
     variant,name=item
     data=read_metadata(name)
     rows=[entry for entry in data["tensors"] if entry["name"].endswith(".safetensors")]
-    pieces = [shard(name, row) for row in rows]
+    pieces = [shard(data["shard_headers"], row) for row in rows]
     return variant,{"repo":data["id"],"revision":data["sha"],"weights_bytes":sum(s["payload_bytes"] for s in pieces),
                     "metadata_bytes_read":sum(s["header_bytes_read"] for s in pieces),"headers":pieces}
 

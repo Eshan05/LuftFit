@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import sys
 
 import matplotlib
 
@@ -11,6 +12,10 @@ import matplotlib.pyplot as plt
 
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+
+from boundary import evaluate_boundary
+
 PROMPT = 1537
 MIB = 1 << 20
 NAMES = {
@@ -24,7 +29,10 @@ MUTED = "#495971"
 
 
 def main():
-    comparison = json.loads((HERE / "marked-window/comparison.json").read_bytes())
+    study = HERE / "marked-window"
+    frozen = json.loads((study / "frozen.json").read_bytes())
+    observations = json.loads((study / "observations.json").read_bytes())
+    comparison = evaluate_boundary(frozen, observations)
     rows = {row["model"]: row for row in comparison["cache_aware"]["rows"] if row["prompt"] == PROMPT}
     forecast = [rows[name]["replay_upper_bytes"] / MIB for name in NAMES]
     measured = [rows[name]["observed_max_bytes"] / MIB for name in NAMES]

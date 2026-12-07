@@ -98,12 +98,11 @@ untested.
 
 [Calibration traces](calibration.json) · [Frozen forecast](frozen.json) ·
 [Ordinary runs and diagnostic traces](observations.json) ·
-[Comparison](comparison.json) · [Paired observer check](observer-check.json).
+[Paired observer check](observer-check.json) · [Rebuild the comparison](../../docs/studies.md#rebuild-derived-results).
 
-To regenerate the archived comparison from the repository root, use Python
-3.11 or newer. Rebuilding the frozen forecasts from an isolated copy of the
-archive took 0.05 seconds and 27.9 MiB peak RSS, including Python startup.
-The replay and scoring output matched the files above byte for byte.
+To check the frozen forecasts from the repository root, use Python 3.11 or
+newer. Rebuilding them from an isolated copy of the archive took 0.05 seconds
+and 27.9 MiB peak RSS, including Python startup.
 
 ```bash
 study=results/architecture-sweep
@@ -111,8 +110,6 @@ mkdir -p "$HOME/Dump/Scratch"
 work="$(mktemp -d "$HOME/Dump/Scratch/luftfit-sweep-score-XXXXXX")"
 python3 "$study/forecast.py" "$study/calibration.json" "$work/frozen.json"
 cmp "$work/frozen.json" "$study/frozen.json"
-python3 "$study/evaluate.py" "$work/frozen.json" "$study/observations.json" "$work/comparison.json"
-cmp "$work/comparison.json" "$study/comparison.json"
 ```
 
 To collect new data, use the pinned Homebrew binaries checked by the

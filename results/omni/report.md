@@ -39,11 +39,10 @@ This is a held-out context sweep on a previously tested model. The peak results 
 
 ## Check the saved forecast
 
-The repository keeps the [frozen forecast](forecast.json), the scored
-[measurement summaries](measurements.json), and the [text config](config.json)
-for the installed checkpoint. The summaries preserve the active-memory peaks
-from Ollama's logs, the sampled footprint statistics, the runner's lifetime
-footprint peaks, and host paging deltas.
+The repository keeps the [frozen forecast](forecast.json), the
+[archived run records](evidence/), and the [text config](config.json) for the
+installed checkpoint. Rebuilding the summary extracts the active-memory
+peaks, sampled footprint statistics, runner lifetime peaks, and host paging deltas.
 
 Run the metadata-only replay from the repository root. The
 `scheduler_queue_peak_bytes` scenario should return 4.36 GiB for the 127,488-token
@@ -58,12 +57,13 @@ uv run --no-project --python 3.12 --with-editable . \
 From the repository root, regenerate `measurements.json` using the
 [archived run records](evidence/). The event logs retain timestamps, token
 counters, and allocator readings. The run records retain memory samples,
-paging totals, and the timing counters used in the report.
+paging totals, and the timing counters used in the report. The
+[full rebuild](../../docs/studies.md#rebuild-derived-results) verifies the summary hash.
 
 ```bash
-run_dir="$(mktemp -d)"
+mkdir -p "$HOME/Dump/Scratch"
+run_dir="$(mktemp -d "$HOME/Dump/Scratch/luftfit-omni-score-XXXXXX")"
 python3 results/omni/summarize.py --output "$run_dir/measurements.json"
-cmp "$run_dir/measurements.json" results/omni/measurements.json
 ```
 
 To collect new measurements, use Apple silicon with Ollama 0.40.19 and the

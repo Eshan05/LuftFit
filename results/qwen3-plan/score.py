@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from statistics import median
 
+from fit_plan import compile_plan
 from replay_plan import estimate
 
 
@@ -115,13 +116,15 @@ def main():
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     suffix = "-followup" if args.round == 2 else ""
-    plan_bytes = (HERE / f"plan{suffix}.json").read_bytes()
+    calibration = json.loads((HERE / f"calibration{suffix}.json").read_bytes())
+    plan = compile_plan(calibration, split_short=args.round == 2)
+    plan_bytes = (json.dumps(plan, indent=2) + "\n").encode()
     forecast_name = "followup-forecast.json" if suffix else "holdout-forecast.json"
     forecast = json.loads((HERE / forecast_name).read_bytes())
     if sha256(plan_bytes).hexdigest() != forecast["plan_sha256"]:
         parser.error("Plan differs from the plan used to freeze the forecast")
     observations = json.loads((HERE / f"observations{suffix}.json").read_bytes())
-    result = compare(forecast, observations, json.loads(plan_bytes))
+    result = compare(forecast, observations, plan)
     result["allocator_check"] = verify_ledger(json.loads((HERE / "allocator-ledger.json").read_bytes()))
     if args.output:
         with args.output.open("x") as out:

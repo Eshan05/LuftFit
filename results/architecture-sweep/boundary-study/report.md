@@ -35,9 +35,8 @@ when every printed peak agreed. The lighter modes recovered the ordinary
 maximum in all three controls. The marked variant still changed the low end
 of the observed Qwen3.5 MoE range. Metal tracing and stack walks both affect
 this comparison, so we score forecasts against ordinary runs with every hook
-disabled. [Five-mode runs](observer-modes.json) ·
-[Direct-caller comparison](observer-caller.json) ·
-[Boundary comparison](observer-boundary.json).
+disabled. The [observer runs](observer-runs.json) contain the five-mode,
+direct-caller, and prefill-boundary captures.
 
 ## Cache-aware replay
 
@@ -59,7 +58,7 @@ on those cases, with zero false fits across 72 hypothetical budgets. A
 nearest-prompt schedule selector on the same inputs issued zero forecasts.
 Interpolation between measured peaks in the same padding state covered all
 40, with **0.55%** median absolute error and zero false fits. It excluded two
-cases that fit their hypothetical budgets. [First retry results](clock-window/comparison.json).
+cases that fit their hypothetical budgets. [First retry observations](clock-window/observations.json).
 
 The final retry records a boundary event when MLX clears its reusable buffers
 immediately after the prefill log. It checks that the allocation ledger
@@ -94,7 +93,7 @@ nearest-prompt schedule selector abstained on all 40 cases with these calibratio
 inputs. On the MoE cases at 1,537 tokens, the replay estimated **136.76 MiB**
 for Qwen3.5 MoE against **136.54 MiB** measured and **183.57 MiB** for GLM-4
 MoE Lite against **183.42 MiB** measured. [Frozen forecasts](marked-window/frozen.json) ·
-[Observations](marked-window/observations.json) · [Comparison](marked-window/comparison.json).
+[Observations](marked-window/observations.json) · [Rebuild the comparisons](../../../docs/studies.md#rebuild-derived-results).
 
 The same-cache interpolation baseline handles more of this within-fixture
 workload. Replay offers a tighter estimate and identifies which allocations
@@ -107,10 +106,10 @@ whole-process footprint, and real out-of-memory behavior remain untested.
 
 From the repository root, use Python 3.11 or newer. The archived inputs
 contain checkpoint metadata, normalized allocation sequences, and hashes of
-the raw observations. Recompiling and scoring them needs no accelerator.
-An isolated copy regenerated both rounds' forecasts and scored results byte
-for byte. Compiling all 40 marked-window forecasts took 0.05 seconds and
-28.7 MiB peak RSS, including Python startup.
+the raw observations. The [rebuild command](../../../docs/studies.md#rebuild-derived-results)
+regenerates the scorecards. Check the frozen forecasts with the commands below.
+Compiling all 40 marked-window forecasts took 0.05 seconds and 28.7 MiB peak
+RSS, including Python startup.
 
 ```bash
 study=results/architecture-sweep
@@ -122,12 +121,10 @@ for round in clock-window marked-window; do
   if [ "$round" = marked-window ]; then flags=(--marker-round); fi
   python3 "$study/boundary.py" freeze "$archive/$round/calibration.json" "$work/$round-frozen.json" "${flags[@]}"
   cmp "$work/$round-frozen.json" "$archive/$round/frozen.json"
-  python3 "$study/boundary.py" score "$work/$round-frozen.json" "$archive/$round/observations.json" "$work/$round-comparison.json"
-  cmp "$work/$round-comparison.json" "$archive/$round/comparison.json"
 done
 ```
 
-Regenerate the README's 1,537-token chart from the marked-window comparison.
+Regenerate the README's 1,537-token chart from the frozen forecasts and measurements.
 
 ```bash
 uv run --no-project --with matplotlib==3.10.8 python results/architecture-sweep/boundary-study/plot.py

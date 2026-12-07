@@ -55,21 +55,27 @@ def audit(plan, readings):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("frozen_plan", type=Path)
-    parser.add_argument("shortlist", type=Path)
+    parser.add_argument("shortlist", type=Path, help="Shortlist capture or archived measurements for both phases")
     parser.add_argument("output", type=Path)
-    parser.add_argument("--manifest", type=Path, help="Optionally run every remaining candidate using local checkpoints")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--manifest", type=Path, help="Run every remaining candidate using local checkpoints")
     parser.add_argument("--trials", type=int, default=3)
     parser.add_argument("--timeout-seconds", type=int, default=120)
-    parser.add_argument("--saved-complement", type=Path)
+    source.add_argument("--saved-complement", type=Path, help="Read complement measurements from a separate capture")
     args = parser.parse_args()
-    if bool(args.manifest) == bool(args.saved_complement):
-        parser.error("Pass either --manifest to collect the complement or --saved-complement to score it")
     if min(args.trials, args.timeout_seconds) < 1:
         parser.error("Trials and timeout must be positive")
     frozen = args.frozen_plan.read_bytes()
+    plan_digest = sha256(frozen).hexdigest()
     plan = json.loads(frozen)
     observed = json.loads(args.shortlist.read_bytes())
-    if plan != {key: value for key, value in observed.items() if key not in {"measurements", "verified_frontier"}}:
+    if "frozen_plan_sha256" in observed:
+        matches_plan = observed["frozen_plan_sha256"] == plan_digest
+    else:
+        matches_plan = plan == {
+            key: value for key, value in observed.items() if key not in {"measurements", "verified_frontier"}
+        }
+    if not matches_plan:
         raise ValueError("Shortlist measurements do not reference the frozen plan")
     readings = observed["measurements"]
     if set(readings) != {row["name"] for row in plan["shortlist"]}:
@@ -80,14 +86,18 @@ def main():
         variants = load_variants(json.loads(args.manifest.read_bytes()), args.manifest.parent)
         complement = verify(items, variants, remaining, plan["working_process_budget_bytes"],
                             plan["decode_p95_budget_bytes"], args.trials, args.timeout_seconds) if remaining else {}
-    else:
+    elif args.saved_complement:
         saved = json.loads(args.saved_complement.read_bytes())
-        if "frozen_plan_sha256" in saved and saved["frozen_plan_sha256"] != sha256(frozen).hexdigest():
+        if "frozen_plan_sha256" in saved and saved["frozen_plan_sha256"] != plan_digest:
             raise ValueError("Saved complement references a different frozen plan")
         complement = saved.get("complement", saved)
+    elif "complement" in observed:
+        complement = observed["complement"]
+    else:
+        parser.error("Pass an archive containing the complement, --saved-complement, or --manifest")
     if readings.keys() & complement.keys():
         raise ValueError("Shortlist and complement measurements overlap")
-    results = {"frozen_plan_sha256": sha256(frozen).hexdigest(), "comparison": audit(plan, readings | complement),
+    results = {"frozen_plan_sha256": plan_digest, "comparison": audit(plan, readings | complement),
                "complement": complement}
     with args.output.open("x") as target:
         target.write(json.dumps(results, indent=2) + "\n")

@@ -7,5 +7,258 @@
     "GPUStack Granite Q6_K at 8192 tokens": "9a2c5678ab9e7e3f997ccb5acfa50e81c51e3d60d137ea60153f61e8a9e9f6a5",
     "GPUStack Granite Q6_K at 16384 tokens": "e7555b5601ad77bf690b6e152e7e3bc6c47894126d834d5f4dc18a61f8024f75",
     "Ollama Omni scheduler estimate": "47a4e2375198b7e9f3bca04e689c6bc51acd2c3599a2fd369f0a724cf10f2a1a"
+  },
+  "llmfit_gemma12_32768": {
+    "estimate_notice": "Estimate-based output using current llmfit fit/speed heuristics; not an exact benchmark.",
+    "model_name": "google/gemma-4-12B-it",
+    "provider": "Google",
+    "context": 32768,
+    "quantization": "mlx-4bit",
+    "disk_size_gb": 6.5778516232,
+    "kv_quant": "fp16",
+    "target_tps": null,
+    "minimum": {
+      "vram_gb": 19.0778516232,
+      "ram_gb": 8.0,
+      "cpu_cores": 4
+    },
+    "kv_alternatives": [
+      {
+        "kv_quant": "fp16",
+        "memory_required_gb": 19.0778516232,
+        "kv_cache_gb": 12.0,
+        "savings_fraction": 0.0,
+        "note": null,
+        "supported": true
+      },
+      {
+        "kv_quant": "fp8",
+        "memory_required_gb": 13.0778516232,
+        "kv_cache_gb": 6.0,
+        "savings_fraction": 0.5,
+        "note": "vLLM and llama.cpp builds with fp8 KV support",
+        "supported": true
+      },
+      {
+        "kv_quant": "q8_0",
+        "memory_required_gb": 13.4528516232,
+        "kv_cache_gb": 6.375,
+        "savings_fraction": 0.46875,
+        "note": "llama.cpp --cache-type-k q8_0 --cache-type-v q8_0",
+        "supported": true
+      },
+      {
+        "kv_quant": "q4_0",
+        "memory_required_gb": 10.4528516232,
+        "kv_cache_gb": 3.375,
+        "savings_fraction": 0.71875,
+        "note": "llama.cpp --cache-type-k q4_0 --cache-type-v q4_0 (quality drop)",
+        "supported": true
+      },
+      {
+        "kv_quant": "tq",
+        "memory_required_gb": 9.1178516232,
+        "kv_cache_gb": 2.04,
+        "savings_fraction": 0.83,
+        "note": "Experimental: not in upstream vLLM, see 0xSero/turboquant; requires vLLM + CUDA",
+        "supported": false
+      }
+    ]
+  },
+  "llmfit_gemma12_65536": {
+    "estimate_notice": "Estimate-based output using current llmfit fit/speed heuristics; not an exact benchmark.",
+    "model_name": "google/gemma-4-12B-it",
+    "provider": "Google",
+    "context": 65536,
+    "quantization": "mlx-4bit",
+    "disk_size_gb": 6.5778516232,
+    "kv_quant": "fp16",
+    "target_tps": null,
+    "minimum": {
+      "vram_gb": 31.0778516232,
+      "ram_gb": 8.0,
+      "cpu_cores": 4
+    },
+    "kv_alternatives": [
+      {
+        "kv_quant": "fp16",
+        "memory_required_gb": 31.0778516232,
+        "kv_cache_gb": 24.0,
+        "savings_fraction": 0.0,
+        "note": null,
+        "supported": true
+      },
+      {
+        "kv_quant": "fp8",
+        "memory_required_gb": 19.0778516232,
+        "kv_cache_gb": 12.0,
+        "savings_fraction": 0.5,
+        "note": "vLLM and llama.cpp builds with fp8 KV support",
+        "supported": true
+      },
+      {
+        "kv_quant": "q8_0",
+        "memory_required_gb": 19.8278516232,
+        "kv_cache_gb": 12.75,
+        "savings_fraction": 0.46875,
+        "note": "llama.cpp --cache-type-k q8_0 --cache-type-v q8_0",
+        "supported": true
+      },
+      {
+        "kv_quant": "q4_0",
+        "memory_required_gb": 13.8278516232,
+        "kv_cache_gb": 6.75,
+        "savings_fraction": 0.71875,
+        "note": "llama.cpp --cache-type-k q4_0 --cache-type-v q4_0 (quality drop)",
+        "supported": true
+      },
+      {
+        "kv_quant": "tq",
+        "memory_required_gb": 11.1578516232,
+        "kv_cache_gb": 4.08,
+        "savings_fraction": 0.83,
+        "note": "Experimental: not in upstream vLLM, see 0xSero/turboquant; requires vLLM + CUDA",
+        "supported": false
+      }
+    ]
+  },
+  "llmfit_gemma12_131072": {
+    "estimate_notice": "Estimate-based output using current llmfit fit/speed heuristics; not an exact benchmark.",
+    "model_name": "google/gemma-4-12B-it",
+    "provider": "Google",
+    "context": 131072,
+    "quantization": "mlx-4bit",
+    "disk_size_gb": 6.5778516232,
+    "kv_quant": "fp16",
+    "target_tps": null,
+    "minimum": {
+      "vram_gb": 55.0778516232,
+      "ram_gb": 11.01557032464,
+      "cpu_cores": 4
+    },
+    "kv_alternatives": [
+      {
+        "kv_quant": "fp16",
+        "memory_required_gb": 55.0778516232,
+        "kv_cache_gb": 48.0,
+        "savings_fraction": 0.0,
+        "note": null,
+        "supported": true
+      },
+      {
+        "kv_quant": "fp8",
+        "memory_required_gb": 31.0778516232,
+        "kv_cache_gb": 24.0,
+        "savings_fraction": 0.5,
+        "note": "vLLM and llama.cpp builds with fp8 KV support",
+        "supported": true
+      },
+      {
+        "kv_quant": "q8_0",
+        "memory_required_gb": 32.5778516232,
+        "kv_cache_gb": 25.5,
+        "savings_fraction": 0.46875,
+        "note": "llama.cpp --cache-type-k q8_0 --cache-type-v q8_0",
+        "supported": true
+      },
+      {
+        "kv_quant": "q4_0",
+        "memory_required_gb": 20.5778516232,
+        "kv_cache_gb": 13.5,
+        "savings_fraction": 0.71875,
+        "note": "llama.cpp --cache-type-k q4_0 --cache-type-v q4_0 (quality drop)",
+        "supported": true
+      },
+      {
+        "kv_quant": "tq",
+        "memory_required_gb": 15.237851623200001,
+        "kv_cache_gb": 8.16,
+        "savings_fraction": 0.83,
+        "note": "Experimental: not in upstream vLLM, see 0xSero/turboquant; requires vLLM + CUDA",
+        "supported": false
+      }
+    ]
+  },
+  "gpustack_granite_8192": {
+    "estimate": {
+      "items": [
+        {
+          "offloadLayers": 41,
+          "fullOffloaded": true,
+          "ram": {
+            "handleLayers": 0,
+            "handleLastLayer": -1,
+            "handleOutputLayer": false,
+            "remote": false,
+            "position": 0,
+            "uma": 487699600,
+            "nonuma": 644986000
+          },
+          "vrams": [
+            {
+              "handleLayers": 40,
+              "handleLastLayer": 39,
+              "handleOutputLayer": true,
+              "remote": false,
+              "position": 0,
+              "uma": 1342177280,
+              "nonuma": 8634189824
+            }
+          ]
+        }
+      ],
+      "type": "model",
+      "architecture": "granite",
+      "contextSize": 8192,
+      "flashAttention": true,
+      "noMMap": false,
+      "embeddingOnly": false,
+      "reranking": false,
+      "decision": false,
+      "distributable": true,
+      "logicalBatchSize": 2048,
+      "physicalBatchSize": 512
+    }
+  },
+  "gpustack_granite_16384": {
+    "estimate": {
+      "items": [
+        {
+          "offloadLayers": 41,
+          "fullOffloaded": true,
+          "ram": {
+            "handleLayers": 0,
+            "handleLastLayer": -1,
+            "handleOutputLayer": false,
+            "remote": false,
+            "position": 0,
+            "uma": 504476816,
+            "nonuma": 661763216
+          },
+          "vrams": [
+            {
+              "handleLayers": 40,
+              "handleLastLayer": 39,
+              "handleOutputLayer": true,
+              "remote": false,
+              "position": 0,
+              "uma": 2684354560,
+              "nonuma": 10001532928
+            }
+          ]
+        }
+      ],
+      "type": "model",
+      "architecture": "granite",
+      "contextSize": 16384,
+      "flashAttention": true,
+      "noMMap": false,
+      "embeddingOnly": false,
+      "reranking": false,
+      "decision": false,
+      "distributable": true,
+      "logicalBatchSize": 2048,
+      "physicalBatchSize": 512
+    }
   }
 }

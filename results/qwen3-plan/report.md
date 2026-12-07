@@ -25,8 +25,8 @@ and every generated estimate matched the log at **0.01 MiB** precision. The
 two unsupported workloads per holdout
 had a partial chunk of 1,023 or 1,280 queries. The hand-written path produced
 a number for both, so the generated plan still has narrower coverage.
-[First forecast](holdout-forecast.json) · [First scorecard](comparison.json) ·
-[Follow-up forecast](followup-forecast.json) · [Follow-up scorecard](comparison-followup.json).
+[First forecast](holdout-forecast.json) · [Follow-up forecast](followup-forecast.json) ·
+[Rebuild both scorecards](../../docs/studies.md#rebuild-derived-results).
 
 The first plan accepted the 2,817-token prompt, whose 768-query tail
 switched eight `gg2_copybfloat16bfloat16` dispatches to
@@ -66,27 +66,26 @@ coverage on a new runtime or model family requires another test.
 
 From the repository root, compile both plans and score the frozen forecasts
 with Python. The archived inputs contain metadata, counters, and anonymized
-allocation records.
+allocation records. The scorer checks that the recompiled plan matches the
+hash in the frozen forecast. The [full rebuild](../../docs/studies.md#rebuild-derived-results)
+also verifies the generated plans and scorecards against their published hashes.
 
 ```bash
 study=results/qwen3-plan
-work="$(mktemp -d)"
+mkdir -p "$HOME/Dump/Scratch"
+work="$(mktemp -d "$HOME/Dump/Scratch/luftfit-qwen3-plan-XXXXXX")"
 python3 "$study/fit_plan.py" "$study/calibration.json" --output "$work/plan.json"
 python3 "$study/fit_plan.py" "$study/calibration-followup.json" --split-short \
   --output "$work/plan-followup.json"
-cmp "$work/plan.json" "$study/plan.json"
-cmp "$work/plan-followup.json" "$study/plan-followup.json"
 python3 "$study/score.py" --round 1 --output "$work/comparison.json"
 python3 "$study/score.py" --round 2 --output "$work/comparison-followup.json"
-cmp "$work/comparison.json" "$study/comparison.json"
-cmp "$work/comparison-followup.json" "$study/comparison-followup.json"
 ```
 
 Run a metadata-only forecast using one of the saved checkpoint layouts.
 
 ```bash
 python3 results/qwen3-plan/replay_plan.py \
-  --plan results/qwen3-plan/plan-followup.json \
+  --plan "$work/plan-followup.json" \
   --metadata results/qwen3-plan/followup-forecast.json --prompt 7937
 ```
 

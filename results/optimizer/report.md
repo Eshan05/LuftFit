@@ -46,18 +46,17 @@ recovers the full measured frontier.
 
 [SmolLM2 search](heldout-smollm2/search.json) ·
 [Frozen plan](heldout-smollm2/frozen.json) ·
-[Shortlist measurements](heldout-smollm2/shortlist.json) ·
-[Full-grid audit](heldout-smollm2/audit.json).
+[Shortlist and complement measurements](heldout-smollm2/measurements.json).
 
 [Qwen3 search](heldout-qwen3/search.json) ·
 [Frozen plan](heldout-qwen3/frozen.json) ·
-[Shortlist measurements](heldout-qwen3/shortlist.json) ·
-[Full-grid audit](heldout-qwen3/audit.json).
+[Shortlist and complement measurements](heldout-qwen3/measurements.json).
 
 ## Reproduce
 
-Regenerate both plans and audit scores from the repository root. This part
-uses Python 3.11 or newer and does not load a checkpoint.
+The [rebuild command](../../docs/studies.md#rebuild-derived-results) regenerates
+both audit scorecards. To check the frozen plans themselves, use Python 3.11 or
+newer with NumPy and run from the repository root.
 
 ```bash
 mkdir -p "$HOME/Dump/Scratch"
@@ -69,23 +68,19 @@ for spec in heldout-smollm2:768:640 heldout-qwen3:300:220; do
     --budget-mib "$budget" --decode-p95-budget-mib "$p95" --shortlist 5 \
     --freeze "$work/$name-frozen.json" > /dev/null
   cmp "$study/frozen.json" "$work/$name-frozen.json"
-  PYTHONPATH=src python3 results/optimizer/evaluate.py "$work/$name-frozen.json" \
-    "$study/shortlist.json" "$work/$name-audit.json" --saved-complement "$study/audit.json"
-  cmp "$study/audit.json" "$work/$name-audit.json"
 done
 ```
 
 The synthetic 128K case took **0.58 seconds** and **23.5 MiB** peak RSS
 on Apple M5, including Python startup. The archive includes the
-[12-candidate search](cost-128k/search.json), [forecast](cost-128k/forecast.json),
-and [original timing](cost-128k/timing.json). Recheck the forecast and measure
-the cost on macOS with the same `work` directory.
+[12-candidate search](cost-128k/search.json) and [original timing](cost-128k/timing.json).
+The full rebuild verifies the 128K forecast. Measure the cost on macOS with the
+same `work` directory.
 
 ```bash
 cost=results/optimizer/cost-128k
 PYTHONPATH=src /usr/bin/time -l python3 -m luftfit.mlx_optimize "$cost/search.json" \
   --budget-mib 4096 > "$work/cost-128k.json"
-cmp "$cost/forecast.json" "$work/cost-128k.json"
 ```
 
 For live verification, use the SmolLM2 checkpoint variants from the

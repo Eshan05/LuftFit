@@ -9,30 +9,28 @@
   {
     "study": "decode-transition",
     "input": "frozen forecast",
-    "path": "results/validation/inputs/decode-transition/frozen-forecast.json",
+    "path": "results/validation/decode-transition.json",
     "original_sha256": "fed4be24373dbe712aba4fa3c6816282af4344f07b14d5197971934ef8af3e9e",
-    "published_sha256": "fed4be24373dbe712aba4fa3c6816282af4344f07b14d5197971934ef8af3e9e"
+    "published_sha256": "fed4be24373dbe712aba4fa3c6816282af4344f07b14d5197971934ef8af3e9e",
+    "json_key": "forecast",
+    "trailing_newline": false
   },
   {
     "study": "decode-transition",
     "input": "capacity trace",
-    "path": "results/validation/inputs/decode-transition/capacity-trace.json",
+    "path": "results/validation/decode-transition.json",
     "original_sha256": "2ad2583070e5af6f550b332ce1a242300764027bf003e6d896f77b0a2ea0913c",
-    "published_sha256": "2ad2583070e5af6f550b332ce1a242300764027bf003e6d896f77b0a2ea0913c"
+    "published_sha256": "2ad2583070e5af6f550b332ce1a242300764027bf003e6d896f77b0a2ea0913c",
+    "json_key": "capacities",
+    "trailing_newline": false
   },
   {
     "study": "dense-replay",
     "input": "paired comparison",
-    "path": "results/validation/inputs/dense-replay/paired-comparison.json",
+    "path": "results/validation/dense-replay.json",
     "original_sha256": "d2ca791fe28305cea9b3cc1ba680a29007776ac1edb3ee87b4cd260107aa3967",
-    "published_sha256": "d2ca791fe28305cea9b3cc1ba680a29007776ac1edb3ee87b4cd260107aa3967"
-  },
-  {
-    "study": "dense-replay",
-    "input": "budget scorecard",
-    "path": "results/validation/inputs/dense-replay/budget-scorecard.json",
-    "original_sha256": "d58ebf9b381a740157ef6c12eb02ff4354d1e02916663ee1bb3e5404e7ab067c",
-    "published_sha256": "d58ebf9b381a740157ef6c12eb02ff4354d1e02916663ee1bb3e5404e7ab067c"
+    "published_sha256": "d2ca791fe28305cea9b3cc1ba680a29007776ac1edb3ee87b4cd260107aa3967",
+    "json_key": "comparison"
   },
   {
     "study": "moe",
@@ -44,9 +42,10 @@
   {
     "study": "native-reuse",
     "input": "Qwen3 and Omni comparison",
-    "path": "results/validation/inputs/native-reuse/qwen3-and-omni-comparison.json",
+    "path": "results/validation/native-reuse.json",
     "original_sha256": "7d3eae7391f814d958519340f3db527ad8143fd412754a2195cbdb9dd0622d19",
-    "published_sha256": "7d3eae7391f814d958519340f3db527ad8143fd412754a2195cbdb9dd0622d19"
+    "published_sha256": "7d3eae7391f814d958519340f3db527ad8143fd412754a2195cbdb9dd0622d19",
+    "json_key": "qwen3_and_omni"
   },
   {
     "study": "native-reuse",
@@ -58,9 +57,10 @@
   {
     "study": "native-reuse",
     "input": "physical Metal binding comparison",
-    "path": "results/validation/inputs/native-reuse/physical-metal-binding-comparison.json",
+    "path": "results/validation/native-reuse.json",
     "original_sha256": "46cfa0e2e05aaa4cf64ef0385f43844d4bd9dc4b7e15e06b2924107fd989e0cd",
-    "published_sha256": "46cfa0e2e05aaa4cf64ef0385f43844d4bd9dc4b7e15e06b2924107fd989e0cd"
+    "published_sha256": "46cfa0e2e05aaa4cf64ef0385f43844d4bd9dc4b7e15e06b2924107fd989e0cd",
+    "json_key": "timing_and_binding"
   },
   {
     "study": "phase-p95",
@@ -72,23 +72,26 @@
   {
     "study": "process-footprint",
     "input": "frozen holdout comparison",
-    "path": "results/validation/inputs/process-footprint/frozen-holdout-comparison.json",
+    "path": "results/validation/process-footprint.json",
     "original_sha256": "74834da1522a4327646593b59de5e9a12907f573ad00158a094527db9d8c954b",
-    "published_sha256": "74834da1522a4327646593b59de5e9a12907f573ad00158a094527db9d8c954b"
+    "published_sha256": "74834da1522a4327646593b59de5e9a12907f573ad00158a094527db9d8c954b",
+    "json_key": "comparison"
   },
   {
     "study": "process-footprint",
     "input": "synchronized Omni comparison",
-    "path": "results/validation/inputs/process-footprint/synchronized-omni-comparison.json",
+    "path": "results/validation/process-footprint.json",
     "original_sha256": "5f7b6d8d82d6688ad2af726a536d7e433d46e6c7ad51b63517e8debeef889b28",
-    "published_sha256": "5f7b6d8d82d6688ad2af726a536d7e433d46e6c7ad51b63517e8debeef889b28"
+    "published_sha256": "5f7b6d8d82d6688ad2af726a536d7e433d46e6c7ad51b63517e8debeef889b28",
+    "json_key": "paired_omni"
   },
   {
     "study": "process-footprint",
     "input": "1 GiB repeat runs",
-    "path": "results/validation/inputs/process-footprint/1-gib-repeat-runs.json",
+    "path": "results/validation/process-footprint.json",
     "original_sha256": "850c4d3684f78cec565d98b483e99069cd201e3044814d0b08633bbc54f1eab8",
-    "published_sha256": "850c4d3684f78cec565d98b483e99069cd201e3044814d0b08633bbc54f1eab8"
+    "published_sha256": "850c4d3684f78cec565d98b483e99069cd201e3044814d0b08633bbc54f1eab8",
+    "json_key": "boundary_repeats"
   },
   {
     "study": "public-comparison",
@@ -128,16 +131,18 @@
   {
     "study": "quantized-kv",
     "input": "frozen forecast",
-    "path": "results/validation/inputs/quantized-kv/frozen-forecast.json",
+    "path": "results/validation/quantized-kv.json",
     "original_sha256": "9c62f1705ca881e00afaacc1e5212ab7179abc38f95e2106293e178fcd6634e6",
-    "published_sha256": "9c62f1705ca881e00afaacc1e5212ab7179abc38f95e2106293e178fcd6634e6"
+    "published_sha256": "9c62f1705ca881e00afaacc1e5212ab7179abc38f95e2106293e178fcd6634e6",
+    "json_key": "forecast"
   },
   {
     "study": "quantized-kv",
     "input": "observed component sizes",
-    "path": "results/validation/inputs/quantized-kv/observed-component-sizes.json",
+    "path": "results/validation/quantized-kv.json",
     "original_sha256": "f76889d911bd6796688dc75e5d0e1365508ea75fe33032459540fe3cb3c30ad4",
-    "published_sha256": "f76889d911bd6796688dc75e5d0e1365508ea75fe33032459540fe3cb3c30ad4"
+    "published_sha256": "f76889d911bd6796688dc75e5d0e1365508ea75fe33032459540fe3cb3c30ad4",
+    "json_key": "observations"
   },
   {
     "study": "quantized-weights",
@@ -149,23 +154,26 @@
   {
     "study": "quantized-weights",
     "input": "verified tensor layout",
-    "path": "results/validation/inputs/quantized-weights/verified-tensor-layout.json",
+    "path": "results/validation/quantized-weights.json",
     "original_sha256": "2df646be043190d6fcfcd45150f71c9ce86b55c047fa978b1d75b4fd4b45769f",
-    "published_sha256": "2df646be043190d6fcfcd45150f71c9ce86b55c047fa978b1d75b4fd4b45769f"
+    "published_sha256": "2df646be043190d6fcfcd45150f71c9ce86b55c047fa978b1d75b4fd4b45769f",
+    "json_key": "tensor_layout"
   },
   {
     "study": "selected-chunk",
     "input": "frozen forecast",
-    "path": "results/validation/inputs/selected-chunk/frozen-forecast.json",
+    "path": "results/validation/selected-chunk.json",
     "original_sha256": "9832a1c5ac16f295d64550792ff32da4be2941d9e7697b03a21a1f95dc5c23a2",
-    "published_sha256": "9832a1c5ac16f295d64550792ff32da4be2941d9e7697b03a21a1f95dc5c23a2"
+    "published_sha256": "9832a1c5ac16f295d64550792ff32da4be2941d9e7697b03a21a1f95dc5c23a2",
+    "json_key": "forecast"
   },
   {
     "study": "selected-chunk",
     "input": "scored results",
-    "path": "results/validation/inputs/selected-chunk/scored-results.json",
+    "path": "results/validation/selected-chunk.json",
     "original_sha256": "37d039dc23ff1ec8bce209e6b2543b2ae19692c79dc330fda35ad70d3ed9d53e",
-    "published_sha256": "37d039dc23ff1ec8bce209e6b2543b2ae19692c79dc330fda35ad70d3ed9d53e"
+    "published_sha256": "37d039dc23ff1ec8bce209e6b2543b2ae19692c79dc330fda35ad70d3ed9d53e",
+    "json_key": "results"
   },
   {
     "study": "tokenizer",
@@ -191,37 +199,42 @@
   {
     "study": "peer-comparison",
     "input": "llmfit Gemma 4 12B at 32768 tokens",
-    "path": "results/validation/inputs/peer-comparison/llmfit-gemma12-32768.json",
+    "path": "results/validation/peer-comparison.json",
     "original_sha256": "1d4c96030ae5488d96b6b8a85b27cc3d009a8af25a95797c717616920e56ca8b",
-    "published_sha256": "a88537ae671809149d587bfc1bd0fd745a0d4bb32b0eee40490aa3b484f462b3"
+    "published_sha256": "a88537ae671809149d587bfc1bd0fd745a0d4bb32b0eee40490aa3b484f462b3",
+    "json_key": "llmfit_gemma12_32768"
   },
   {
     "study": "peer-comparison",
     "input": "llmfit Gemma 4 12B at 65536 tokens",
-    "path": "results/validation/inputs/peer-comparison/llmfit-gemma12-65536.json",
+    "path": "results/validation/peer-comparison.json",
     "original_sha256": "7aca07e1948fbb7caa04c5b91f366eaa1e06f17de70df38f41eadea7e31d1e1a",
-    "published_sha256": "fda4a5b9160ea8d02e4d4f04268c3719d004f1cc360487e0b73e5accd1f00cc7"
+    "published_sha256": "fda4a5b9160ea8d02e4d4f04268c3719d004f1cc360487e0b73e5accd1f00cc7",
+    "json_key": "llmfit_gemma12_65536"
   },
   {
     "study": "peer-comparison",
     "input": "llmfit Gemma 4 12B at 131072 tokens",
-    "path": "results/validation/inputs/peer-comparison/llmfit-gemma12-131072.json",
+    "path": "results/validation/peer-comparison.json",
     "original_sha256": "126fa5c8bbbe7230f68493185b9bf218f819497594023420ae2aaef8785833d2",
-    "published_sha256": "3703e6c83dbb63473903e78319d7148da752429fa7a31eea69aba7bebc58972b"
+    "published_sha256": "3703e6c83dbb63473903e78319d7148da752429fa7a31eea69aba7bebc58972b",
+    "json_key": "llmfit_gemma12_131072"
   },
   {
     "study": "peer-comparison",
     "input": "GPUStack Granite Q6_K at 8192 tokens",
-    "path": "results/validation/inputs/peer-comparison/gpustack-granite-8192-flash-attention.json",
+    "path": "results/validation/peer-comparison.json",
     "original_sha256": "9a2c5678ab9e7e3f997ccb5acfa50e81c51e3d60d137ea60153f61e8a9e9f6a5",
-    "published_sha256": "9a2c5678ab9e7e3f997ccb5acfa50e81c51e3d60d137ea60153f61e8a9e9f6a5"
+    "published_sha256": "9a2c5678ab9e7e3f997ccb5acfa50e81c51e3d60d137ea60153f61e8a9e9f6a5",
+    "json_key": "gpustack_granite_8192"
   },
   {
     "study": "peer-comparison",
     "input": "GPUStack Granite Q6_K at 16384 tokens",
-    "path": "results/validation/inputs/peer-comparison/gpustack-granite-16384-flash-attention.json",
+    "path": "results/validation/peer-comparison.json",
     "original_sha256": "e7555b5601ad77bf690b6e152e7e3bc6c47894126d834d5f4dc18a61f8024f75",
-    "published_sha256": "e7555b5601ad77bf690b6e152e7e3bc6c47894126d834d5f4dc18a61f8024f75"
+    "published_sha256": "e7555b5601ad77bf690b6e152e7e3bc6c47894126d834d5f4dc18a61f8024f75",
+    "json_key": "gpustack_granite_16384"
   },
   {
     "study": "peer-comparison",

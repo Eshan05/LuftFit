@@ -2,8 +2,10 @@
 
 These outputs support the [estimator comparisons](../../../../docs/studies.md#comparisons-with-other-estimators).
 The [input manifest](../manifest.json) records the original and archived hashes.
-The llmfit files retain model and plan fields and omit machine-dependent fit,
-speed, and upgrade suggestions. The GPUStack and Ollama outputs are complete.
+The [comparison archive](../../peer-comparison.json) groups llmfit and GPUStack
+outputs by tool and context length. The llmfit records retain model and plan
+fields and omit machine-dependent fit, speed, and upgrade suggestions. The
+GPUStack and [Ollama outputs](ollama-estimate.jsonl) are complete.
 
 ## llmfit
 

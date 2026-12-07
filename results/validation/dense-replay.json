@@ -1,7 +1,6 @@
 {
   "source_sha256": {
     "paired comparison": "d2ca791fe28305cea9b3cc1ba680a29007776ac1edb3ee87b4cd260107aa3967",
-    "budget scorecard": "d58ebf9b381a740157ef6c12eb02ff4354d1e02916663ee1bb3e5404e7ab067c",
     "frozen budget grid": "89e0abdaa0a3b14d1e01c85d3a5d860e1f13949c0d1e785e1a717110b2afc4d2"
   },
   "comparison": {
@@ -668,71 +667,5 @@
         }
       }
     ]
-  },
-  "scores": {
-    "prefill": {
-      "Weights + KV": {
-        "median_absolute_error_pct": 52.3446389738788,
-        "false_fits": 97,
-        "false_rejects": 0,
-        "case_budget_pairs": 294
-      },
-      "Metadata replay, per layer": {
-        "median_absolute_error_pct": 47.95621975539823,
-        "false_fits": 89,
-        "false_rejects": 0,
-        "case_budget_pairs": 294
-      },
-      "Metadata replay, per forward": {
-        "median_absolute_error_pct": 22.290544068979408,
-        "false_fits": 37,
-        "false_rejects": 1,
-        "case_budget_pairs": 294
-      },
-      "Probed replay, per layer": {
-        "median_absolute_error_pct": 47.95621975539823,
-        "false_fits": 89,
-        "false_rejects": 0,
-        "case_budget_pairs": 294
-      },
-      "Probed replay, per forward": {
-        "median_absolute_error_pct": 22.290544068979408,
-        "false_fits": 37,
-        "false_rejects": 1,
-        "case_budget_pairs": 294
-      }
-    },
-    "decode": {
-      "Weights + KV": {
-        "median_absolute_error_pct": 3.2014369597796084,
-        "false_fits": 8,
-        "false_rejects": 0,
-        "case_budget_pairs": 294
-      },
-      "Metadata replay, per layer": {
-        "median_absolute_error_pct": 0.9430723125758146,
-        "false_fits": 7,
-        "false_rejects": 0,
-        "case_budget_pairs": 294
-      },
-      "Metadata replay, per forward": {
-        "median_absolute_error_pct": 28.03309425944968,
-        "false_fits": 1,
-        "false_rejects": 27,
-        "case_budget_pairs": 294
-      },
-      "Probed replay, per layer": {
-        "median_absolute_error_pct": 0.8910420659300887,
-        "false_fits": 7,
-        "false_rejects": 0,
-        "case_budget_pairs": 294
-      },
-      "Probed replay, per forward": {
-        "median_absolute_error_pct": 28.03309425944968,
-        "false_fits": 1,
-        "false_rejects": 27,
-        "case_budget_pairs": 294
-      }
-    }
   }
 }
