@@ -1,0 +1,11 @@
+{
+  "scope": "Estimator outputs for Gemma 4 12B, Granite 4.2 8B Q6_K, and LFM3 Omni.",
+  "source_sha256": {
+    "llmfit Gemma 4 12B at 32768 tokens": "1d4c96030ae5488d96b6b8a85b27cc3d009a8af25a95797c717616920e56ca8b",
+    "llmfit Gemma 4 12B at 65536 tokens": "7aca07e1948fbb7caa04c5b91f366eaa1e06f17de70df38f41eadea7e31d1e1a",
+    "llmfit Gemma 4 12B at 131072 tokens": "126fa5c8bbbe7230f68493185b9bf218f819497594023420ae2aaef8785833d2",
+    "GPUStack Granite Q6_K at 8192 tokens": "9a2c5678ab9e7e3f997ccb5acfa50e81c51e3d60d137ea60153f61e8a9e9f6a5",
+    "GPUStack Granite Q6_K at 16384 tokens": "e7555b5601ad77bf690b6e152e7e3bc6c47894126d834d5f4dc18a61f8024f75",
+    "Ollama Omni scheduler estimate": "47a4e2375198b7e9f3bca04e689c6bc51acd2c3599a2fd369f0a724cf10f2a1a"
+  }
+}

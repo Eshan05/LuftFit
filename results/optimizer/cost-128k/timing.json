@@ -1,0 +1,7 @@
+{
+  "hardware": "Apple M5",
+  "candidates": 12,
+  "wall_seconds": 0.58,
+  "peak_rss_bytes": 24625152,
+  "includes_python_startup": true
+}

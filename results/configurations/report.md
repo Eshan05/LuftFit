@@ -45,11 +45,19 @@ PYTHONPATH=src python3 -m luftfit.mlx_configurations results/configurations/mani
   --budget-mib 768 --decode-p95-budget-mib 640
 ```
 
-To rerun profiling on Apple silicon, use an existing SmolLM2-135M BF16
-checkpoint and its affine 4-bit conversion with group size 64. The
-[source record](sources.json) gives the tensor payload sizes and file hashes.
-Set `bf16_checkpoint` and `affine4_checkpoint` to the absolute paths of those
-directories, then run from the repository root.
+To rerun profiling on Apple silicon, set `bf16_checkpoint` to a local snapshot of
+the [pinned SmolLM2-135M revision](https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/28e66ca6931668447a3bac213f23d990ad3b0e2b).
+Set `affine4_checkpoint` to the absolute path of a new directory. The
+[export script](export_affine4.py) converts the local weights to affine 4-bit
+with group size 64 and verifies both files against the [source record](sources.json).
+Run from the repository root.
+
+```bash
+uv run --no-project --python 3.12 --with mlx==0.32.5 --with mlx-lm==0.32.2 \
+  python results/configurations/export_affine4.py "$bf16_checkpoint" "$affine4_checkpoint"
+```
+
+With both checkpoints present, run the sweep.
 
 ```bash
 mkdir -p "$HOME/Dump/Scratch"

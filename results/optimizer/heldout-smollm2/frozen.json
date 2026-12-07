@@ -1,0 +1,580 @@
+{
+  "runtime": "MLX-LM",
+  "working_process_budget_bytes": 805306368,
+  "decode_p95_budget_bytes": 671088640,
+  "process_reserve_bytes_for_prioritization": 0,
+  "rejected_constraints": {},
+  "candidates": [
+    {
+      "case": {
+        "name": "candidate-0001",
+        "variant": "bf16",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 512,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 395127936,
+      "memory_priority_bytes": 777017233,
+      "memory_evidence": "dense_allocator_replay",
+      "prefill_traffic_bytes": 4124915712,
+      "decode_traffic_per_request_bytes": 395127936,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 777017233
+    },
+    {
+      "case": {
+        "name": "candidate-0002",
+        "variant": "bf16",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 512,
+        "clear_cache_after_prefill": true,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 395127936,
+      "memory_priority_bytes": 776501763,
+      "memory_evidence": "dense_allocator_replay",
+      "prefill_traffic_bytes": 4124915712,
+      "decode_traffic_per_request_bytes": 395127936,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 529280398
+    },
+    {
+      "case": {
+        "name": "candidate-0003",
+        "variant": "bf16",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 512,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": 4,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 305525376,
+      "memory_priority_bytes": 352711296,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 3492474743,
+      "decode_traffic_per_request_bytes": 305525376,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 305623890
+    },
+    {
+      "case": {
+        "name": "candidate-0004",
+        "variant": "bf16",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 512,
+        "clear_cache_after_prefill": true,
+        "single_request": false,
+        "kv_bits": 4,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 305525376,
+      "memory_priority_bytes": 352711296,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 3492474743,
+      "decode_traffic_per_request_bytes": 305525376,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 305623890
+    },
+    {
+      "case": {
+        "name": "candidate-0005",
+        "variant": "bf16",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 1024,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 395127936,
+      "memory_priority_bytes": 777017233,
+      "memory_evidence": "dense_allocator_replay",
+      "prefill_traffic_bytes": 2484853632,
+      "decode_traffic_per_request_bytes": 395127936,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 777017233
+    },
+    {
+      "case": {
+        "name": "candidate-0006",
+        "variant": "bf16",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 1024,
+        "clear_cache_after_prefill": true,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 395127936,
+      "memory_priority_bytes": 776501763,
+      "memory_evidence": "dense_allocator_replay",
+      "prefill_traffic_bytes": 2484853632,
+      "decode_traffic_per_request_bytes": 395127936,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 529280398
+    },
+    {
+      "case": {
+        "name": "candidate-0007",
+        "variant": "bf16",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 1024,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": 4,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 305525376,
+      "memory_priority_bytes": 399897216,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 2060447109,
+      "decode_traffic_per_request_bytes": 305525376,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 305623890
+    },
+    {
+      "case": {
+        "name": "candidate-0008",
+        "variant": "bf16",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 1024,
+        "clear_cache_after_prefill": true,
+        "single_request": false,
+        "kv_bits": 4,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 305525376,
+      "memory_priority_bytes": 399897216,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 2060447109,
+      "decode_traffic_per_request_bytes": 305525376,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 305623890
+    },
+    {
+      "case": {
+        "name": "candidate-0009",
+        "variant": "bf16",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 2048,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 395127936,
+      "memory_priority_bytes": 777017233,
+      "memory_evidence": "dense_allocator_replay",
+      "prefill_traffic_bytes": 1465426944,
+      "decode_traffic_per_request_bytes": 395127936,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 777017233
+    },
+    {
+      "case": {
+        "name": "candidate-0010",
+        "variant": "bf16",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 2048,
+        "clear_cache_after_prefill": true,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 395127936,
+      "memory_priority_bytes": 776501763,
+      "memory_evidence": "dense_allocator_replay",
+      "prefill_traffic_bytes": 1465426944,
+      "decode_traffic_per_request_bytes": 395127936,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 529280398
+    },
+    {
+      "case": {
+        "name": "candidate-0011",
+        "variant": "bf16",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 2048,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": 4,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 316215936,
+      "memory_priority_bytes": 467210880,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 1224399865,
+      "decode_traffic_per_request_bytes": 305525376,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 305623890
+    },
+    {
+      "case": {
+        "name": "candidate-0012",
+        "variant": "bf16",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 2048,
+        "clear_cache_after_prefill": true,
+        "single_request": false,
+        "kv_bits": 4,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 316215936,
+      "memory_priority_bytes": 467210880,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 1224399865,
+      "decode_traffic_per_request_bytes": 305525376,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 305623890
+    },
+    {
+      "case": {
+        "name": "candidate-0013",
+        "variant": "affine4",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 512,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 201813120,
+      "memory_priority_bytes": 203385984,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 1805137920,
+      "decode_traffic_per_request_bytes": 201813120,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 201813120
+    },
+    {
+      "case": {
+        "name": "candidate-0014",
+        "variant": "affine4",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 512,
+        "clear_cache_after_prefill": true,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 201813120,
+      "memory_priority_bytes": 203385984,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 1805137920,
+      "decode_traffic_per_request_bytes": 201813120,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 201813120
+    },
+    {
+      "case": {
+        "name": "candidate-0015",
+        "variant": "affine4",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 512,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": 4,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 112210560,
+      "memory_priority_bytes": 159396480,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 1172696951,
+      "decode_traffic_per_request_bytes": 112210560,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 112309074
+    },
+    {
+      "case": {
+        "name": "candidate-0016",
+        "variant": "affine4",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 512,
+        "clear_cache_after_prefill": true,
+        "single_request": false,
+        "kv_bits": 4,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 112210560,
+      "memory_priority_bytes": 159396480,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 1172696951,
+      "decode_traffic_per_request_bytes": 112210560,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 112309074
+    },
+    {
+      "case": {
+        "name": "candidate-0017",
+        "variant": "affine4",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 1024,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 201813120,
+      "memory_priority_bytes": 204958848,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 1131649920,
+      "decode_traffic_per_request_bytes": 201813120,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 201813120
+    },
+    {
+      "case": {
+        "name": "candidate-0018",
+        "variant": "affine4",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 1024,
+        "clear_cache_after_prefill": true,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 201813120,
+      "memory_priority_bytes": 204958848,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 1131649920,
+      "decode_traffic_per_request_bytes": 201813120,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 201813120
+    },
+    {
+      "case": {
+        "name": "candidate-0019",
+        "variant": "affine4",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 1024,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": 4,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 112210560,
+      "memory_priority_bytes": 206582400,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 707243397,
+      "decode_traffic_per_request_bytes": 112210560,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 112309074
+    },
+    {
+      "case": {
+        "name": "candidate-0020",
+        "variant": "affine4",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 1024,
+        "clear_cache_after_prefill": true,
+        "single_request": false,
+        "kv_bits": 4,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 112210560,
+      "memory_priority_bytes": 206582400,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 707243397,
+      "decode_traffic_per_request_bytes": 112210560,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 112309074
+    },
+    {
+      "case": {
+        "name": "candidate-0021",
+        "variant": "affine4",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 2048,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 201813120,
+      "memory_priority_bytes": 208104576,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 692167680,
+      "decode_traffic_per_request_bytes": 201813120,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 201813120
+    },
+    {
+      "case": {
+        "name": "candidate-0022",
+        "variant": "affine4",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 2048,
+        "clear_cache_after_prefill": true,
+        "single_request": false,
+        "kv_bits": null,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 201813120,
+      "memory_priority_bytes": 208104576,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 692167680,
+      "decode_traffic_per_request_bytes": 201813120,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 201813120
+    },
+    {
+      "case": {
+        "name": "candidate-0023",
+        "variant": "affine4",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 2048,
+        "clear_cache_after_prefill": false,
+        "single_request": false,
+        "kv_bits": 4,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 122901120,
+      "memory_priority_bytes": 273896064,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 451140601,
+      "decode_traffic_per_request_bytes": 112210560,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 112309074
+    },
+    {
+      "case": {
+        "name": "candidate-0024",
+        "variant": "affine4",
+        "prompt": 5377,
+        "output": 96,
+        "batch": 1,
+        "prefill_step": 2048,
+        "clear_cache_after_prefill": true,
+        "single_request": false,
+        "kv_bits": 4,
+        "kv_group_size": 64,
+        "quantized_kv_start": 512
+      },
+      "resident_bytes": 122901120,
+      "memory_priority_bytes": 273896064,
+      "memory_evidence": "components_and_one_workspace",
+      "prefill_traffic_bytes": 451140601,
+      "decode_traffic_per_request_bytes": 112210560,
+      "quality_score": null,
+      "decode_memory_priority_bytes": 112309074
+    }
+  ],
+  "modeled_frontier": [
+    "candidate-0010",
+    "candidate-0003",
+    "candidate-0004",
+    "candidate-0007",
+    "candidate-0008",
+    "candidate-0011",
+    "candidate-0012",
+    "candidate-0013",
+    "candidate-0014",
+    "candidate-0017",
+    "candidate-0018",
+    "candidate-0021",
+    "candidate-0022",
+    "candidate-0015",
+    "candidate-0016",
+    "candidate-0019",
+    "candidate-0020",
+    "candidate-0023",
+    "candidate-0024"
+  ],
+  "shortlist": [
+    {
+      "name": "candidate-0016",
+      "reason": "lowest_modeled_peak"
+    },
+    {
+      "name": "candidate-0014",
+      "reason": "different_precision"
+    },
+    {
+      "name": "candidate-0004",
+      "reason": "different_precision"
+    },
+    {
+      "name": "candidate-0010",
+      "reason": "different_precision"
+    },
+    {
+      "name": "candidate-0024",
+      "reason": "lowest_prefill_traffic"
+    }
+  ]
+}

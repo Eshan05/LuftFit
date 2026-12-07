@@ -4,7 +4,7 @@ The validation summaries include hashes of their original comparison inputs.
 The [input manifest](../results/validation/inputs/manifest.json) maps them to
 the archived files and records the published hashes where local paths were
 removed. Run `python3 results/validation/verify_inputs.py` from the repository
-root to verify all 27 inputs. The archives let readers check the reported
+root to verify the archived inputs. They let readers check the reported
 comparisons. The [Omni study](../results/omni/report.md) includes the collection
 and scoring commands, and the [Granite study](../results/granite/report.md)
 includes a forecast script that uses archived checkpoint headers.
@@ -48,8 +48,8 @@ The point estimate also made two false exclusions.
 
 The [dense replay study](../results/validation/dense-replay.json) used
 MLX-LM 0.32.2 and MLX 0.32.5. SmolLM2 and synthetic Llama and Qwen3 ran six
-BF16 workloads twice with 32 output tokens. Comparing the larger observed peak
-in each pair with each forecast gave these median absolute errors.
+BF16 workloads twice with 32 output tokens. Peak error uses the median of each
+pair. Fit decisions use the larger observed peak.
 
 | Estimator | Prefill active peak | Decode active peak |
 | --- | ---: | ---: |
@@ -59,6 +59,15 @@ in each pair with each forecast gave these median absolute errors.
 
 Isolated attention probes left the modeled prefill maximum unchanged on these
 workloads. The phase results favor different release schedules.
+
+The [score generator](../results/validation/score_dense_replay.py) uses the
+archived paired readings and 49 budget thresholds. From the repository root,
+rebuild the [scorecard](../results/validation/inputs/dense-replay/budget-scorecard.json).
+
+```bash
+cmp results/validation/inputs/dense-replay/budget-scorecard.json \
+  <(python3 results/validation/score_dense_replay.py)
+```
 
 ## Native Metal buffer reuse
 
@@ -195,6 +204,8 @@ On Granite Q6_K with llama.cpp, GPUStack's GGUF estimator v0.29.0 came within
 was **82 and 90 MiB low**. The GPUStack run assumed Flash Attention and default
 batch sizes because the public benchmark leaves those flags unspecified.
 [GPUStack GGUF estimator](https://github.com/gpustack/gguf-parser-go/tree/v0.29.0) · [Granite measurements](https://atomic.chat/blog/guides/best-local-llm-12gb).
+
+[Archived outputs and reproduction commands](../results/validation/inputs/peer-comparison/README.md).
 
 ## Public report comparisons
 

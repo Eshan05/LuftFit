@@ -1,0 +1,4 @@
+{"Weights":2373369384,"KVCache":203948032,"Recurrent":319540,"PrefixCache":8589934592,"NumCtx":16384,"Total":11167571548}
+{"Weights":2373369384,"KVCache":606601216,"Recurrent":319540,"PrefixCache":8589934592,"NumCtx":49152,"Total":11570224732}
+{"Weights":2373369384,"KVCache":807927808,"Recurrent":319540,"PrefixCache":8589934592,"NumCtx":65536,"Total":11771551324}
+{"Weights":2373369384,"KVCache":1575485440,"Recurrent":319540,"PrefixCache":8589934592,"NumCtx":128000,"Total":12539108956}

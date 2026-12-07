@@ -1,0 +1,41 @@
+{
+  "estimate": {
+    "items": [
+      {
+        "offloadLayers": 41,
+        "fullOffloaded": true,
+        "ram": {
+          "handleLayers": 0,
+          "handleLastLayer": -1,
+          "handleOutputLayer": false,
+          "remote": false,
+          "position": 0,
+          "uma": 504476816,
+          "nonuma": 661763216
+        },
+        "vrams": [
+          {
+            "handleLayers": 40,
+            "handleLastLayer": 39,
+            "handleOutputLayer": true,
+            "remote": false,
+            "position": 0,
+            "uma": 2684354560,
+            "nonuma": 10001532928
+          }
+        ]
+      }
+    ],
+    "type": "model",
+    "architecture": "granite",
+    "contextSize": 16384,
+    "flashAttention": true,
+    "noMMap": false,
+    "embeddingOnly": false,
+    "reranking": false,
+    "decision": false,
+    "distributable": true,
+    "logicalBatchSize": 2048,
+    "physicalBatchSize": 512
+  }
+}

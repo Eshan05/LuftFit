@@ -1,7 +1,8 @@
 {
   "source_sha256": {
     "paired comparison": "d2ca791fe28305cea9b3cc1ba680a29007776ac1edb3ee87b4cd260107aa3967",
-    "budget scorecard": "d58ebf9b381a740157ef6c12eb02ff4354d1e02916663ee1bb3e5404e7ab067c"
+    "budget scorecard": "d58ebf9b381a740157ef6c12eb02ff4354d1e02916663ee1bb3e5404e7ab067c",
+    "frozen budget grid": "89e0abdaa0a3b14d1e01c85d3a5d860e1f13949c0d1e785e1a717110b2afc4d2"
   },
   "comparison": {
     "frozen_sha256": "89e0abdaa0a3b14d1e01c85d3a5d860e1f13949c0d1e785e1a717110b2afc4d2",

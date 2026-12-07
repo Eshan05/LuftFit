@@ -187,5 +187,54 @@
     "path": "results/validation/inputs/tokenizer/first-generation-warm-up-comparison.json",
     "original_sha256": "a21917fde9964ec797d0f4d9fd26b3306d95a26cf8b56b63c1d3c562e5402063",
     "published_sha256": "a21917fde9964ec797d0f4d9fd26b3306d95a26cf8b56b63c1d3c562e5402063"
+  },
+  {
+    "study": "peer-comparison",
+    "input": "llmfit Gemma 4 12B at 32768 tokens",
+    "path": "results/validation/inputs/peer-comparison/llmfit-gemma12-32768.json",
+    "original_sha256": "1d4c96030ae5488d96b6b8a85b27cc3d009a8af25a95797c717616920e56ca8b",
+    "published_sha256": "a88537ae671809149d587bfc1bd0fd745a0d4bb32b0eee40490aa3b484f462b3"
+  },
+  {
+    "study": "peer-comparison",
+    "input": "llmfit Gemma 4 12B at 65536 tokens",
+    "path": "results/validation/inputs/peer-comparison/llmfit-gemma12-65536.json",
+    "original_sha256": "7aca07e1948fbb7caa04c5b91f366eaa1e06f17de70df38f41eadea7e31d1e1a",
+    "published_sha256": "fda4a5b9160ea8d02e4d4f04268c3719d004f1cc360487e0b73e5accd1f00cc7"
+  },
+  {
+    "study": "peer-comparison",
+    "input": "llmfit Gemma 4 12B at 131072 tokens",
+    "path": "results/validation/inputs/peer-comparison/llmfit-gemma12-131072.json",
+    "original_sha256": "126fa5c8bbbe7230f68493185b9bf218f819497594023420ae2aaef8785833d2",
+    "published_sha256": "3703e6c83dbb63473903e78319d7148da752429fa7a31eea69aba7bebc58972b"
+  },
+  {
+    "study": "peer-comparison",
+    "input": "GPUStack Granite Q6_K at 8192 tokens",
+    "path": "results/validation/inputs/peer-comparison/gpustack-granite-8192-flash-attention.json",
+    "original_sha256": "9a2c5678ab9e7e3f997ccb5acfa50e81c51e3d60d137ea60153f61e8a9e9f6a5",
+    "published_sha256": "9a2c5678ab9e7e3f997ccb5acfa50e81c51e3d60d137ea60153f61e8a9e9f6a5"
+  },
+  {
+    "study": "peer-comparison",
+    "input": "GPUStack Granite Q6_K at 16384 tokens",
+    "path": "results/validation/inputs/peer-comparison/gpustack-granite-16384-flash-attention.json",
+    "original_sha256": "e7555b5601ad77bf690b6e152e7e3bc6c47894126d834d5f4dc18a61f8024f75",
+    "published_sha256": "e7555b5601ad77bf690b6e152e7e3bc6c47894126d834d5f4dc18a61f8024f75"
+  },
+  {
+    "study": "peer-comparison",
+    "input": "Ollama Omni scheduler estimate",
+    "path": "results/validation/inputs/peer-comparison/ollama-estimate.jsonl",
+    "original_sha256": "47a4e2375198b7e9f3bca04e689c6bc51acd2c3599a2fd369f0a724cf10f2a1a",
+    "published_sha256": "47a4e2375198b7e9f3bca04e689c6bc51acd2c3599a2fd369f0a724cf10f2a1a"
+  },
+  {
+    "study": "dense-replay",
+    "input": "frozen budget grid",
+    "path": "results/validation/inputs/dense-replay/budget-grid.json",
+    "original_sha256": "89e0abdaa0a3b14d1e01c85d3a5d860e1f13949c0d1e785e1a717110b2afc4d2",
+    "published_sha256": "d8849dd47a6d0cfe65620b21c6b0923769a6160885a5ca3c0b9cd977bae8efac"
   }
 ]

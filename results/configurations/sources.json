@@ -1,9 +1,20 @@
 {
   "bf16": {
+    "repo": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "28e66ca6931668447a3bac213f23d990ad3b0e2b",
+    "file": "model.safetensors",
     "weight_payload_bytes": 269030016,
     "model_safetensors_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1"
   },
   "affine4": {
+    "source_variant": "bf16",
+    "mlx": "0.32.5",
+    "mlx_lm": "0.32.2",
+    "quantization": {
+      "bits": 4,
+      "group_size": 64,
+      "mode": "affine"
+    },
     "weight_payload_bytes": 75715200,
     "model_safetensors_sha256": "4b36c5d3a846010d7823179f290b0b7bb4868211a1e79e87754d6ea0841ad5ab"
   }

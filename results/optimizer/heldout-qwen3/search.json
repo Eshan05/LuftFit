@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "bf16": {
+      "config": "config.json",
+      "checkpoint": "checkpoints/bf16",
+      "weight_bytes": 31468544,
+      "kv_dtype": "bfloat16"
+    }
+  },
+  "defaults": {
+    "prompt": 3472,
+    "output": 80,
+    "batch": 1,
+    "quantized_kv_start": 512
+  },
+  "requirements": {
+    "min_prompt": 3472,
+    "min_output": 80,
+    "min_batch": 1
+  },
+  "search": {
+    "prefill_step": [
+      512,
+      1024,
+      2048
+    ],
+    "kv_bits": [
+      null,
+      4
+    ],
+    "clear_cache_after_prefill": [
+      false,
+      true
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "bf16": {
+    "safetensors_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+    "weights_bytes": 269030016
+  },
+  "affine4": {
+    "safetensors_sha256": "4b36c5d3a846010d7823179f290b0b7bb4868211a1e79e87754d6ea0841ad5ab",
+    "weights_bytes": 75715200
+  }
+}

@@ -53,15 +53,15 @@ with zero swap-ins or swap-outs. Prefill took 326 seconds. [Study, frozen estima
 
 ## Contributions
 
-- The prefill replay uses the model config and weight size to track KV cache
-  growth as the runtime processes each prompt chunk. For Ollama, it tracks which
-  allocations overlap across Metal command buffers and which writes reuse storage.
-- One probe checks whether the local attention kernel allocates a score matrix.
-  A second runs selected prompt chunks with synthetic inputs. The quantized KV
-  estimator counts storage and predicts when MLX-LM converts the cache.
-- The profiler records allocator memory, process footprint, p95, and paging by
-  phase. For local prediction tests, we save the estimates before inference and
-  compare their errors and fit decisions with the baseline.
+- **Forecast peak memory before download.** Replay KV growth and Metal buffer
+  lifetimes from checkpoint metadata. [128K Omni sweep](results/omni/report.md).
+- **Derive allocation schedules from traces.** The replay matched allocation
+  order and sizes in 25 of 40 held-out workloads across ten Ollama architectures
+  using synthetic checkpoints.
+  [Cache-aware replay study](results/architecture-sweep/boundary-study/report.md).
+- **Search settings under a memory budget.** Shortlist from metadata and verify
+  locally. The optimizer found fits on both held-out workloads after profiling 10 of 36
+  candidates. [Optimizer audit](results/optimizer/report.md).
 
 ## Measured studies
 
@@ -69,14 +69,14 @@ The studies below ran locally. Each row links the setup, comparison, and limits.
 
 | Study | Result |
 | --- | --- |
-| [Hybrid MLX-LM prefill](docs/studies.md#hybrid-prefill) | Counting attention scores ruled out four additional over-budget comparisons. Probing selected chunks cut median peak error from 54.2% to 9.5% across two further workloads, with two false exclusions. |
-| [Dense MLX-LM replay](docs/studies.md#dense-mlx-lm-replay) | On SmolLM2 and synthetic Llama and Qwen3, modeling KV releases per forward cut median prefill peak error from 52.3% to 22.3%. The same schedule raised decode peak error from 3.2% to 28.0%. |
-| [Native Metal buffer reuse](docs/studies.md#native-metal-buffer-reuse) | Across nine trials on Omni, SmolLM2, and synthetic Qwen3 and Llama, median prefill peak error fell from 14.4% to 2.5%. Underestimates larger than 1% increased from one to three. |
-| [SmolLM2 decode cache](docs/studies.md#smollm2-decode-cache) | Clearing reusable buffers after a 12,288-token prefill lowered decode footprint p95 from 1,078 to 641 MiB. Both policies had already reached roughly 1.1 GiB of peak footprint. |
-| [SmolLM2 4-bit weights](docs/studies.md#weight-quantization) | With illustrative peak and p95 limits, the largest passing prompt on the test grid rose from 2,050 to 6,146 tokens. Subtracting the weight savings from the BF16 forecast found the same limit. |
+| [Hybrid MLX-LM prefill](docs/studies.md#hybrid-prefill) | Counting attention scores ruled out four more over-budget comparisons. Selected-chunk probes cut median peak error from 54.2% to 9.5% on two more workloads, with two false exclusions. |
+| [Dense MLX-LM replay](docs/studies.md#dense-mlx-lm-replay) | Modeling KV release per forward cut median prefill peak error from 52.3% to 22.3% and raised decode peak error from 3.2% to 28.0% on SmolLM2 and synthetic Llama and Qwen3. |
+| [Native Metal buffer reuse](docs/studies.md#native-metal-buffer-reuse) | Across nine Omni, SmolLM2, and synthetic Qwen3 and Llama trials, median prefill peak error fell from 14.4% to 2.5%. Underestimates over 1% rose from one to three. |
+| [SmolLM2 decode cache](docs/studies.md#smollm2-decode-cache) | Clearing reusable buffers after 12,288 prefill tokens cut decode footprint p95 from 1,078 to 641 MiB. Both policies had already reached about 1.1 GiB. |
+| [SmolLM2 4-bit weights](docs/studies.md#weight-quantization) | Under illustrative peak and p95 limits, the largest passing prompt rose from 2,050 to 6,146 tokens on the test grid. The BF16 forecast minus weight savings gave the same limit. |
 | [Quantized KV](docs/studies.md#quantized-kv) | Five synthetic MLX-LM cases matched predicted cache capacity, conversion sizes, and largest attention-score tensors. |
-| [Synthetic Qwen2-MoE](docs/studies.md#moe-routing) | Routing four experts instead of two raised process peaks by 21–47 MiB with fixed weights and KV sizes. The experimental replay had 5.3% median peak error on eight cases. |
-| [Runner footprint](docs/studies.md#runner-footprint-and-initialization) | The active-plus-reusable replay was within 0.9% median error of sampled allocator memory on SmolLM2. Its error against the process peak was 4.5%, with two false fits. |
+| [Synthetic Qwen2-MoE](docs/studies.md#moe-routing) | Routing four experts instead of two raised process peaks by 21–47 MiB at fixed weight and KV sizes. Replay had 5.3% median peak error on eight cases. |
+| [Runner footprint](docs/studies.md#runner-footprint-and-initialization) | On SmolLM2, active-plus-reusable replay had 0.9% median error against sampled allocator memory and 4.5% against process peak, with two false fits. |
 
 ![SmolLM2 runner footprint exceeds 1 GiB at 4,096 tokens while the allocator forecast still comes in below the budget](results/validation/smollm2-budget.png)
 
@@ -98,6 +98,47 @@ architectures at **1,537 input tokens**. Fit checks use hypothetical active
 prefill budgets. [Full study and reproduction commands](results/architecture-sweep/boundary-study/report.md).
 
 ![Cache-aware forecast and measured active prefill peak at 1,537 tokens across ten Ollama architectures](results/architecture-sweep/boundary-study/1537-token-prefill.png)
+
+### Inference configuration knobs
+
+| Configuration axis | Optimization opportunity |
+| --- | --- |
+| Weight precision | Reduce resident memory |
+| KV precision | Reduce context-dependent memory |
+| Prefill chunk size | Reduce temporary activation peaks |
+| Context length | Control cache growth |
+| Output reserve | Account for future decode growth |
+| Cache-clear policy | Reduce sustained footprint |
+| Concurrent requests | Balance throughput and memory |
+
+LuftFit generates combinations from these settings, filters them by workload
+requirements, and shortlists candidates from metadata before loading weights.
+Optional local verification measures peak memory, decode p95, first response,
+and throughput for the shortlist. [Optimizer and held-out results](results/optimizer/report.md).
+
+On two held-out workloads, the optimizer found settings that fit after
+profiling **10 of 36 candidates**. A separate full sweep showed that those
+shortlists recovered **6 of 15** configurations on the measured Pareto frontier.
+
+#### Measured SmolLM2 sweep
+
+On Apple M5, we tested ten SmolLM2 configurations with MLX-LM, three cold runs
+each. The default was a 6,144-token prompt, 128 output tokens, and one request.
+We selected the configurations in advance. Memory columns show the highest
+readings and first response shows the median.
+
+| Setting | Tested change | Process peak (MiB) | Decode p95 (MiB) | First response (ms) |
+| --- | --- | ---: | ---: | ---: |
+| Weight precision | BF16 → 4-bit weights | 937.0 → **750.6** | 704.2 → **536.8** | 373 → 376 |
+| KV precision | Floating-point → 4-bit KV, single-request path | 925.4 → 983.9 | 502.5 → 413.2 | 286 → 797 |
+| Prefill chunk size | 2,048 → 512 tokens | 1,032.4 → 815.8 | 726.2 → 713.2 | 379 → 433 |
+| Context length | 6,144 → 3,072 prompt tokens | 937.0 → 786.5 | 704.2 → 557.4 | 373 → 160 |
+| Output reserve | 128 → 64 output tokens | 937.0 → 937.1 | 704.2 → 703.8 | 373 → 373 |
+| Cache-clear policy | Clear reusable buffers after prefill, at 512-token chunks | 815.8 → 815.6 | 713.2 → 504.2 | 433 → 433 |
+| Concurrent requests | 1 → 2 requests at 3,072 prompt tokens each | 786.5 → 1,096.4 | 557.4 → 729.7 | 160 → 276 |
+
+For the original workload, only the 4-bit weight variant met both budgets
+of **768 MiB peak** and **640 MiB decode p95**. [Full results and frozen estimates](results/configurations/report.md) · [Compare your own configurations](docs/usage.md#compare-configurations-against-a-working-memory-budget).
 
 ## Comparison with other estimators
 
@@ -209,3 +250,4 @@ the synthetic prefill benchmark, and the tests.
 
 Use the [configuration comparison](docs/usage.md#compare-configurations-against-a-working-memory-budget)
 to compare inference settings from metadata and verify budget fits on local MLX checkpoints.
+Use the [optimizer](docs/usage.md#search-inference-settings-before-profiling) to generate and shortlist combinations before profiling.

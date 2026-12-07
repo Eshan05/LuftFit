@@ -125,6 +125,40 @@ control and `kv_bits` on the quantized case. The quantized case uses stock
 MLX-LM single-request generation. Batched cases use equal-length requests
 under `BatchGenerator`. [Measured SmolLM2 sweep](../results/configurations/report.md).
 
+### Search inference settings before profiling
+
+Use `mlx_optimize` to generate settings from a search space and plan which
+ones to verify. The [example search](../results/optimizer/heldout-smollm2/search.json)
+uses checkpoint metadata, permitted choices for each knob, and minimum prompt,
+output, and concurrency requirements. Paths are relative to the manifest.
+
+```bash
+PYTHONPATH=src python3 -m luftfit.mlx_optimize results/optimizer/heldout-smollm2/search.json \
+  --budget-mib 768 --decode-p95-budget-mib 640 --shortlist 5
+```
+
+The `search` object accepts arrays for `variant`, `kv_bits`, `prefill_step`,
+`prompt`, `output`, `clear_cache_after_prefill`, and `batch`. Omitted axes
+use the manifest's defaults. Weight and KV case combinations are checked
+against the runtime's supported paths. For each variant you can optionally
+supply a `quality` object keyed by `float` or KV bit width. Use a shared
+task-specific scale if supplying quality scores across variants. A
+`min_quality` requirement admits only combinations with a sufficient score.
+
+The planner compares modeled memory and streaming work across valid
+combinations. It prioritizes candidates near or below the memory limits and
+uses the remaining verification slots to cover other precisions and tradeoffs.
+The memory projections help order the search. Process peak and decode p95
+require local verification. The traffic figures are relative work proxies
+for first response and decode throughput. Candidates with unknown quality
+are compared within their own weight and KV format.
+
+Set local `checkpoint` paths and add `--verify --trials 3` to run only the
+shortlist. Use `--freeze` to save the selection before starting any measurements.
+The verified frontier covers measured budget fits among those candidates.
+The [held-out search audit](../results/optimizer/report.md) checks the selection
+against the full measured grid.
+
 ### Replay reusable KV buffers at the decode boundary
 
 ```bash

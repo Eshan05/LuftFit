@@ -53,14 +53,21 @@ class Case:
 
 def load_manifest(path):
     manifest = json.loads(path.read_bytes())
+    return parse_manifest(manifest, path.parent)
+
+
+def load_variants(manifest, directory):
     variants = {}
     for name, entry in manifest["variants"].items():
-        checkpoint = (path.parent / entry["checkpoint"]).resolve() if "checkpoint" in entry else None
-        config = json.loads((path.parent / entry["config"]).read_bytes())
+        checkpoint = (directory / entry["checkpoint"]).resolve() if "checkpoint" in entry else None
+        config = json.loads((directory / entry["config"]).read_bytes())
         if entry["weight_bytes"] < 1 or entry["kv_dtype"] not in mlx_kv.DTYPES:
             raise ValueError(f"{name}: expected positive weight bytes and a supported KV dtype")
         variants[name] = Variant(config, entry["weight_bytes"], entry["kv_dtype"], checkpoint)
-    cases = [Case(**(manifest.get("defaults", {}) | item)) for item in manifest["cases"]]
+    return variants
+
+
+def validate_cases(cases, variants):
     if not cases or len({case.name for case in cases}) != len(cases):
         raise ValueError("Supply at least one case with distinct names")
     for case in cases:
@@ -76,7 +83,13 @@ def load_manifest(path):
         context = config.get("text_config", config).get("max_position_embeddings")
         if context and case.prompt + case.output > context:
             raise ValueError(f"{case.name}: prompt plus output reserve exceeds the checkpoint context ({context})")
-    return cases, variants
+    return cases
+
+
+def parse_manifest(manifest, directory):
+    variants = load_variants(manifest, directory)
+    cases = [Case(**(manifest.get("defaults", {}) | item)) for item in manifest["cases"]]
+    return validate_cases(cases, variants), variants
 
 
 def check_checkpoint(name, variant):
